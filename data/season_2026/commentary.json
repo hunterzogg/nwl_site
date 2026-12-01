@@ -3573,70 +3573,130 @@
             "label": "Year"
           },
           {
-            "key": "trade",
-            "label": "The deal"
+            "key": "manager",
+            "label": "Manager",
+            "manager": true
           },
           {
-            "key": "grade",
-            "label": "Site grades"
+            "key": "got",
+            "label": "Received"
           },
           {
-            "key": "after",
-            "label": "Record after"
-          },
-          {
-            "key": "fin",
-            "label": "Finish"
+            "key": "res",
+            "label": "Result"
           }
         ],
         "rows": [
           {
             "yr": "2024",
-            "trade": "Zogg got Bijan Robinson, Drake London, Quentin Johnston. Glaser got Josh Allen, De'Von Achane, Terry McLaurin, Josh Downs.",
-            "grade": "Zogg F, Glaser A+",
-            "after": "Zogg 1-1, Glaser 2-0",
-            "fin": "Zogg 1st, Glaser 12th",
-            "_hl": true
+            "manager": "Zogg",
+            "got": "Bijan Robinson<br>Drake London<br>Quentin Johnston",
+            "_hl": true,
+            "_em": [],
+            "_top": true,
+            "res": "F<br>1-1<br>1st"
+          },
+          {
+            "yr": "",
+            "manager": "Glaser",
+            "got": "Josh Allen<br>De'Von Achane<br>Terry McLaurin<br>Josh Downs",
+            "_hl": false,
+            "_em": [],
+            "_top": false,
+            "res": "A+<br>2-0<br>12th"
           },
           {
             "yr": "2023",
-            "trade": "Muenchow got Tyreek Hill, DJ Chark. Pfaffinger got Mike Evans, De'Von Achane, Brandin Cooks.",
-            "grade": "Muenchow F, Pfaffinger A+",
-            "after": "Muenchow 2-0, Pfaffinger 1-1",
-            "fin": "Muenchow 1st, Pfaffinger 9th",
-            "_hl": true
+            "manager": "Muenchow",
+            "got": "Tyreek Hill<br>DJ Chark",
+            "_hl": true,
+            "_em": [],
+            "_top": true,
+            "res": "F<br>2-0<br>1st"
+          },
+          {
+            "yr": "",
+            "manager": "Pfaffinger",
+            "got": "Mike Evans<br>De'Von Achane<br>Brandin Cooks",
+            "_hl": false,
+            "_em": [],
+            "_top": false,
+            "res": "A+<br>1-1<br>9th"
           },
           {
             "yr": "2025",
-            "trade": "Muenchow got Matthew Stafford. Palaia got Courtland Sutton.",
-            "grade": "Muenchow B+, Palaia C",
-            "after": "Muenchow 2-0, Palaia 1-1",
-            "fin": "Muenchow 1st, Palaia 7th",
-            "_hl": true
+            "manager": "Muenchow",
+            "got": "Matthew Stafford",
+            "_hl": true,
+            "_em": [],
+            "_top": true,
+            "res": "B+<br>2-0<br>1st"
+          },
+          {
+            "yr": "",
+            "manager": "Palaia",
+            "got": "Courtland Sutton",
+            "_hl": false,
+            "_em": [],
+            "_top": false,
+            "res": "C<br>1-1<br>7th"
           },
           {
             "yr": "2022",
-            "trade": "Muenchow got Rhamondre Stevenson, Garrett Wilson, DJ Moore. Pfaffinger got CeeDee Lamb, DeVonta Smith, Zay Jones, D'Onta Foreman.",
-            "grade": "Muenchow F, Pfaffinger A+",
-            "after": "Muenchow 1-1, Pfaffinger 0-2",
-            "fin": "Muenchow 3rd, Pfaffinger 7th"
+            "manager": "Muenchow",
+            "got": "Rhamondre Stevenson<br>Garrett Wilson<br>DJ Moore",
+            "_hl": false,
+            "_em": [],
+            "_top": true,
+            "res": "F<br>1-1<br>3rd"
+          },
+          {
+            "yr": "",
+            "manager": "Pfaffinger",
+            "got": "CeeDee Lamb<br>DeVonta Smith<br>Zay Jones<br>D'Onta Foreman",
+            "_hl": false,
+            "_em": [],
+            "_top": false,
+            "res": "A+<br>0-2<br>7th"
           },
           {
             "yr": "2022",
-            "trade": "Glaser got Tom Brady, Amon-Ra St. Brown, 49ers Coach. Goetz got Joe Burrow, Rachaad White, Gabe Davis, Chiefs Coach.",
-            "grade": "Glaser B+, Goetz C",
-            "after": "Glaser 2-0, Goetz 0-2",
-            "fin": "Glaser 4th, Goetz 6th"
+            "manager": "Glaser",
+            "got": "Tom Brady<br>Amon-Ra St. Brown<br>49ers Coach",
+            "_hl": false,
+            "_em": [],
+            "_top": true,
+            "res": "B+<br>2-0<br>4th"
+          },
+          {
+            "yr": "",
+            "manager": "Goetz",
+            "got": "Joe Burrow<br>Rachaad White<br>Gabe Davis<br>Chiefs Coach",
+            "_hl": false,
+            "_em": [],
+            "_top": false,
+            "res": "C<br>0-2<br>6th"
           },
           {
             "yr": "2025",
-            "trade": "Larson got Justin Jefferson, Chase Brown, Xavier Worthy. Goetz got Ashton Jeanty, Patrick Mahomes, George Pickens.",
-            "grade": "Larson D, Goetz A",
-            "after": "Larson 0-4, Goetz 3-1",
-            "fin": "Larson 11th, Goetz 12th"
+            "manager": "Larson",
+            "got": "Justin Jefferson<br>Chase Brown<br>Xavier Worthy",
+            "_hl": false,
+            "_em": [],
+            "_top": true,
+            "res": "D<br>0-4<br>11th"
+          },
+          {
+            "yr": "",
+            "manager": "Goetz",
+            "got": "Ashton Jeanty<br>Patrick Mahomes<br>George Pickens",
+            "_hl": false,
+            "_em": [],
+            "_top": false,
+            "res": "A<br>3-1<br>12th"
           }
         ],
-        "note": "The six biggest graded trades made in the final two weeks before a deadline. Grades are the site's trade grades (points from the players received after the trade, minus replacement). 'Record after' counts the games from the first week the trade counted through Week 14."
+        "note": "Each trade is two rows, one per side, listing the players that manager received. The last column shows the site's trade grade, the record from the first week the trade counted through Week 14, and the final finish. Highlighted rows are the eventual champions."
       },
       {
         "id": "grade-vs-finish",

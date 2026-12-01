@@ -92,6 +92,7 @@
 .cv tr:last-child td { border-bottom: none; }
 .cv .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .cv td.em { color: var(--live-bright); font-weight: 600; }
+.cv tr.top td { border-top: 2px solid rgba(255,255,255,0.22); }
 .cv tr.hl td { background: rgba(61, 95, 224, 0.08); }
 .cv-bars { display: flex; flex-direction: column; gap: 6px; }
 .cv-bar-row { display: grid; grid-template-columns: minmax(90px, 30%) 1fr auto; gap: 10px; align-items: center; font-size: 0.82rem; }
@@ -583,7 +584,7 @@ function commentaryVisualHTML(v) {
   const note = v.note ? `<div class="cv-note">${v.note}</div>` : '';
   if (v.type === 'table') {
     const head = v.columns.map(c => `<th class="${c.num ? 'num' : ''}">${c.label}</th>`).join('');
-    const body = v.rows.map(r => `<tr class="${r._hl ? 'hl' : ''}">${v.columns.map(c => {
+    const body = v.rows.map(r => `<tr class="${[r._hl ? 'hl' : '', r._top ? 'top' : ''].join(' ').trim()}">${v.columns.map(c => {
       const val = r[c.key] === undefined || r[c.key] === null ? '' : r[c.key];
       const cls = [c.num ? 'num' : '', (r._em || []).includes(c.key) ? 'em' : ''].join(' ').trim();
       return `<td class="${cls}">${c.manager && val ? managerTag(managers, val) : val}</td>`;
