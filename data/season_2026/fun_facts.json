@@ -5,25 +5,25 @@
     "facts": [
       {
         "label": "Highest Score",
-        "headline": "{{num}} \u2014 Ainsworth",
+        "headline": "{{num}} — Ainsworth",
         "num": "165.56",
-        "sub": "Week 1, in a 97-point demolition of Zogg. The 2nd-highest Week 1-2 score in 13+ years of NWL history \u2014 trails only Muenchow's 172.30 in 2018.",
+        "sub": "Week 1, in a 97-point demolition of Zogg. The 2nd-highest Week 1-2 score in 13+ years of NWL history — trails only Muenchow's 172.30 in 2018.",
         "tone": "hot",
         "wide": false
       },
       {
         "label": "Biggest Season-Opening Blowout Ever",
-        "headline": "Ainsworth by {{num}} \ud83d\udd25",
+        "headline": "Ainsworth by {{num}} 🔥",
         "num": "97.06",
-        "sub": "The biggest Week 1-2 margin specifically in 13 years of NWL history \u2014 the old Week 1-2 mark was Muenchow's 67.98-point win over Stover in 2022, beaten by 29 points. It's not the biggest blowout ever, though \u2014 that's still Conlin's 127.6-point demolition of Zogg (202.4-74.8) in Week 3, 2019.",
+        "sub": "The biggest Week 1-2 margin specifically in 13 years of NWL history — the old Week 1-2 mark was Muenchow's 67.98-point win over Stover in 2022, beaten by 29 points. It's not the biggest blowout ever, though — that's still Conlin's 127.6-point demolition of Zogg (202.4-74.8) in Week 3, 2019.",
         "tone": "red",
         "wide": false
       },
       {
         "label": "Lowest Score",
-        "headline": "{{num}} \u2014 Palaia",
+        "headline": "{{num}} — Palaia",
         "num": "58.84",
-        "sub": "Week 2 loss to Larson. The 5th-lowest Week 1-2 score since 2013 \u2014 and Palaia's also 0-2 with the league's worst points against (254.6).",
+        "sub": "Week 2 loss to Larson. The 5th-lowest Week 1-2 score since 2013 — and Palaia's also 0-2 with the league's worst points against (254.6).",
         "tone": "cold",
         "wide": false
       },
@@ -39,7 +39,7 @@
         "label": "Larson's Rare Hot Start",
         "headline": "Only the {{num}} time in 13 years",
         "num": "3rd",
-        "sub": "Larson has started 2-0 just twice before (2013-2025). Glaser and Ainsworth \u2014 the other two current 2-0 teams \u2014 have each done it 3 times; Palaia leads the league all-time with 7, one ahead of Conlin's 6.",
+        "sub": "Larson has started 2-0 just twice before (2013-2025). Glaser and Ainsworth — the other two current 2-0 teams — have each done it 3 times; Palaia leads the league all-time with 7, one ahead of Conlin's 6.",
         "tone": "green",
         "wide": true
       },
@@ -55,7 +55,7 @@
         "label": "Nailbiter of the Season",
         "headline": "Prodahl by {{num}}",
         "num": "11.94",
-        "sub": "Edged Stover 84.92\u201372.98 in Week 2 \u2014 the closest game either week.",
+        "sub": "Edged Stover 84.92–72.98 in Week 2 — the closest game either week.",
         "tone": "green",
         "wide": false
       },
@@ -71,7 +71,7 @@
         "label": "League-Wide Waiver Activity",
         "headline": "{{num}} total pickups, $240 in FAAB spent",
         "num": "61",
-        "sub": "37 came free off the wire with no bid at all \u2014 including 8 Head Coach swaps as managers chase a better bye-week matchup. Palaia leads the league with 14 moves, more than double the next-busiest manager (Goetz, 9).",
+        "sub": "37 came free off the wire with no bid at all — including 8 Head Coach swaps as managers chase a better bye-week matchup. Palaia leads the league with 14 moves, more than double the next-busiest manager (Goetz, 9).",
         "tone": "",
         "wide": true
       }
@@ -99,7 +99,7 @@
       },
       {
         "label": "Highest Score",
-        "headline": "{{num}} \u2014 Palaia",
+        "headline": "{{num}} — Palaia",
         "num": "132.16",
         "sub": "Week 3's top score, powered by Bijan Robinson (34.3) and Brock Bowers (22.6). The 59.02-point win over Pfaffinger was also the week's biggest margin.",
         "tone": "hot",
@@ -107,7 +107,7 @@
       },
       {
         "label": "Lowest Score",
-        "headline": "{{num}} \u2014 Zogg",
+        "headline": "{{num}} — Zogg",
         "num": "68.84",
         "sub": "Zogg's second sub-70 game in three weeks (68.50 in Week 1), with the Week 2 high score of 138.86 in between. That's 7 sub-70 regular-season games for Zogg since 2022, the start of the current scoring era.",
         "tone": "cold",
@@ -117,7 +117,7 @@
         "label": "Nailbiter of the Season",
         "headline": "Stover by {{num}}",
         "num": "2.18",
-        "sub": "101.28\u201399.10 over Ainsworth, the closest game of 2026 so far (the old mark was Prodahl's 11.94 in Week 2). Ainsworth's Ravens Head Coach scored +5 on the bench, enough to flip the result.",
+        "sub": "101.28–99.10 over Ainsworth, the closest game of 2026 so far (the old mark was Prodahl's 11.94 in Week 2). Ainsworth's Ravens Head Coach scored +5 on the bench, enough to flip the result.",
         "tone": "green",
         "wide": false
       },
@@ -125,7 +125,7 @@
         "label": "Benched: Most Points",
         "headline": "{{num}} from Brock Purdy, on Hagan's bench",
         "num": "31.3",
-        "sub": "The most points by any QB in the league in Week 3. Hagan started Jalen Hurts (12.6) instead and still beat Zogg 85.62\u201368.84. At 2-1, Hagan has scored less than he's allowed (268.7 PF vs. 269.6 PA).",
+        "sub": "The most points by any QB in the league in Week 3. Hagan started Jalen Hurts (12.6) instead and still beat Zogg 85.62–68.84. At 2-1, Hagan has scored less than he's allowed (268.7 PF vs. 269.6 PA).",
         "tone": "hot",
         "wide": false
       },
@@ -157,7 +157,7 @@
         "label": "Week 4 Game of the Week",
         "headline": "The all-time series is tied {{num}}",
         "num": "12-12",
-        "sub": "#1 Glaser (3-0) vs. #2 Ainsworth (2-1, league-high 382.9 points for). ESPN has Glaser favored by 11. Their last meeting, Week 10 of 2025, went to Ainsworth 113.54\u2013112.20.",
+        "sub": "#1 Glaser (3-0) vs. #2 Ainsworth (2-1, league-high 382.9 points for). ESPN has Glaser favored by 11. Their last meeting, Week 10 of 2025, went to Ainsworth 113.54–112.20.",
         "tone": "",
         "wide": true
       }
@@ -177,7 +177,7 @@
       },
       {
         "label": "Highest Score",
-        "headline": "{{num}} \u2014 Goetz",
+        "headline": "{{num}} — Goetz",
         "num": "138.78",
         "sub": "Chuba Hubbard (25.4) and Emanuel Wilson (25.5, from the flex) led the way in a win over Pfaffinger. Goetz started 0-4 last year and finished 12th. This year he's 3-1.",
         "tone": "hot",
@@ -185,7 +185,7 @@
       },
       {
         "label": "Lowest Score",
-        "headline": "{{num}} \u2014 Glaser",
+        "headline": "{{num}} — Glaser",
         "num": "73.18",
         "sub": "Glaser's perfect start ended against Ainsworth (99.34), who now leads the all-time series 13-12. Glaser is 3-1 after four weeks for the second straight year.",
         "tone": "cold",
@@ -251,7 +251,7 @@
         "label": "Week 5 Game of the Week",
         "headline": "#12 is favored over #1 by {{num}}",
         "num": "5.5",
-        "sub": "0-4 Pfaffinger hosts 3-1 Ainsworth. Pfaffinger leads the all-time series 12-5 and won the last meeting, 82.06\u201365.06 in Week 14 of 2025.",
+        "sub": "0-4 Pfaffinger hosts 3-1 Ainsworth. Pfaffinger leads the all-time series 12-5 and won the last meeting, 82.06–65.06 in Week 14 of 2025.",
         "tone": "",
         "wide": true
       }
@@ -263,7 +263,7 @@
     "facts": [
       {
         "label": "Highest Score",
-        "headline": "{{num}} \u2014 Muenchow",
+        "headline": "{{num}} — Muenchow",
         "num": "168.22",
         "sub": "The highest score in any NWL game since the current scoring era began in 2022, and 7th-highest in league history. Muenchow's best is still 172.30, from Week 1 of 2018.",
         "tone": "hot",
@@ -279,7 +279,7 @@
       },
       {
         "label": "Lowest Score",
-        "headline": "{{num}} \u2014 Pfaffinger",
+        "headline": "{{num}} — Pfaffinger",
         "num": "63.42",
         "sub": "Tetairoa McMillan and Bryce Young were on Carolina's bye, and Rashee Rice was on Kansas City's.",
         "tone": "cold",
@@ -335,7 +335,7 @@
       },
       {
         "label": "Most Points Left on the Bench",
-        "headline": "{{num}} \u2014 Glaser",
+        "headline": "{{num}} — Glaser",
         "num": "115.7",
         "sub": "Through five weeks, compared with Glaser's best possible lineup each week. He's 4-1 anyway. Goetz has left the fewest (31.9).",
         "tone": "",
@@ -345,7 +345,7 @@
         "label": "Week 6 Game of the Week",
         "headline": "Muenchow leads the series {{num}}",
         "num": "12-7",
-        "sub": "#4 Muenchow, coming off 168.22, hosts #2 Ainsworth. Based on each team's best projected lineup, Ainsworth is favored by 9.5. Muenchow won their last meeting, 124.48\u2013102.72 in Week 5 of 2025.",
+        "sub": "#4 Muenchow, coming off 168.22, hosts #2 Ainsworth. Based on each team's best projected lineup, Ainsworth is favored by 9.5. Muenchow won their last meeting, 124.48–102.72 in Week 5 of 2025.",
         "tone": "",
         "wide": true
       }
@@ -856,6 +856,92 @@
         "sub": "Both guessed it for the Week 11 league total, which finished at 1,111.66. Each was 0.66 away, so both get the closest-guess bonus.",
         "tone": "green",
         "wide": true
+      }
+    ]
+  },
+  {
+    "week": 13,
+    "published": true,
+    "facts": [
+      {
+        "label": "THANKSGIVING RECORD",
+        "headline": "{{num}} Thursday points — Zogg",
+        "num": "90.5",
+        "sub": "The most any manager has scored from Thursday games (player data since 2022). The old high was 65.5, Ainsworth in 2024. DeVonta Smith 37.5, Rome Odunze 23.7, CeeDee Lamb 16.9, Sam LaPorta 12.4.",
+        "tone": "hot",
+        "wide": false
+      },
+      {
+        "label": "BEFORE SUNDAY",
+        "headline": "{{num}} points from Wed-Sat games — Zogg",
+        "num": "118.0",
+        "sub": "Second only to Pfaffinger's 122.0 on the Christmas Eve slate in 2022. Blake Corum added 27.5 on Wednesday night.",
+        "tone": "hot",
+        "wide": false
+      },
+      {
+        "label": "LONGSHOT RESULT",
+        "headline": "{{num}} total Thanksgiving points",
+        "num": "384.96",
+        "sub": "Zogg guessed 385 (0.04 away) and Goetz 386 (1.04 away), so both earn the 3 points and Zogg adds the closest-guess point. Glaser (375) was within 10. Conlin (147) was furthest, 238 low. The Tuesday projection was 386.",
+        "tone": "green",
+        "wide": true
+      },
+      {
+        "label": "LOSING BIG",
+        "headline": "{{num}} in a loss — Goetz",
+        "num": "138.2",
+        "sub": "The fourth-highest losing score in 1,345 games. Goetz owns two of the top four (158.1 in 2021 is first). Zogg's 142.1 and Goetz's 138.2 add to 280.3, the 13th-most combined points in any game.",
+        "tone": "red",
+        "wide": false
+      },
+      {
+        "label": "THANKSGIVING SCORCHER",
+        "headline": "{{num}} — Jahmyr Gibbs",
+        "num": "45.7",
+        "sub": "The eighth-highest single-week score by any rostered player since 2022, all of it from the 1:00 p.m. Thursday game.",
+        "tone": "hot",
+        "wide": false
+      },
+      {
+        "label": "DEADLINE RUSH",
+        "headline": "{{num}} of 80 trades",
+        "num": "32",
+        "sub": "Trades in the five seasons we have records for that landed in the last two weeks before the deadline. 2024 and 2025 had nine each.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "GRADES VS. TITLES",
+        "headline": "{{num}} of the last 3 champions",
+        "num": "2",
+        "sub": "Muenchow (2023) and Zogg (2024) won the title after deadline deals the site graded F, with net points of -85 and -119. Muenchow's 2025 deal graded B+.",
+        "tone": "",
+        "wide": true
+      },
+      {
+        "label": "ODDS ROLLER COASTER",
+        "headline": "{{num}}% to 36% to 52% — Prodahl",
+        "num": "87",
+        "sub": "Prodahl's playoff odds before Week 10 were 87%. They fell to 36% before Week 12 and recovered to 52%. Palaia climbed from 29% to 71% to 51% over the same weeks.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "WIN-OUT MATH",
+        "headline": "{{num}}% — Palaia wins out",
+        "num": "98",
+        "sub": "If Palaia wins out he makes the playoffs 98% of the time, and 6% if he loses out. Prodahl is 97% and 6%. Zogg is 20% even winning out.",
+        "tone": "green",
+        "wide": false
+      },
+      {
+        "label": "THREE AT 130",
+        "headline": "{{num}} teams over 130",
+        "num": "3",
+        "sub": "Larson, Zogg and Goetz all topped 130. The most in any week is six, in Week 4 of 2018 and Week 5 of 2021.",
+        "tone": "",
+        "wide": false
       }
     ]
   }
