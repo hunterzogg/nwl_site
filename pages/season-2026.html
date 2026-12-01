@@ -82,6 +82,8 @@
 /* Inline commentary visuals (an entry's optional `visuals` array, placed via {{visual:id}} in body) */
 .cv { margin: 6px 0 24px; padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
 .cv-title { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 10px; color: var(--text); }
+.cv-h { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.04em; margin: 22px 0 6px; }
+.ti { line-height: 1.55; margin: 0 0 8px; }
 .cv-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
 .cv-table-wrap { overflow-x: auto; }
 .cv table { width: 100%; border-collapse: collapse; font-size: 0.84rem; line-height: 1.4; }
@@ -569,6 +571,9 @@ function commentaryBodyHTML(entry) {
   return entry.body.split(/\n\s*\n/).map(par => {
     const m = par.trim().match(/^\{\{visual:([\w-]+)\}\}$/);
     if (m) return visuals[m[1]] ? commentaryVisualHTML(visuals[m[1]]) : '';
+    const t = par.trim();
+    if (t.startsWith('## ')) return `<h3 class="cv-h">${t.slice(3)}</h3>`;
+    if (t.startsWith('<p')) return t;
     return `<p>${par}</p>`;
   }).join('');
 }

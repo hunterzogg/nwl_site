@@ -117,9 +117,9 @@
     },
     {
       "type": "over_under",
-      "prompt": "How many trades go through between Tuesday and Thursday's trade deadline?",
-      "option_a": "Over 1.5",
-      "option_b": "Under 1.5",
+      "prompt": "How many trades go through between now and tomorrow's 1 p.m. ET trade deadline?",
+      "option_a": "Over 0.5",
+      "option_b": "Under 0.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
@@ -131,7 +131,7 @@
           6,
           4
         ],
-        "note": "2022-2025. Five trades have gone through since Nov 10."
+        "note": "2022-2025. Six trades have gone through since Nov 10."
       }
     },
     {
