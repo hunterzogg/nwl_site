@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T16:01:01.618Z",
+  "generated_at": "2026-12-01T16:02:34.476Z",
   "questions": [
     {
       "id": 36,
@@ -6116,7 +6116,7 @@
       "points": 1,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
@@ -6136,7 +6136,7 @@
       "points": 1,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
@@ -6170,7 +6170,7 @@
       "points": 1,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
@@ -6190,7 +6190,7 @@
       "points": 1,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
@@ -6210,7 +6210,7 @@
       "points": 1,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
@@ -6244,7 +6244,7 @@
       "points": 1,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
@@ -6264,7 +6264,7 @@
       "points": 1,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
@@ -6284,7 +6284,7 @@
       "points": 1,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
@@ -6311,7 +6311,7 @@
       "points": 3,
       "lock_at": "2026-12-04T01:15:00.000Z",
       "correct_option": null,
-      "published": false,
+      "published": true,
       "tolerance": "3",
       "closest_bonus": 1,
       "reference": {
