@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24T19:13:59.876Z",
+  "generated_at": "2026-12-01T15:17:20.709Z",
   "questions": [
     {
       "id": 36,
@@ -5721,8 +5721,34 @@
       "reference": {
         "note": "Top score in each Thanksgiving week: 2022 Palaia 125.9, 2023 Muenchow 152.1, 2024 Larson 123.7, 2025 Muenchow 140.8."
       },
-      "pick_count": 1,
-      "locked": false
+      "pick_count": 6,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Glaser"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Goetz"
+        }
+      ]
     },
     {
       "id": 112,
@@ -5754,8 +5780,34 @@
           124.6
         ]
       },
-      "pick_count": 1,
-      "locked": false
+      "pick_count": 6,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 113,
@@ -5774,8 +5826,34 @@
       "reference": {
         "note": "Line as of Tuesday."
       },
-      "pick_count": 1,
-      "locked": false
+      "pick_count": 6,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "b"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 114,
@@ -5794,8 +5872,34 @@
       "reference": {
         "note": "Line as of Tuesday."
       },
-      "pick_count": 1,
-      "locked": false
+      "pick_count": 6,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 115,
@@ -5821,8 +5925,34 @@
           "2025: 88.5 vs. 97.6"
         ]
       },
-      "pick_count": 1,
-      "locked": false
+      "pick_count": 6,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 116,
@@ -5841,8 +5971,34 @@
       "reference": {
         "note": "Scored 41 in Week 10. The site projects him for 23.4 as of Tuesday. Thanksgiving Day games: Bears at Lions (1:00 p.m. ET), Eagles at Cowboys (4:30), Chiefs at Bills (8:20)."
       },
-      "pick_count": 1,
-      "locked": false
+      "pick_count": 6,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 117,
@@ -5861,8 +6017,34 @@
       "reference": {
         "note": "The site projects Prescott for 19.5 and Allen for 18.1 as of Tuesday. Thanksgiving Day games: Bears at Lions (1:00 p.m. ET), Eagles at Cowboys (4:30), Chiefs at Bills (8:20)."
       },
-      "pick_count": 1,
-      "locked": false
+      "pick_count": 6,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "b"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 118,
@@ -5894,8 +6076,34 @@
           "2026 lines: 153.5"
         ]
       },
-      "pick_count": 1,
-      "locked": false
+      "pick_count": 6,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "147"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "375"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "386"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "150"
+        },
+        {
+          "manager": "Stover",
+          "choice": "178"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "385"
+        }
+      ]
     }
   ]
 }
