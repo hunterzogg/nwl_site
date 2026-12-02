@@ -1,7 +1,7 @@
 [
   {
     "week": 1,
-    "updated_at": "2026-12-01T21:56:16.657276+00:00",
+    "updated_at": "2026-12-02T11:23:26.551424+00:00",
     "games": [
       {
         "home_manager": "Goetz",
@@ -67,7 +67,7 @@
   },
   {
     "week": 2,
-    "updated_at": "2026-12-01T21:56:16.657311+00:00",
+    "updated_at": "2026-12-02T11:23:26.551453+00:00",
     "games": [
       {
         "home_manager": "Conlin",
@@ -133,7 +133,7 @@
   },
   {
     "week": 3,
-    "updated_at": "2026-12-01T21:56:16.657326+00:00",
+    "updated_at": "2026-12-02T11:23:26.551466+00:00",
     "games": [
       {
         "home_manager": "Goetz",
@@ -199,7 +199,7 @@
   },
   {
     "week": 4,
-    "updated_at": "2026-12-01T21:56:16.657339+00:00",
+    "updated_at": "2026-12-02T11:23:26.551478+00:00",
     "games": [
       {
         "home_manager": "Muenchow",
@@ -265,7 +265,7 @@
   },
   {
     "week": 5,
-    "updated_at": "2026-12-01T21:56:16.657353+00:00",
+    "updated_at": "2026-12-02T11:23:26.551490+00:00",
     "games": [
       {
         "home_manager": "Muenchow",
@@ -331,7 +331,7 @@
   },
   {
     "week": 6,
-    "updated_at": "2026-12-01T21:56:16.657366+00:00",
+    "updated_at": "2026-12-02T11:23:26.551501+00:00",
     "games": [
       {
         "home_manager": "Pfaffinger",
@@ -397,7 +397,7 @@
   },
   {
     "week": 7,
-    "updated_at": "2026-12-01T21:56:16.657379+00:00",
+    "updated_at": "2026-12-02T11:23:26.551512+00:00",
     "games": [
       {
         "home_manager": "Larson",
@@ -463,7 +463,7 @@
   },
   {
     "week": 8,
-    "updated_at": "2026-12-01T21:56:16.657393+00:00",
+    "updated_at": "2026-12-02T11:23:26.551523+00:00",
     "games": [
       {
         "home_manager": "Hagan",
@@ -529,7 +529,7 @@
   },
   {
     "week": 9,
-    "updated_at": "2026-12-01T21:56:16.657406+00:00",
+    "updated_at": "2026-12-02T11:23:26.551534+00:00",
     "games": [
       {
         "home_manager": "Conlin",
@@ -595,7 +595,7 @@
   },
   {
     "week": 10,
-    "updated_at": "2026-12-01T21:56:16.657419+00:00",
+    "updated_at": "2026-12-02T11:23:26.551546+00:00",
     "games": [
       {
         "home_manager": "Stover",
@@ -661,7 +661,7 @@
   },
   {
     "week": 11,
-    "updated_at": "2026-12-01T21:56:16.657432+00:00",
+    "updated_at": "2026-12-02T11:23:26.551557+00:00",
     "games": [
       {
         "home_manager": "Hagan",
@@ -727,7 +727,7 @@
   },
   {
     "week": 12,
-    "updated_at": "2026-12-01T21:56:16.657446+00:00",
+    "updated_at": "2026-12-02T11:23:26.551569+00:00",
     "games": [
       {
         "home_manager": "Stover",
@@ -793,7 +793,7 @@
   },
   {
     "week": 13,
-    "updated_at": "2026-12-01T21:56:16.657477+00:00",
+    "updated_at": "2026-12-02T11:23:26.551598+00:00",
     "games": [
       {
         "home_manager": "Glaser",
@@ -812,15 +812,15 @@
       {
         "home_manager": "Prodahl",
         "home_score": 0.0,
-        "home_projected": 105.0,
+        "home_projected": 105.7,
         "away_manager": "Zogg",
         "away_score": 0.0,
         "away_projected": 106.1,
         "winner": "UNDECIDED",
         "line": {
           "favorite": "Zogg",
-          "spread": 1.0,
-          "over_under": 211.0
+          "spread": 0.5,
+          "over_under": 212.0
         }
       },
       {
@@ -840,15 +840,15 @@
       {
         "home_manager": "Goetz",
         "home_score": 0.0,
-        "home_projected": 108.8,
+        "home_projected": 112.7,
         "away_manager": "Hagan",
         "away_score": 0.0,
-        "away_projected": 94.6,
+        "away_projected": 96.2,
         "winner": "UNDECIDED",
         "line": {
           "favorite": "Goetz",
-          "spread": 14.0,
-          "over_under": 203.5
+          "spread": 16.5,
+          "over_under": 209.0
         }
       },
       {
