@@ -1,6 +1,7 @@
 name: Diag trades
 on:
-  workflow_dispatch: {}
+  push:
+    branches: [diag/trades]
 jobs:
   d:
     runs-on: ubuntu-latest
