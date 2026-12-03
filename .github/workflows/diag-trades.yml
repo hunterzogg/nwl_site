@@ -27,15 +27,19 @@ jobs:
           import fetch_espn_transactions as f
           creds = f.load_credentials()
           res = {}
-          for name, q in [("comm", "view=kona_league_communication"), ("comm2", "view=kona_league_communication&topicType=ACTIVITY_TRANSACTIONS"), ("comm3", "view=mTopics")]:
-              try:
-                  res[name] = f.http_get(f"{f.API_HOST}/apis/v3/games/ffl/seasons/2026/segments/0/leagues/39276/communication/?{q}", creds)
-              except Exception as e:
-                  res[name] = {"error": str(e)}
+          base = f"{f.API_HOST}/apis/v3/games/ffl/seasons/2026/segments/0/leagues/39276/communication/?view=kona_league_communication"
+          flt = {"topics": {"filterType": {"value": ["ACTIVITY_TRANSACTIONS"]}, "limit": 1000, "limitPerMessageSet": {"value": 100}, "offset": 0,
+                            "sortMessageDate": {"sortPriority": 1, "sortAsc": False}, "sortFor": {"sortPriority": 2, "sortAsc": False},
+                            "filterIncludeMessageTypeIds": {"value": [244, 224]}}}
+          try:
+              res["flt"] = f.http_get(base, creds, {"X-Fantasy-Filter": json.dumps(flt)})
+          except Exception as e:
+              res["flt"] = {"error": str(e)}
+          print({k: (len(v.get("topics", [])) if isinstance(v, dict) else v) for k, v in res.items()})
           json.dump(res, open("../diag.json", "w"))
           print({k: (list(v.keys()) if isinstance(v, dict) else type(v).__name__) for k, v in res.items()})
           PY
       - name: commit
         run: |
           git config user.name diag; git config user.email diag@users.noreply.github.com
-          git add diag.json && git commit -m "diag output2 [skip ci]" && git push
+          git add diag.json && git commit -m "diag output3 [skip ci]" && git push
