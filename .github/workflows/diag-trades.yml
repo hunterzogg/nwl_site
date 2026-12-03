@@ -2,9 +2,12 @@ name: Diag trades
 on:
   push:
     branches: [diag/trades]
+    paths: ['.github/workflows/diag-trades.yml']
 jobs:
   d:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,5 +34,9 @@ jobs:
               if str(t.get("type","")).startswith("TRADE") or any(i.get("type") in ("TRADE","DRAFT_TRADE") for i in t.get("items", [])):
                   out.append({"id": t.get("id"), "type": t.get("type"), "status": t.get("status"), "team": tm.get(str(t.get("teamId"))), "sp": t.get("scoringPeriodId"), "date": t.get("processDate") or t.get("proposedDate"), "rel": t.get("relatedTransactionId"),
                               "items": [{"type": i.get("type"), "from": tm.get(str(i.get("fromTeamId"))), "to": tm.get(str(i.get("toTeamId"))), "pid": i.get("playerId"), "pick": i.get("overallPickNumber")} for i in t.get("items", [])]})
-          print("TRADEDUMP", json.dumps(out))
+          json.dump(out, open("../diag.json","w")); print("wrote", len(out), "trade rows; types", sorted({o["type"] for o in out}))
           PY
+      - name: commit
+        run: |
+          git config user.name diag; git config user.email diag@users.noreply.github.com
+          git add diag.json && git commit -m "diag output [skip ci]" && git push
