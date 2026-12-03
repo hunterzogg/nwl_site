@@ -25,18 +25,17 @@ jobs:
           import json, sys
           sys.argv = ['x']
           import fetch_espn_transactions as f
-          creds = f.load_credentials(); tm = f.load_team_map()
-          data = f.http_get(f"{f.API_HOST}/apis/v3/games/ffl/seasons/2026/segments/0/leagues/39276?view=mStatus", creds)
-          wk = data.get("scoringPeriodId")
-          tx = f.fetch_all_transactions(39276, 2026, wk, creds)
-          out = []
-          for t in tx:
-              if str(t.get("type","")).startswith("TRADE") or any(i.get("type") in ("TRADE","DRAFT_TRADE") for i in t.get("items", [])):
-                  out.append({"id": t.get("id"), "type": t.get("type"), "status": t.get("status"), "team": tm.get(str(t.get("teamId"))), "sp": t.get("scoringPeriodId"), "date": t.get("processDate") or t.get("proposedDate"), "rel": t.get("relatedTransactionId"),
-                              "items": [{"type": i.get("type"), "from": tm.get(str(i.get("fromTeamId"))), "to": tm.get(str(i.get("toTeamId"))), "pid": i.get("playerId"), "pick": i.get("overallPickNumber")} for i in t.get("items", [])]})
-          json.dump(out, open("../diag.json","w")); print("wrote", len(out), "trade rows; types", sorted({o["type"] for o in out}))
+          creds = f.load_credentials()
+          res = {}
+          for name, q in [("comm", "view=kona_league_communication"), ("comm2", "view=kona_league_communication&topicType=ACTIVITY_TRANSACTIONS"), ("comm3", "view=mTopics")]:
+              try:
+                  res[name] = f.http_get(f"{f.API_HOST}/apis/v3/games/ffl/seasons/2026/segments/0/leagues/39276/communication/?{q}", creds)
+              except Exception as e:
+                  res[name] = {"error": str(e)}
+          json.dump(res, open("../diag.json", "w"))
+          print({k: (list(v.keys()) if isinstance(v, dict) else type(v).__name__) for k, v in res.items()})
           PY
       - name: commit
         run: |
           git config user.name diag; git config user.email diag@users.noreply.github.com
-          git add diag.json && git commit -m "diag output [skip ci]" && git push
+          git add diag.json && git commit -m "diag output2 [skip ci]" && git push
