@@ -181,6 +181,33 @@ def fetch_roster_owners(league_id, season, period, creds, team_map):
     return {e["playerPoolEntry"]["player"]["id"]: team_map.get(str(t["id"])) for t in data.get("teams", []) for e in t["roster"]["entries"]}
 
 
+def fetch_trade_feed(league_id, season, creds):
+    """Executed trades from the league's activity feed (ESPN's "communication" topics).
+
+    Unlike mTransactions2 (which shows a trade's players only to the teams in it), the activity feed lists every
+    executed trade for the whole league: one topic per trade, with a messageTypeId 244 message per player moved
+    (fromTeamId -> toTeamId, targetId = playerId; negative ids are Head Coaches, same encoding as the draft).
+    Returns [{"ms": topic time, "legs": [(fromTeamId, toTeamId, playerId)]}]. Roster reconstruction from lineups misses
+    pieces when a player passes through several teams in a few days (Nov 2026: Dak Prescott went Larson -> Prodahl
+    -> Conlin, and a 3-for-3 was split into two trades), so this is the primary source and the roster diff is the fallback."""
+    flt = {"topics": {"filterType": {"value": ["ACTIVITY_TRANSACTIONS"]}, "limit": 1000, "limitPerMessageSet": {"value": 100}, "offset": 0,
+                      "sortMessageDate": {"sortPriority": 1, "sortAsc": False}, "sortFor": {"sortPriority": 2, "sortAsc": False},
+                      "filterIncludeMessageTypeIds": {"value": [244]}}}
+    try:
+        data = http_get(f"{API_HOST}/apis/v3/games/ffl/seasons/{season}/segments/0/leagues/{league_id}/communication/?view=kona_league_communication",
+                        creds, {"X-Fantasy-Filter": json.dumps(flt)})
+    except Exception as e:  # noqa: BLE001 - the roster-diff fallback still works without it
+        print(f"  WARNING: trade activity feed unavailable ({e}); using roster reconstruction only")
+        return []
+    feed = []
+    for topic in data.get("topics", []):
+        legs = [(m["from"], m["to"], m["targetId"]) for m in topic.get("messages", [])
+                if m.get("messageTypeId") == 244 and m.get("from") and m.get("to") and m.get("targetId")]
+        if legs:
+            feed.append({"ms": topic.get("date") or 0, "legs": legs})
+    return feed
+
+
 def detect_trades(all_tx, args, current_week, creds, team_map):
     """Completed trades for the season, as trades.json-style dicts with player ids/picks still unresolved.
 
@@ -204,6 +231,7 @@ def detect_trades(all_tx, args, current_week, creds, team_map):
         if period not in rosters:
             rosters[period] = fetch_roster_owners(args.league_id, args.season, period, creds, team_map)
         return rosters[period]
+    feed = fetch_trade_feed(args.league_id, args.season, creds)
     trades, explained = [], set()
     for key, rows in sorted(groups.items(), key=lambda kv: min(ms(t) for t in kv[1])):
         when = min(ms(t) for t in rows)
@@ -216,6 +244,11 @@ def detect_trades(all_tx, args, current_week, creds, team_map):
                     explained.add(v)
             teams = sorted({team_map.get(str(a)) for a, b, _ in legs} | {team_map.get(str(b)) for a, b, _ in legs})
             received = {m: [x for a, b, x in legs if team_map.get(str(b)) == m] for m in teams}
+        elif (hit := next((f for f in feed if abs(f["ms"] - when) <= 15 * 60 * 1000), None)):
+            teams = sorted({team_map.get(str(a)) for a, b, _ in hit["legs"]} | {team_map.get(str(b)) for a, b, _ in hit["legs"]})
+            received = {m: [("player", pid) for a, b, pid in hit["legs"] if team_map.get(str(b)) == m] for m in teams}
+            explained |= {pid for _, _, pid in hit["legs"]}
+            feed.remove(hit)
         else:
             period = max(1, rows[0].get("scoringPeriodId") or 1)
             before = dict(roster(max(0, period - 1)))
