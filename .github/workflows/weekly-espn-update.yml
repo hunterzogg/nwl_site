@@ -10,24 +10,27 @@ name: Weekly ESPN Update
 # schedule + playoff format), matchups.json (incl. live scores for the week in progress),
 # trade_values.json and power_rankings.json.
 #
-# Schedule is a handful of runs on real NFL game days (Thu/Sun/Mon) plus one daily catch-all on
+# Schedule (see the on: block): a daily 6am ET run plus post-game runs on NFL nights. Older note: 
 # the other four days (to pick up projection movement from injury news / waiver moves). All times
 # are UTC and approximate ET assuming EDT (UTC-4) - they'll land about an hour earlier on the
 # clock once daylight saving ends in November, which is fine for this purpose.
 on:
   schedule:
-    - cron: '0 13 * * 2,3,5,6'  # Tue/Wed/Fri/Sat catch-all, ~9am ET
-    - cron: '0 16 * * 4'        # Thu pre-game, ~noon ET
-    - cron: '30 3 * * 5'        # Thu post-TNF (~11:30pm ET Thu = Fri 03:30 UTC)
-    - cron: '0 13 * * 0'        # Sun pre-game, ~9am ET
-    - cron: '15 20 * * 0'       # Sun after early window, ~4:15pm ET
-    - cron: '30 23 * * 0'       # Sun after late-afternoon window, ~7:30pm ET
-    - cron: '45 3 * * 1'        # Sun post-SNF (~11:45pm ET Sun = Mon 03:45 UTC)
-    - cron: '45 3 * * 2'        # Mon post-MNF (~11:45pm ET Mon = Tue 03:45 UTC)
-    # Daily 6am ET refresh. GitHub cron is UTC-only, so both 10:00 and 11:00 UTC are scheduled and
-    # the gate job below lets only the one that lands on 6am America/New_York (EDT vs EST) through.
-    - cron: '0 10 * * *'
-    - cron: '0 11 * * *'
+    # Target times (America/New_York): daily 6:00am; Thu 11:45pm; Sun 4:30pm, 7:30pm, 11:45pm;
+    # Mon 11:45pm. GitHub cron is UTC-only, so each target is scheduled at both its EDT and EST UTC
+    # times and the gate job below lets only the run that actually lands on the target ET time through.
+    - cron: '0 10 * * *'    # 6:00am ET (EDT)
+    - cron: '0 11 * * *'    # 6:00am ET (EST)
+    - cron: '45 3 * * 5'    # Thu 11:45pm ET (EDT)
+    - cron: '45 4 * * 5'    # Thu 11:45pm ET (EST)
+    - cron: '30 20 * * 0'   # Sun 4:30pm ET (EDT)
+    - cron: '30 21 * * 0'   # Sun 4:30pm ET (EST)
+    - cron: '30 23 * * 0'   # Sun 7:30pm ET (EDT)
+    - cron: '30 0 * * 1'    # Sun 7:30pm ET (EST)
+    - cron: '45 3 * * 1'    # Sun 11:45pm ET (EDT)
+    - cron: '45 4 * * 1'    # Sun 11:45pm ET (EST)
+    - cron: '45 3 * * 2'    # Mon 11:45pm ET (EDT)
+    - cron: '45 4 * * 2'    # Mon 11:45pm ET (EST)
   workflow_dispatch: {}  # lets you trigger a manual run from the Actions tab any time
 
 # Same group as pickem-ops.yml so the two never push at the same moment.
@@ -42,14 +45,26 @@ jobs:
       run: ${{ steps.g.outputs.run }}
     steps:
       - id: g
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
-          SCHED="${{ github.event.schedule }}"
-          HOUR=$(TZ=America/New_York date +%H)
-          if { [ "$SCHED" = "0 10 * * *" ] || [ "$SCHED" = "0 11 * * *" ]; } && [ "$HOUR" != "06" ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          if os.environ["EVENT"] != "schedule":
+              print("run=true"); raise SystemExit
+          now = datetime.now(ZoneInfo("America/New_York"))
+          mins = now.weekday() * 1440 + now.hour * 60 + now.minute   # Mon=0
+          slots = [(d, 6 * 60) for d in range(7)]                    # daily 6:00am
+          slots += [(3, 23 * 60 + 45), (6, 16 * 60 + 30), (6, 19 * 60 + 30), (6, 23 * 60 + 45), (0, 23 * 60 + 45)]
+          ok = False
+          for d, m in slots:
+              t = d * 1440 + m
+              if 0 <= (mins - t) % 10080 <= 50:                          # up to 50 min late
+                  ok = True
+          print("run=" + ("true" if ok else "false"))
+          PY
 
   update:
     needs: gate
