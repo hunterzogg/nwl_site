@@ -10,10 +10,7 @@ name: Weekly ESPN Update
 # schedule + playoff format), matchups.json (incl. live scores for the week in progress),
 # trade_values.json and power_rankings.json.
 #
-# Schedule (see the on: block): a daily 6am ET run plus post-game runs on NFL nights. Older note: 
-# the other four days (to pick up projection movement from injury news / waiver moves). All times
-# are UTC and approximate ET assuming EDT (UTC-4) - they'll land about an hour earlier on the
-# clock once daylight saving ends in November, which is fine for this purpose.
+# Schedule: see the on: block below (all times America/New_York, daylight-saving aware).
 on:
   schedule:
     # Target times (America/New_York): daily 6:00am; Thu 11:45pm; Sun 4:30pm, 7:30pm, 11:45pm;
