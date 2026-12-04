@@ -18,9 +18,13 @@ on:
         required: true
         default: 'snapshot'
         type: choice
-        options: [snapshot, grade, seed, publish, update]
+        options: [snapshot, grade, seed, publish, update, reset-password]
       week:
         description: 'Week number (publish only)'
+        required: false
+        default: ''
+      manager:
+        description: 'Manager name (reset-password only)'
         required: false
         default: ''
 
@@ -38,6 +42,7 @@ jobs:
       POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
       CMD: ${{ github.event_name == 'schedule' && 'snapshot' || inputs.command }}
       WEEK: ${{ inputs.week }}
+      MANAGER: ${{ inputs.manager }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,6 +57,8 @@ jobs:
         run: |
           if [ "$CMD" = "publish" ]; then
             node scripts/pickem_ops.js publish --week "$WEEK"
+          elif [ "$CMD" = "reset-password" ]; then
+            node scripts/pickem_ops.js reset-password --manager "$MANAGER"
           else
             node scripts/pickem_ops.js "$CMD"
           fi
