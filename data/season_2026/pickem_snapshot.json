@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:57:03.792Z",
+  "generated_at": "2026-12-08T15:58:23.355Z",
   "questions": [
     {
       "id": 36,
@@ -6122,8 +6122,46 @@
       "reference": {
         "note": "Projected highest as of Tuesday: Glaser 110.3, Goetz 107.6, Zogg 106.6, Prodahl 106.0."
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "Glaser"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Glaser"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Zogg"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Glaser"
+        }
+      ]
     },
     {
       "id": 120,
@@ -6156,8 +6194,46 @@
           148.7
         ]
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "b"
+        },
+        {
+          "manager": "Larson",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 121,
@@ -6176,8 +6252,46 @@
       "reference": {
         "note": "Line as of Tuesday."
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "b"
+        },
+        {
+          "manager": "Larson",
+          "choice": "a"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 122,
@@ -6196,8 +6310,46 @@
       "reference": {
         "note": "Line as of Tuesday."
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 123,
@@ -6230,8 +6382,46 @@
           5
         ]
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 124,
@@ -6250,8 +6440,46 @@
       "reference": {
         "note": "The site projects Mahomes for 14.6 and Stafford for 12.0 as of Tuesday."
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "a"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 125,
@@ -6270,8 +6498,46 @@
       "reference": {
         "note": "The site projects Walker for 16.6 as of Tuesday."
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "a"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 126,
@@ -6297,8 +6563,46 @@
           4
         ]
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "b"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "a"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 127,
@@ -6332,8 +6636,46 @@
           77.1
         ]
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "57"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "73"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "68"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "63"
+        },
+        {
+          "manager": "Larson",
+          "choice": "68.3"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "62"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "88"
+        },
+        {
+          "manager": "Stover",
+          "choice": "69"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "67"
+        }
+      ]
     }
   ]
 }
