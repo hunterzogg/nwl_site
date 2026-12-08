@@ -5,6 +5,8 @@ const path = require('path');
 const DATA_DIR = path.join(process.cwd(), 'data');
 const SKIP = new Set(['player_weeks']); // nested file; exposed below as a flattened table instead
 const cache = {};
+const extras = {}; // tables supplied at request time (e.g. Pick'em rows from the database)
+function setExtra(name, rows) { extras[name] = rows; cache[name] = rows; }
 
 function listDatasets() {
   const out = [];
@@ -18,6 +20,7 @@ function listDatasets() {
     }
   };
   scan(DATA_DIR, '');
+  out.push(...Object.keys(extras));
   out.push('player_weeks', 'team_games', 'team_seasons', 'trade_assets'); // virtual tables built below
   return out.sort();
 }
@@ -248,4 +251,4 @@ function getJson({ dataset, key }) {
   return s.length > 12000 ? { truncated: true, text: s.slice(0, 12000) } : d;
 }
 
-module.exports = { describe, query, streaks, getJson, listDatasets };
+module.exports = { describe, query, streaks, getJson, listDatasets, setExtra };
