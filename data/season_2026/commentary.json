@@ -4285,7 +4285,7 @@
     "week": 14,
     "published": true,
     "title": "Final Week: One Spot, One Division, and a Double Only Conlin Has Done",
-    "body": "Hagan's 126 led a dud of a Week 13, and only he and Larson (110) reached 100. Only two regular-season weeks since 2022 had fewer 100-point teams (zero in Week 1 of 2023, one in Week 6 of 2022). The average team scored 88, 10% under the season's 98.\n\n{{visual:week13-scores}}\n\nTwo games came down to a rounding error. Stover beat Conlin 93.38-92.92, the 20th-closest of 1,351 games in league history, and Ainsworth edged Pfaffinger 82.26-80.82. Glaser was a 25.5-point favorite over Palaia and won 66-60, the lowest winning score of the season. Palaia's 59.92 is the third-lowest score of 2026, and he owns two of the three. Prodahl beat Zogg 96-86, which leaves Zogg at 0% and moves Prodahl to 87%.\n\n## The double\n\nGoetz is 7-6, and he leads the league in both points for (1,447) and points against (1,401). Only one team has ended a regular season on top of both lists: Conlin in 2013, with 1,410 each.\n\n{{visual:pf-pa-leaders}}\n\nHis points-for lead is safe (62 over Ainsworth). The points-against lead is not: he is 8 points ahead of Pfaffinger, and the two of them will fight it out through the final week.\n\n{{visual:pf-pa}}\n\n## Final week: what's left\n\nFive teams are in: Ainsworth, Larson, Stover, Glaser and Goetz. The last playoff spot is Prodahl against Palaia. Prodahl's odds are up from 52% to 87%, and Palaia's are down from 51% to 13%.\n\n{{visual:odds-line}}\n\nGoetz at Prodahl settles it all at once: the winner takes the Bronze division and the #3 seed. If Prodahl loses he still gets in 80% of the time, because Palaia would need to beat Larson and then win the tiebreaker. Goetz is in either way, as the #6 if he loses. Ainsworth (10-3) holds the #1 seed over Larson (10-3) because of the tiebreaker on total points (1,385 to 1,282), and he only loses it by losing to Conlin while Larson beats Palaia.\n\n{{visual:scenarios}}\n\nPalaia at Larson is the interesting one. Palaia beat Larson nine straight times from 2018 through 2025 before Larson ended it in Week 2. Larson is a 5-point favorite and carries a seven-game win streak into the finale. Conlin, Hagan, Muenchow, Pfaffinger and Zogg are all at 0%.\n",
+    "body": "Hagan's 126 led a dud of a Week 13, and only he and Larson (110) reached 100. Only two regular-season weeks since 2022 had fewer 100-point teams (zero in Week 1 of 2023, one in Week 6 of 2022). The average team scored 88, 10% under the season's 98.\n\n{{visual:week13-scores}}\n\nTwo games came down to a rounding error. Stover beat Conlin 93.38-92.92, the 20th-closest of 1,351 games in league history, and Ainsworth edged Pfaffinger 82.26-80.82. Glaser was a 25.5-point favorite over Palaia and won 66-60, the lowest winning score of the season. Palaia's 59.92 is the third-lowest score of 2026, and he owns two of the three. Prodahl beat Zogg 96-86, which leaves Zogg at 0% and moves Prodahl to 87%.\n\n## The double\n\nGoetz is 7-6, and he leads the league in both points for (1,447) and points against (1,401). Only one team has ended a regular season on top of both lists: Conlin in 2013, with 1,410 each.\n\n{{visual:pf-pa-leaders}}\n\nHis points-for lead is safe (62 over Ainsworth). The points-against lead is not: he is 8 points ahead of Pfaffinger, and the two of them will fight it out through the final week.\n\n{{visual:pf-pa}}\n\n## Best ball\n\nIf every team and every opponent had played the best lineup from its roster each week, the standings shift for six teams. Pfaffinger would be 7-6 instead of 4-9, the biggest gap. Larson's 10-3 becomes 8-5, and Ainsworth's 10-3 becomes 9-4. For the last playoff spot, Prodahl would be 8-5 and Palaia 5-8, so the real race is closer than it would be on best ball.\n\n{{visual:best-ball}}\n\n## Final week: what's left\n\nFive teams are in: Ainsworth, Larson, Stover, Glaser and Goetz. The last playoff spot is Prodahl against Palaia. Prodahl's odds are up from 52% to 87%, and Palaia's are down from 51% to 13%.\n\n{{visual:odds-line}}\n\nGoetz at Prodahl settles it all at once: the winner takes the Bronze division and the #3 seed. If Prodahl loses he still gets in 80% of the time, because Palaia would need to beat Larson and then win the tiebreaker. Goetz is in either way, as the #6 if he loses. Ainsworth (10-3) holds the #1 seed over Larson (10-3) because of the tiebreaker on total points (1,385 to 1,282), and he only loses it by losing to Conlin while Larson beats Palaia.\n\n{{visual:scenarios}}\n\nPalaia at Larson is the interesting one. Palaia beat Larson nine straight times from 2018 through 2025 before Larson ended it in Week 2. Larson is a 5-point favorite and carries a seven-game win streak into the finale. Conlin, Hagan, Muenchow, Pfaffinger and Zogg are all at 0%.\n",
     "visuals": [
       {
         "id": "week13-scores",
@@ -4480,6 +4480,136 @@
             "_hl": true
           }
         ]
+      },
+      {
+        "id": "best-ball",
+        "type": "table",
+        "title": "Best-Ball Standings Through Week 13",
+        "columns": [
+          {
+            "key": "mgr",
+            "label": "Team",
+            "manager": true
+          },
+          {
+            "key": "act",
+            "label": "Actual",
+            "num": true
+          },
+          {
+            "key": "bb",
+            "label": "Best Ball",
+            "num": true
+          },
+          {
+            "key": "left",
+            "label": "Bench Pts Left",
+            "num": true
+          }
+        ],
+        "rows": [
+          {
+            "mgr": "Ainsworth",
+            "act": "10-3",
+            "bb": "9-4",
+            "left": "148.7",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Larson",
+            "act": "10-3",
+            "bb": "8-5",
+            "left": "198.1",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Stover",
+            "act": "8-5",
+            "bb": "8-5",
+            "left": "159.5"
+          },
+          {
+            "mgr": "Glaser",
+            "act": "8-5",
+            "bb": "7-6",
+            "left": "228.1",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Goetz",
+            "act": "7-6",
+            "bb": "7-6",
+            "left": "101.5"
+          },
+          {
+            "mgr": "Prodahl",
+            "act": "7-6",
+            "bb": "8-5",
+            "left": "174.4",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Palaia",
+            "act": "6-7",
+            "bb": "5-8",
+            "left": "113.0",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Hagan",
+            "act": "5-8",
+            "bb": "5-8",
+            "left": "139.7"
+          },
+          {
+            "mgr": "Zogg",
+            "act": "5-8",
+            "bb": "6-7",
+            "left": "205.2",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Conlin",
+            "act": "4-9",
+            "bb": "4-9",
+            "left": "155.6"
+          },
+          {
+            "mgr": "Muenchow",
+            "act": "4-9",
+            "bb": "4-9",
+            "left": "220.2"
+          },
+          {
+            "mgr": "Pfaffinger",
+            "act": "4-9",
+            "bb": "7-6",
+            "left": "151.6",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          }
+        ],
+        "note": null
       },
       {
         "id": "pf-pa",
