@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Playoff Scenarios 2026 — National Wayzata League</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=19">
+<style>
+/* Playoff scenarios: the scenario tables from a commentary entry's `subpage_content["playoff-scenarios"]`
+   (body + visuals, same shapes as the recap). ?week=N picks the entry; ?embed=1 hides the chrome for the Commentary sub-tab. */
+.ss-back{display:inline-block;margin-bottom:10px;font-family:var(--font-mono);font-size:.78rem;color:var(--live-bright);text-decoration:none}
+.ss-back:hover{text-decoration:underline}
+html.embed,html.embed body{background:transparent}
+html.embed .ss-back,html.embed .hx-hero,html.embed footer,html.embed .site-nav,html.embed nav.nav{display:none!important}
+html.embed .container{padding:0!important;max-width:none}
+.ps-body{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 28px;line-height:1.75;font-size:1rem;margin-bottom:32px}
+.ps-body>*{max-width:74ch}
+.ps-body .cv{max-width:none}
+.ps-body p{margin:0 0 1em}
+.cv { margin: 6px 0 24px; padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.cv-title { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 10px; color: var(--text); }
+.cv-h { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.04em; margin: 22px 0 6px; }
+.cv-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+.cv-table-wrap { overflow-x: auto; }
+.cv table { width: 100%; border-collapse: collapse; font-size: 0.84rem; line-height: 1.4; }
+.cv th { text-align: left; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.cv td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.cv tr:last-child td { border-bottom: none; }
+.cv .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.cv td.em { color: var(--live-bright); font-weight: 600; }
+.cv tr.top td { border-top: 2px solid rgba(255,255,255,0.22); }
+.cv tr.hl td { background: rgba(61, 95, 224, 0.08); }
+@media (max-width: 640px) { .ps-body { padding: 16px; } .cv { padding: 12px 10px; } .cv th, .cv td { padding: 6px 5px; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+
+<div class="container" style="padding-top: 24px;">
+  <a class="ss-back" href="season-2026.html#commentary">&larr; Back to commentary</a>
+  <header class="hx-hero live">
+    <div class="hx-eyebrow"><span class="nav-live-dot"></span> 2026 Season</div>
+    <h1>Playoff Scenarios</h1>
+    <p>What each result does to every seed, and to the consolation bracket.</p>
+  </header>
+  <div id="psRoot"><p>Loading…</p></div>
+</div>
+
+<footer>National Wayzata League &middot; est. 2013</footer>
+
+<script src="../assets/js/shared.js?v=25"></script>
+<script>
+let managers = [];
+function tableHTML(v) {
+  const title = v.title ? `<div class="cv-title">${v.title}</div>` : '';
+  const note = v.note ? `<div class="cv-note">${v.note}</div>` : '';
+  const head = v.columns.map(c => `<th class="${c.num ? 'num' : ''}">${c.label}</th>`).join('');
+  const body = v.rows.map(r => `<tr class="${[r._hl ? 'hl' : '', r._top ? 'top' : ''].join(' ').trim()}">${v.columns.map(c => {
+    const val = r[c.key] === undefined || r[c.key] === null ? '' : r[c.key];
+    const cls = [c.num ? 'num' : '', (r._em || []).includes(c.key) ? 'em' : ''].join(' ').trim();
+    return `<td class="${cls}">${c.manager && val ? managerTag(managers, val) : val}</td>`;
+  }).join('')}</tr>`).join('');
+  return `<div class="cv">${title}<div class="cv-table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${note}</div>`;
+}
+function bodyHTML(c) {
+  const vis = {}; (c.visuals || []).forEach(v => { vis[v.id] = v; });
+  return c.body.split(/\n\s*\n/).map(par => {
+    const t = par.trim();
+    const m = t.match(/^\{\{visual:([\w-]+)\}\}$/);
+    if (m) return vis[m[1]] ? tableHTML(vis[m[1]]) : '';
+    if (t.startsWith('## ')) return `<h3 class="cv-h">${t.slice(3)}</h3>`;
+    return `<p>${t}</p>`;
+  }).join('');
+}
+(async () => {
+  const embedded = document.documentElement.classList.contains('embed');
+  if (!embedded) renderNav('2026 hub');
+  const [mgrs, commentary] = await Promise.all([getManagers(), loadData('season_2026/commentary')]);
+  managers = mgrs;
+  const wk = Number(new URLSearchParams(location.search).get('week'));
+  const entry = commentary.find(x => x.week === wk && x.published) ||
+    commentary.filter(x => x.published && x.subpage_content && x.subpage_content['playoff-scenarios']).pop();
+  const c = entry && entry.subpage_content && entry.subpage_content['playoff-scenarios'];
+  document.getElementById('psRoot').innerHTML = c ? `<div class="ps-body">${bodyHTML(c)}</div>` : '<p>No scenarios published yet.</p>';
+  if (embedded && parent !== window) {
+    const box = document.querySelector('.container');
+    const send = () => parent.postMessage({ nwlEmbedHeight: box.getBoundingClientRect().bottom + scrollY }, location.origin);
+    new ResizeObserver(send).observe(document.body);
+    send();
+  }
+})();
+</script>
+</body>
+</html>
