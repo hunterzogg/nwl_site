@@ -1863,8 +1863,12 @@ zero-or-negative starters for weeks 1-6: identical.
 ## 2026 trades in the Transaction Log, Trade Database and Trade Grades (added Oct 22 2026)
 
 - **Detection** (`scripts/fetch_espn_transactions.py`: `detect_trades` / `write_trades`, run by the daily Action):
-  ESPN's mTransactions2 only lists the items of trades that involve the account's own team (Zogg). For
-  other teams' trades the moved players are inferred from per-period rosters (mRoster): the roster before
+  ESPN's mTransactions2 only lists the items of trades that involve the account's own team (Zogg). **Since Dec 3,
+  2026 the primary source is the league activity feed** (`fetch_trade_feed`: the `/communication/` endpoint with an
+  `X-Fantasy-Filter` header, `filterIncludeMessageTypeIds: [244]`; each executed trade is a set of messages with
+  `from`, `to` and `targetId` = playerId, negative = Head Coach), which lists every piece. The roster-diff method
+  below is only the fallback, because it broke when a player moved through several teams in days (Prescott went
+  Larson -> Prodahl -> Conlin; Waddle and Freiermuth were missing). Per-period roster inference (mRoster): the roster before
   the trade (with adds/drops made earlier that day applied, e.g. Conlin's same-day waiver claim of Kendrick
   Bourne) vs. the roster after, ignoring later adds by the receiving team. Draft-pick trades show as "Pick N"
   and the Trade Database adds who the pick was used on (`picks_used_on`, from the 2026 draft data).
@@ -2008,3 +2012,69 @@ work. Both now run in GitHub Actions, which already hold the secrets.
 - Both workflows share a `nwl-data` concurrency group so they never push at the same time. A workflow only shows up
   under the Actions tab's "Run workflow" button once it is on the default branch.
 - Still manual: the ADMIN_PASSCODE (never typed by Claude), and refreshing ESPN cookies when they expire.
+
+
+## Design decisions from the Dec 3-8, 2026 sessions (Weeks 13-14)
+
+Read this before the next weekly update. Hunter's standing rule: once he says "Approve", Claude merges the PR and runs
+the workflows itself (PRs via the REST API, `PUT .../pulls/N/merge` squash once `mergeable_state` is clean and the
+Vercel status is success; workflows via `POST .../actions/workflows/<id>/dispatches`).
+
+**Automation**
+- **Refresh schedule:** daily 6am ET, Thu 11:45pm, Sun 4:30/7:30/11:45pm, Mon 11:45pm (`weekly-espn-update.yml`).
+  GitHub starts scheduled runs hours late, so the `gate` job does NOT use the clock. It reads `github.event.schedule`
+  (the cron that fired) and compares it with the current EDT/EST offset, so each target has an EDT and an EST cron
+  and only the matching one runs. (The first gate allowed 0-50 minutes after the slot and skipped every real run
+  from Dec 3 to Dec 8.) Manual runs always pass.
+- **Pick'em Ops** (`pickem-ops.yml`): snapshot, grade, seed, publish (needs `week`), update, and `reset-password`
+  (needs `manager`; clears the hash so the next login sets a new password, same as the admin page). A run queues
+  behind any other run in the `nwl-data` concurrency group, so it can sit "pending" for minutes.
+- **Run Script** (`run-script.yml`, manual): runs one `.py`/`.js` under `scripts/` with the ESPN login and
+  `POSTGRES_URL`, commits stdout to `ops_output/<name>.txt` and any changed `data/`. The repo is public, so scripts must
+  never print credentials. Hunter asked for this so sessions are never blocked waiting on secrets.
+- **Best ball is already in the repo:** `best_ball.json` is rewritten on every pull. Do not say it needs ESPN access.
+- Snapshot of Pick'em picks shows individual picks only for locked questions (public repo).
+
+**Weekly commentary conventions (Hunter's calls)**
+- Lead with visuals, short paragraphs. Standing: week scores bar, PF vs PA scatter, playoff-odds line (append the new
+  week from `nwl_sim.js`, do not recompute old points), scenarios, best-ball table (from `best_ball.json`, highlight
+  rows whose best-ball record differs).
+- Playoff scenarios: seeding is 3 division winners = seeds 1-3, next 3 records = 4-6, tiebreak TOTAL_POINTS_SCORED.
+  Enumerate every remaining game (6 games = 64 outcomes), find which games actually move each seed, present (a) each
+  team's own win/lose result and (b) a small table per group of games that move seeds together, and state the exact
+  total-points margin needed whenever a tie is decided on points. Say which games change nothing.
+- Deadline-week content: per-manager section (`## Manager (record, odds)` + `<p class="ti">` with one Minor and one
+  Major trade idea, always present even when nothing is "very beneficial"); no trade table; no Prodahl-only table
+  unless he has the widest range of outcomes; no lines table when asked to remove it; blockbusters table lists the
+  players on each side, two rows per trade; with/without-trade replay covers 1st-12th including the consolation bracket.
+- Replay method (`cf.py`, scratch): adjust each score by received starters' points minus the other side's started
+  points; replay division winners (1-3), wild cards (4-6), the 6-team bracket and 3rd/5th place games, then the
+  consolation ladder: non-playoff teams by W then PF, Week 15 pairs 7v8, 9v10, 11v12, each later round puts winners
+  (in prior order) then losers and pairs them (1,2),(3,4),(5,6); Week 17 decides places 7-12. Validated against all
+  12 real finishes 2022-2025.
+- Renderer (`pages/season-2026.html`): `## ` lines become `<h3 class="cv-h">`, `### ` should be added if used
+  (the body renderer currently handles `## ` and raw `<p` lines only; `###` lines render as plain text), table cells
+  take raw HTML so `<br>` stacks lines, rows take `_hl`, `_top`, `_em`. **Mobile rule:** table cells do not wrap, so
+  keep each line under ~27 characters and break with `<br>`; check on a 430px viewport before publishing.
+- "Games missed" analysis: nflverse injuries and weekly stats against drafted rosters, excluding players dropped
+  before the injury (use `player_weeks.json` snapshots). Five-team trade ideas were found by simulated annealing over
+  `evaluateTrade`.
+
+**Pick'em prop design**
+- Avoid several head-to-heads in one week; mix in over/unders, pick-a-manager (most and fewest points), a spread
+  cover, teams at 100+, games decided by under 5 points, and Thursday-night player over/unders.
+- Thursday props use lesser-known players so the answer is not obvious (everyone picks the star). Lock time is
+  Thursday kickoff in UTC (8:15pm ET = 01:15Z the next day).
+- Longshot can be a team score (lowest score, tolerance 3) or one player's exact fantasy score (tolerance 3, closest
+  bonus 1). Do not state previous scores in question text; reference tiles carry the weekly history (extend the arrays
+  each week). Fun Facts always get a longshot-result card (real number, who landed in the window, closest, furthest).
+- Grades go in `pickem_grades.json` and are written by the `grade` run after the PR is approved; the PR is the
+  sign-off. Player points for Thursday props come from `player_weeks.json`.
+- A "trade count" prop counts trades dated between the question and the deadline in `trades.json`.
+
+**Facts and checks worth keeping**
+- Historical stats: use the whole league history (2013 on); `matchup_results.json` has exact scores and pairings for
+  every season. Only Conlin (2013, 1,410 PF and 1,410 PA) has led a season in both points for and against; Goetz led
+  both through Week 13 of 2026. Scoring eras differ, so use season-relative comparisons for scoring levels.
+- Round team and player points to whole numbers unless two scores are within a few points.
+- Before saying a tool or data source is unavailable, look in the repo (`data/`, `scripts/`, workflows) first.
