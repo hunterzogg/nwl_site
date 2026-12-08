@@ -44,6 +44,7 @@ jobs:
       - id: g
         env:
           EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import os
@@ -51,15 +52,18 @@ jobs:
           from zoneinfo import ZoneInfo
           if os.environ["EVENT"] != "schedule":
               print("run=true"); raise SystemExit
-          now = datetime.now(ZoneInfo("America/New_York"))
-          mins = now.weekday() * 1440 + now.hour * 60 + now.minute   # Mon=0
-          slots = [(d, 6 * 60) for d in range(7)]                    # daily 6:00am
-          slots += [(3, 23 * 60 + 45), (6, 16 * 60 + 30), (6, 19 * 60 + 30), (6, 23 * 60 + 45), (0, 23 * 60 + 45)]
-          ok = False
-          for d, m in slots:
-              t = d * 1440 + m
-              if 0 <= (mins - t) % 10080 <= 50:                          # up to 50 min late
-                  ok = True
+          # GitHub often starts scheduled runs hours late, so go by WHICH cron fired, not the clock.
+          # Each target has an EDT and an EST cron; only the one that matches today's UTC offset runs.
+          off = int(datetime.now(ZoneInfo("America/New_York")).utcoffset().total_seconds() // 60)  # -240 or -300
+          mi, hr, _, _, dow = os.environ["CRON"].split()
+          utc = int(hr) * 60 + int(mi)
+          slots = [(3, 23 * 60 + 45), (6, 16 * 60 + 30), (6, 19 * 60 + 30), (6, 23 * 60 + 45), (0, 23 * 60 + 45)]  # Mon=0
+          if dow == "*":
+              ok = (utc + off) % 1440 == 6 * 60                       # daily 6:00am
+          else:
+              t = ((int(dow) - 1) % 7) * 1440 + utc                   # cron Sun=0 -> Mon=0
+              t = (t + off) % 10080
+              ok = any(t == d * 1440 + m for d, m in slots)
           print("run=" + ("true" if ok else "false"))
           PY
 
