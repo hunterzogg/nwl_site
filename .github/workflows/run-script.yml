@@ -1,0 +1,86 @@
+name: Run Script
+
+# Runs one committed script with the repo secrets, so nothing has to wait for someone to paste credentials:
+# the ESPN login is written to scripts/espn_credentials.json (gitignored, removed at the end) and POSTGRES_URL is in
+# the environment. Only .py and .js files under scripts/ can run. The script's output is committed to
+# ops_output/<name>.txt (the repo is public, so scripts must never print credentials). Manual runs only.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Path under scripts/ (e.g. scripts/compute_best_ball.py)'
+        required: true
+        type: string
+      args:
+        description: 'Arguments for the script'
+        required: false
+        default: ''
+        type: string
+
+concurrency:
+  group: nwl-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+      SCRIPT: ${{ inputs.script }}
+      ARGS: ${{ inputs.args }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: pip install certifi
+
+      - run: npm ci
+
+      - name: Write ESPN credentials from secrets
+        run: |
+          cat > scripts/espn_credentials.json <<CREDS
+          {"espn_s2": "${{ secrets.ESPN_S2 }}", "swid": "${{ secrets.ESPN_SWID }}"}
+          CREDS
+
+      - name: Run the script
+        run: |
+          case "$SCRIPT" in scripts/*) ;; *) echo "Only scripts under scripts/ can run"; exit 1;; esac
+          case "$SCRIPT" in *..*) echo "No .. in the path"; exit 1;; esac
+          case "$SCRIPT" in
+            *.py) cmd=python3 ;;
+            *.js) cmd=node ;;
+            *) echo "Only .py and .js files can run"; exit 1 ;;
+          esac
+          mkdir -p ops_output
+          name=$(basename "$SCRIPT" | sed 's/\.[^.]*$//')
+          set +e
+          $cmd "$SCRIPT" $ARGS > "ops_output/$name.txt" 2>&1
+          code=$?
+          set -e
+          tail -n 40 "ops_output/$name.txt"
+          exit $code
+
+      - name: Commit the output and any changed data
+        if: always()
+        run: |
+          rm -f scripts/espn_credentials.json
+          git config user.name "nwl-site-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ops_output data
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Run $SCRIPT [skip ci]"
+            git pull --rebase
+            git push
+          fi
