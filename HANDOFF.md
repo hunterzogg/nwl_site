@@ -2052,8 +2052,8 @@ Vercel status is success; workflows via `POST .../actions/workflows/<id>/dispatc
   consolation ladder: non-playoff teams by W then PF, Week 15 pairs 7v8, 9v10, 11v12, each later round puts winners
   (in prior order) then losers and pairs them (1,2),(3,4),(5,6); Week 17 decides places 7-12. Validated against all
   12 real finishes 2022-2025.
-- Renderer (`pages/season-2026.html`): `## ` lines become `<h3 class="cv-h">`, `### ` should be added if used
-  (the body renderer currently handles `## ` and raw `<p` lines only; `###` lines render as plain text), table cells
+- Renderer (`pages/season-2026.html`): `## ` lines become `<h3 class="cv-h">` (only `## `; `###` is not supported and would
+  render as plain text, so use `## ` for every subhead) and raw `<p` lines pass through, table cells
   take raw HTML so `<br>` stacks lines, rows take `_hl`, `_top`, `_em`. **Mobile rule:** table cells do not wrap, so
   keep each line under ~27 characters and break with `<br>`; check on a 430px viewport before publishing.
 - "Games missed" analysis: nflverse injuries and weekly stats against drafted rosters, excluding players dropped
