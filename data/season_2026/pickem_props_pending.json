@@ -1,25 +1,23 @@
 {
   "season": 2026,
-  "week": 13,
-  "lock_at": "2026-12-04T01:15:00.000Z",
+  "week": 14,
+  "lock_at": "2026-12-11T01:15:00.000Z",
   "questions": [
     {
-      "type": "pick_manager",
-      "prompt": "Which manager scores the most total points in Week 13?",
       "option_a": null,
       "option_b": null,
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Projected highest as of Tuesday: Glaser 110.3, Goetz 107.6, Zogg 106.6, Prodahl 106.0."
-      }
+        "note": "Projected highest as of Tuesday: Goetz 112.5, Ainsworth 111.5, Larson 104.1, Pfaffinger 103.3."
+      },
+      "type": "pick_manager",
+      "prompt": "Which manager scores the most total points in Week 14?"
     },
     {
-      "type": "over_under",
-      "prompt": "Highest individual score in Week 13.",
-      "option_a": "Over 138.5",
-      "option_b": "Under 138.5",
+      "option_a": "Over 136.5",
+      "option_b": "Under 136.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
@@ -37,25 +35,26 @@
           133.6,
           163.7,
           124.6,
-          148.7
+          148.7,
+          125.9
         ]
-      }
+      },
+      "type": "over_under",
+      "prompt": "Highest individual score in Week 14."
     },
     {
-      "type": "this_or_that",
-      "prompt": "Game of the week: Zogg (5-7) is favored by 0.5 over Prodahl (6-6) as of Tuesday, with a wild-card spot on the line. Prodahl leads the all-time series 12-11. Who wins?",
-      "option_a": "Zogg",
+      "option_a": "Goetz",
       "option_b": "Prodahl",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
         "note": "Line as of Tuesday."
-      }
+      },
+      "type": "this_or_that",
+      "prompt": "Game of the week: Goetz (7-6) is favored by 11.5 over Prodahl (7-6) as of Tuesday, with the Bronze division, the #3 seed and a playoff spot on the line. Goetz leads the all-time series 13-12. Who wins?"
     },
     {
-      "type": "this_or_that",
-      "prompt": "Glaser is favored by 25.5 over Palaia, the week's biggest spread, as of Tuesday. Palaia leads the all-time series 9-5. Does Glaser cover, winning by more than 25.5?",
       "option_a": "Yes",
       "option_b": "No",
       "points": 1,
@@ -63,13 +62,13 @@
       "closest_bonus": null,
       "reference": {
         "note": "Line as of Tuesday."
-      }
+      },
+      "type": "this_or_that",
+      "prompt": "Ainsworth (10-3) is favored by 11.0 over Conlin (4-9) as of Tuesday, with the #1 seed in play. Conlin leads the all-time series 10-9. Does Ainsworth cover, winning by more than 11.0?"
     },
     {
-      "type": "over_under",
-      "prompt": "How many teams score 100 or more in Week 13?",
-      "option_a": "Over 5.5",
-      "option_b": "Under 5.5",
+      "option_a": "Over 4.5",
+      "option_b": "Under 4.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
@@ -87,79 +86,73 @@
           5,
           5,
           5,
-          5
+          5,
+          2
         ]
-      }
+      },
+      "type": "over_under",
+      "prompt": "How many teams score 100 or more in Week 14?"
     },
     {
-      "type": "this_or_that",
-      "prompt": "Thursday night, Chiefs at Rams (8:15 p.m. ET): who scores more fantasy points, Patrick Mahomes (Larson) or Matthew Stafford (Muenchow)? Bench or start doesn't matter, and 0 counts if he doesn't play.",
-      "option_a": "Patrick Mahomes",
-      "option_b": "Matthew Stafford",
+      "option_a": "Over 9.5",
+      "option_b": "Under 9.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "The site projects Mahomes for 14.6 and Stafford for 12.0 as of Tuesday."
-      }
+        "note": "The site projects Mason for 9.7 as of Tuesday."
+      },
+      "type": "over_under",
+      "prompt": "Thursday night, Vikings at Patriots (8:15 p.m. ET): how many fantasy points does Jordan Mason (Muenchow) score? Bench or start doesn't matter, and 0 counts if he doesn't play."
     },
     {
-      "type": "over_under",
-      "prompt": "Thursday night: how many fantasy points does Kenneth Walker III (Ainsworth) score against the Rams? Bench or start doesn't matter, and 0 counts if he doesn't play.",
-      "option_a": "Over 16.5",
-      "option_b": "Under 16.5",
+      "option_a": "Over 14.5",
+      "option_b": "Under 14.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "The site projects Walker for 16.6 as of Tuesday."
-      }
+        "note": "The site projects Stevenson for 14.6 as of Tuesday."
+      },
+      "type": "over_under",
+      "prompt": "Thursday night: how many fantasy points does Rhamondre Stevenson (Larson) score against the Vikings? Bench or start doesn't matter, and 0 counts if he doesn't play."
     },
     {
-      "type": "over_under",
-      "prompt": "How many trades go through between now and tomorrow's 1 p.m. ET trade deadline?",
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Projected lowest as of Tuesday: Zogg 90.6, Hagan 95.0, Glaser 95.2, Muenchow 95.3."
+      },
+      "type": "pick_manager",
+      "prompt": "Which manager scores the fewest total points in Week 14?"
+    },
+    {
       "option_a": "Over 0.5",
       "option_b": "Under 0.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "label": "Trades in the last 7 days before the deadline",
-        "values": [
-          2,
-          3,
-          6,
-          4
-        ],
-        "note": "2022-2025. Six trades have gone through since Nov 10."
-      }
+        "label": "Games under 5 points, Weeks 1-13 of 2022-2025 averaged",
+        "note": "At least one game came within 5 points in 32 of the 56 regular-season weeks since 2022. Week 13 had two."
+      },
+      "type": "over_under",
+      "prompt": "How many Week 14 games are decided by fewer than 5 points?"
     },
     {
-      "type": "number_guess",
-      "prompt": "LONGSHOT (3 points): Guess the lowest team score in Week 13.",
       "option_a": null,
       "option_b": null,
       "points": 3,
       "tolerance": 3,
       "closest_bonus": 1,
       "reference": {
-        "label": "Lowest score by week",
-        "values": [
-          68.5,
-          58.8,
-          68.8,
-          73.2,
-          63.4,
-          61.1,
-          70.3,
-          67.2,
-          57.6,
-          73.5,
-          63.0,
-          77.1
-        ],
-        "note": "A team has been held under 60 twice this season."
-      }
+        "note": "The site projects Allen for 19.3 as of Tuesday."
+      },
+      "type": "number_guess",
+      "prompt": "LONGSHOT (3 points): Guess Josh Allen's (Stover) fantasy points against the Packers on Sunday night. 0 counts if he doesn't play."
     }
   ]
 }

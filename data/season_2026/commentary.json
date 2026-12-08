@@ -198,7 +198,7 @@
             "sp": "3.8",
             "benched": "Kyler Murray",
             "bp": "10.4",
-            "cost": "\u22126.6",
+            "cost": "−6.6",
             "_em": [
               "cost"
             ]
@@ -210,7 +210,7 @@
             "sp": "11.5",
             "benched": "Drake Maye",
             "bp": "26.2",
-            "cost": "\u221214.7",
+            "cost": "−14.7",
             "_em": [
               "cost"
             ]
@@ -222,7 +222,7 @@
             "sp": "12.6",
             "benched": "Brock Purdy",
             "bp": "31.3",
-            "cost": "\u221218.7",
+            "cost": "−18.7",
             "_em": [
               "cost"
             ]
@@ -234,7 +234,7 @@
             "sp": "13.5",
             "benched": "Brock Purdy",
             "bp": "19.6",
-            "cost": "\u22126.1",
+            "cost": "−6.1",
             "_em": [
               "cost"
             ]
@@ -717,37 +717,37 @@
           {
             "label": "2023 Wk 1",
             "value": 18.6,
-            "display": "\u221218.6% \u00b7 79.1",
+            "display": "−18.6% · 79.1",
             "tone": ""
           },
           {
             "label": "2021 Wk 9",
             "value": 15.7,
-            "display": "\u221215.7% \u00b7 91.2",
+            "display": "−15.7% · 91.2",
             "tone": ""
           },
           {
             "label": "2020 Wk 10",
             "value": 15.5,
-            "display": "\u221215.5% \u00b7 89.8",
+            "display": "−15.5% · 89.8",
             "tone": ""
           },
           {
             "label": "2016 Wk 14",
             "value": 13.8,
-            "display": "\u221213.8% \u00b7 78.7",
+            "display": "−13.8% · 78.7",
             "tone": ""
           },
           {
             "label": "2022 Wk 6",
             "value": 13.1,
-            "display": "\u221213.1% \u00b7 84.9",
+            "display": "−13.1% · 84.9",
             "tone": ""
           },
           {
             "label": "2026 Wk 6",
             "value": 9.5,
-            "display": "\u22129.5% \u00b7 89.9",
+            "display": "−9.5% · 89.9",
             "tone": "hot"
           }
         ],
@@ -3714,91 +3714,91 @@
           },
           {
             "key": "out",
-            "label": "Record \u00b7 seed \u00b7 finish"
+            "label": "Record · seed · finish"
           }
         ],
         "rows": [
           {
             "yr": "2024",
             "manager": "Zogg",
-            "out": "W: 7-7 \u00b7 #3 \u00b7 1st<br>W/o: 8-6 \u00b7 #2 \u00b7 2nd",
+            "out": "W: 7-7 · #3 · 1st<br>W/o: 8-6 · #2 · 2nd",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Glaser",
-            "out": "W: 6-8 \u00b7 12th<br>W/o: 4-10 \u00b7 12th",
+            "out": "W: 6-8 · 12th<br>W/o: 4-10 · 12th",
             "_top": false,
             "_hl": false
           },
           {
             "yr": "2023",
             "manager": "Muenchow",
-            "out": "W: 8-6 \u00b7 #2 \u00b7 1st<br>W/o: 8-6 \u00b7 #2 \u00b7 1st",
+            "out": "W: 8-6 · #2 · 1st<br>W/o: 8-6 · #2 · 1st",
             "_top": true,
             "_hl": false
           },
           {
             "yr": "",
             "manager": "Pfaffinger",
-            "out": "W: 6-8 \u00b7 9th<br>W/o: 5-9 \u00b7 12th",
+            "out": "W: 6-8 · 9th<br>W/o: 5-9 · 12th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2025",
             "manager": "Muenchow",
-            "out": "W: 12-2 \u00b7 #1 \u00b7 1st<br>W/o: 11-3 \u00b7 #1 \u00b7 1st",
+            "out": "W: 12-2 · #1 · 1st<br>W/o: 11-3 · #1 · 1st",
             "_top": true,
             "_hl": false
           },
           {
             "yr": "",
             "manager": "Palaia",
-            "out": "W: 7-7 \u00b7 7th<br>W/o: 7-7 \u00b7 7th",
+            "out": "W: 7-7 · 7th<br>W/o: 7-7 · 7th",
             "_top": false,
             "_hl": false
           },
           {
             "yr": "2022",
             "manager": "Muenchow",
-            "out": "W: 11-3 \u00b7 #2 \u00b7 3rd<br>W/o: 11-3 \u00b7 #2 \u00b7 1st",
+            "out": "W: 11-3 · #2 · 3rd<br>W/o: 11-3 · #2 · 1st",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Pfaffinger",
-            "out": "W: 2-12 \u00b7 7th<br>W/o: 2-12 \u00b7 9th",
+            "out": "W: 2-12 · 7th<br>W/o: 2-12 · 9th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2022",
             "manager": "Glaser",
-            "out": "W: 12-2 \u00b7 #1 \u00b7 4th<br>W/o: 12-2 \u00b7 #1 \u00b7 2nd",
+            "out": "W: 12-2 · #1 · 4th<br>W/o: 12-2 · #1 · 2nd",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Goetz",
-            "out": "W: 9-5 \u00b7 #5 \u00b7 6th<br>W/o: 9-5 \u00b7 #5 \u00b7 5th",
+            "out": "W: 9-5 · #5 · 6th<br>W/o: 9-5 · #5 · 5th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2025",
             "manager": "Larson",
-            "out": "W: 2-12 \u00b7 11th<br>W/o: 3-11 \u00b7 9th",
+            "out": "W: 2-12 · 11th<br>W/o: 3-11 · 9th",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Goetz",
-            "out": "W: 4-10 \u00b7 12th<br>W/o: 1-13 \u00b7 12th",
+            "out": "W: 4-10 · 12th<br>W/o: 1-13 · 12th",
             "_top": false,
             "_hl": false
           }
@@ -4283,8 +4283,731 @@
   },
   {
     "week": 14,
-    "published": false,
-    "title": "",
-    "body": ""
+    "published": true,
+    "title": "Final Week: One Spot, One Division, and a Double Only Conlin Has Done",
+    "body": "Hagan's 126 led a dud of a Week 13, and only he and Larson (110) reached 100. Only two regular-season weeks since 2022 had fewer 100-point teams (zero in Week 1 of 2023, one in Week 6 of 2022). The average team scored 88, 10% under the season's 98.\n\n{{visual:week13-scores}}\n\nTwo games came down to a rounding error. Stover beat Conlin 93.38-92.92, the 20th-closest of 1,351 games in league history, and Ainsworth edged Pfaffinger 82.26-80.82. Glaser was a 25.5-point favorite over Palaia and won 66-60, the lowest winning score of the season. Palaia's 59.92 is the third-lowest score of 2026, and he owns two of the three. Prodahl beat Zogg 96-86, which leaves Zogg at 0% and moves Prodahl to 87%.\n\n## The double\n\nGoetz is 7-6, and he leads the league in both points for (1,447) and points against (1,401). Only one team has ended a regular season on top of both lists: Conlin in 2013, with 1,410 each.\n\n{{visual:pf-pa-leaders}}\n\nHis points-for lead is safe (62 over Ainsworth). The points-against lead is not: he is 8 points ahead of Pfaffinger, and the two of them will fight it out through the final week.\n\n{{visual:pf-pa}}\n\n## Best ball\n\nIf every team and every opponent had played the best lineup from its roster each week, the standings shift for six teams. Pfaffinger would be 7-6 instead of 4-9, the biggest gap. Larson's 10-3 becomes 8-5, and Ainsworth's 10-3 becomes 9-4. For the last playoff spot, Prodahl would be 8-5 and Palaia 5-8, so the real race is closer than it would be on best ball.\n\n{{visual:best-ball}}\n\n## Final week: what's left\n\nFive teams are in: Ainsworth, Larson, Stover, Glaser and Goetz. The last playoff spot is Prodahl against Palaia. Prodahl's odds are up from 52% to 87%, and Palaia's are down from 51% to 13%.\n\n{{visual:odds-line}}\n\nGoetz at Prodahl settles it all at once: the winner takes the Bronze division and the #3 seed. If Prodahl loses he still gets in 80% of the time, because Palaia would need to beat Larson and then win the tiebreaker. Goetz is in either way, as the #6 if he loses. Ainsworth (10-3) holds the #1 seed over Larson (10-3) because of the tiebreaker on total points (1,385 to 1,282), and he only loses it by losing to Conlin while Larson beats Palaia.\n\n{{visual:scenarios}}\n\nPalaia at Larson is the interesting one. Palaia beat Larson nine straight times from 2018 through 2025 before Larson ended it in Week 2. Larson is a 5-point favorite and carries a seven-game win streak into the finale. Conlin, Hagan, Muenchow, Pfaffinger and Zogg are all at 0%.\n",
+    "visuals": [
+      {
+        "id": "week13-scores",
+        "type": "bar",
+        "title": "Week 13 Scores",
+        "legend": [
+          {
+            "label": "Won",
+            "tone": ""
+          },
+          {
+            "label": "Lost",
+            "tone": "muted"
+          }
+        ],
+        "bars": [
+          {
+            "manager": "Hagan",
+            "value": 125.92,
+            "display": "126",
+            "tone": ""
+          },
+          {
+            "manager": "Larson",
+            "value": 109.8,
+            "display": "110",
+            "tone": ""
+          },
+          {
+            "manager": "Prodahl",
+            "value": 96.14,
+            "display": "96",
+            "tone": ""
+          },
+          {
+            "manager": "Stover",
+            "value": 93.38,
+            "display": "93",
+            "tone": ""
+          },
+          {
+            "manager": "Conlin",
+            "value": 92.92,
+            "display": "93",
+            "tone": "muted"
+          },
+          {
+            "manager": "Goetz",
+            "value": 91.48,
+            "display": "91",
+            "tone": "muted"
+          },
+          {
+            "manager": "Zogg",
+            "value": 86.5,
+            "display": "86",
+            "tone": "muted"
+          },
+          {
+            "manager": "Ainsworth",
+            "value": 82.26,
+            "display": "82",
+            "tone": ""
+          },
+          {
+            "manager": "Pfaffinger",
+            "value": 80.82,
+            "display": "81",
+            "tone": "muted"
+          },
+          {
+            "manager": "Muenchow",
+            "value": 75.36,
+            "display": "75",
+            "tone": "muted"
+          },
+          {
+            "manager": "Glaser",
+            "value": 66.46,
+            "display": "66",
+            "tone": ""
+          },
+          {
+            "manager": "Palaia",
+            "value": 59.92,
+            "display": "60",
+            "tone": "muted"
+          }
+        ]
+      },
+      {
+        "id": "pf-pa-leaders",
+        "type": "table",
+        "title": "Season leaders in points for (PF) and against (PA), 2026 through Week 13",
+        "columns": [
+          {
+            "key": "s",
+            "label": "Season"
+          },
+          {
+            "key": "pf",
+            "label": "Most PF"
+          },
+          {
+            "key": "pa",
+            "label": "Most PA"
+          }
+        ],
+        "rows": [
+          {
+            "s": "2013",
+            "pf": "Conlin (1,410)",
+            "pa": "Conlin (1,410)",
+            "_hl": true
+          },
+          {
+            "s": "2014",
+            "pf": "Glaser (1,460)",
+            "pa": "Hagan (1,441)",
+            "_hl": false
+          },
+          {
+            "s": "2015",
+            "pf": "Prodahl (1,543)",
+            "pa": "Conlin (1,386)",
+            "_hl": false
+          },
+          {
+            "s": "2016",
+            "pf": "Muenchow (1,488)",
+            "pa": "Larson (1,424)",
+            "_hl": false
+          },
+          {
+            "s": "2017",
+            "pf": "Palaia (1,268)",
+            "pa": "Glaser (1,290)",
+            "_hl": false
+          },
+          {
+            "s": "2018",
+            "pf": "Goetz (1,765)",
+            "pa": "Ainsworth (1,611)",
+            "_hl": false
+          },
+          {
+            "s": "2019",
+            "pf": "Glaser (1,526)",
+            "pa": "Zogg (1,549)",
+            "_hl": false
+          },
+          {
+            "s": "2020",
+            "pf": "Prodahl (1,531)",
+            "pa": "Conlin (1,526)",
+            "_hl": false
+          },
+          {
+            "s": "2021",
+            "pf": "Goetz (1,688)",
+            "pa": "Stover (1,648)",
+            "_hl": false
+          },
+          {
+            "s": "2022",
+            "pf": "Muenchow (1,634)",
+            "pa": "Pfaffinger (1,483)",
+            "_hl": false
+          },
+          {
+            "s": "2023",
+            "pf": "Muenchow (1,643)",
+            "pa": "Larson (1,455)",
+            "_hl": false
+          },
+          {
+            "s": "2024",
+            "pf": "Zogg (1,579)",
+            "pa": "Stover (1,526)",
+            "_hl": false
+          },
+          {
+            "s": "2025",
+            "pf": "Muenchow (1,619)",
+            "pa": "Larson (1,472)",
+            "_hl": false
+          },
+          {
+            "s": "2026*",
+            "pf": "Goetz (1,447)",
+            "pa": "Goetz (1,401)",
+            "_hl": true
+          }
+        ]
+      },
+      {
+        "id": "best-ball",
+        "type": "table",
+        "title": "Best-Ball Standings Through Week 13",
+        "columns": [
+          {
+            "key": "mgr",
+            "label": "Team",
+            "manager": true
+          },
+          {
+            "key": "act",
+            "label": "Actual",
+            "num": true
+          },
+          {
+            "key": "bb",
+            "label": "Best Ball",
+            "num": true
+          },
+          {
+            "key": "left",
+            "label": "Bench Pts Left",
+            "num": true
+          }
+        ],
+        "rows": [
+          {
+            "mgr": "Ainsworth",
+            "act": "10-3",
+            "bb": "9-4",
+            "left": "148.7",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Larson",
+            "act": "10-3",
+            "bb": "8-5",
+            "left": "198.1",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Stover",
+            "act": "8-5",
+            "bb": "8-5",
+            "left": "159.5"
+          },
+          {
+            "mgr": "Glaser",
+            "act": "8-5",
+            "bb": "7-6",
+            "left": "228.1",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Goetz",
+            "act": "7-6",
+            "bb": "7-6",
+            "left": "101.5"
+          },
+          {
+            "mgr": "Prodahl",
+            "act": "7-6",
+            "bb": "8-5",
+            "left": "174.4",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Palaia",
+            "act": "6-7",
+            "bb": "5-8",
+            "left": "113.0",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Hagan",
+            "act": "5-8",
+            "bb": "5-8",
+            "left": "139.7"
+          },
+          {
+            "mgr": "Zogg",
+            "act": "5-8",
+            "bb": "6-7",
+            "left": "205.2",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          },
+          {
+            "mgr": "Conlin",
+            "act": "4-9",
+            "bb": "4-9",
+            "left": "155.6"
+          },
+          {
+            "mgr": "Muenchow",
+            "act": "4-9",
+            "bb": "4-9",
+            "left": "220.2"
+          },
+          {
+            "mgr": "Pfaffinger",
+            "act": "4-9",
+            "bb": "7-6",
+            "left": "151.6",
+            "_hl": true,
+            "_em": [
+              "bb"
+            ]
+          }
+        ],
+        "note": null
+      },
+      {
+        "id": "pf-pa",
+        "type": "scatter",
+        "title": "Points for vs. points against",
+        "x": {
+          "label": "points for"
+        },
+        "y": {
+          "label": "points against"
+        },
+        "points": [
+          {
+            "manager": "Ainsworth",
+            "x": 1384.7,
+            "y": 1178.4
+          },
+          {
+            "manager": "Larson",
+            "x": 1281.6,
+            "y": 1152.2
+          },
+          {
+            "manager": "Stover",
+            "x": 1316.4,
+            "y": 1242.2
+          },
+          {
+            "manager": "Glaser",
+            "x": 1308.5,
+            "y": 1275.8
+          },
+          {
+            "manager": "Goetz",
+            "x": 1446.7,
+            "y": 1401.2
+          },
+          {
+            "manager": "Prodahl",
+            "x": 1285.3,
+            "y": 1246.8
+          },
+          {
+            "manager": "Palaia",
+            "x": 1261.8,
+            "y": 1294.2
+          },
+          {
+            "manager": "Hagan",
+            "x": 1230.6,
+            "y": 1275.9
+          },
+          {
+            "manager": "Zogg",
+            "x": 1192.0,
+            "y": 1269.8
+          },
+          {
+            "manager": "Conlin",
+            "x": 1215.9,
+            "y": 1217.3
+          },
+          {
+            "manager": "Muenchow",
+            "x": 1194.9,
+            "y": 1358.5
+          },
+          {
+            "manager": "Pfaffinger",
+            "x": 1187.3,
+            "y": 1393.2
+          }
+        ],
+        "quadrants": {
+          "tr": "Fireworks",
+          "br": "BTA (outbound)",
+          "tl": "BTA (inbound)",
+          "bl": "Turn off the TV"
+        }
+      },
+      {
+        "id": "odds-line",
+        "type": "line",
+        "title": "Playoff odds before each week's games",
+        "x": {
+          "labels": [
+            "Wk 2",
+            "Wk 3",
+            "Wk 4",
+            "Wk 5",
+            "Wk 6",
+            "Wk 7",
+            "Wk 8",
+            "Wk 9",
+            "Wk 10",
+            "Wk 11",
+            "Wk 12",
+            "Wk 13",
+            "Wk 14"
+          ]
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "unit": "%"
+        },
+        "focus": [
+          "Prodahl",
+          "Palaia",
+          "Zogg",
+          "Stover",
+          "Glaser"
+        ],
+        "series": [
+          {
+            "manager": "Prodahl",
+            "values": [
+              37,
+              48,
+              47,
+              31,
+              44,
+              62,
+              58,
+              71,
+              86,
+              69,
+              36,
+              52,
+              87
+            ]
+          },
+          {
+            "manager": "Palaia",
+            "values": [
+              11,
+              4,
+              14,
+              28,
+              18,
+              16,
+              27,
+              37,
+              29,
+              34,
+              70,
+              51,
+              13
+            ]
+          },
+          {
+            "manager": "Zogg",
+            "values": [
+              11,
+              57,
+              30,
+              50,
+              25,
+              14,
+              7,
+              2,
+              3,
+              4,
+              1,
+              4,
+              0
+            ]
+          },
+          {
+            "manager": "Stover",
+            "values": [
+              30,
+              20,
+              41,
+              53,
+              62,
+              74,
+              88,
+              96,
+              100,
+              98,
+              97,
+              96,
+              100
+            ]
+          },
+          {
+            "manager": "Glaser",
+            "values": [
+              96,
+              96,
+              96,
+              92,
+              95,
+              97,
+              95,
+              98,
+              96,
+              99,
+              96,
+              97,
+              100
+            ]
+          },
+          {
+            "manager": "Goetz",
+            "values": [
+              88,
+              66,
+              83,
+              94,
+              88,
+              93,
+              97,
+              93,
+              87,
+              96,
+              99,
+              99,
+              100
+            ]
+          },
+          {
+            "manager": "Larson",
+            "values": [
+              53,
+              70,
+              65,
+              79,
+              58,
+              43,
+              52,
+              64,
+              86,
+              92,
+              99,
+              100,
+              100
+            ]
+          },
+          {
+            "manager": "Ainsworth",
+            "values": [
+              99,
+              99,
+              97,
+              98,
+              98,
+              99,
+              100,
+              99,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          },
+          {
+            "manager": "Conlin",
+            "values": [
+              78,
+              67,
+              43,
+              23,
+              38,
+              26,
+              12,
+              10,
+              3,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "manager": "Muenchow",
+            "values": [
+              68,
+              40,
+              50,
+              32,
+              64,
+              66,
+              52,
+              27,
+              9,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "manager": "Pfaffinger",
+            "values": [
+              18,
+              10,
+              4,
+              4,
+              1,
+              3,
+              7,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "manager": "Hagan",
+            "values": [
+              10,
+              25,
+              31,
+              18,
+              10,
+              7,
+              5,
+              1,
+              2,
+              7,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "note": "Odds from the site's playoff simulator, rerun as of the start of each week. Each run weighs today's rosters, so the early weeks are an approximation. Hover a dot for the exact number."
+      },
+      {
+        "id": "scenarios",
+        "type": "table",
+        "title": "Week 14: what each result does",
+        "columns": [
+          {
+            "key": "manager",
+            "label": "Manager",
+            "manager": true
+          },
+          {
+            "key": "now",
+            "label": "In now",
+            "num": true
+          },
+          {
+            "key": "res",
+            "label": "Win / lose"
+          }
+        ],
+        "rows": [
+          {
+            "manager": "Ainsworth",
+            "now": "100%",
+            "res": "W: #1 seed (100%)<br>L: #1 (47%) or #2",
+            "_hl": false
+          },
+          {
+            "manager": "Larson",
+            "now": "100%",
+            "res": "W: #2 (64%) or #1<br>L: #2 (100%)",
+            "_hl": false
+          },
+          {
+            "manager": "Goetz",
+            "now": "100%",
+            "res": "W: division, #3<br>L: #6 (100%)",
+            "_hl": false
+          },
+          {
+            "manager": "Prodahl",
+            "now": "87%",
+            "res": "W: in, division, #3<br>L: #6 (80%), out (20%)",
+            "_hl": true
+          },
+          {
+            "manager": "Stover",
+            "now": "100%",
+            "res": "W: #4 (78%) or #5<br>L: #5 (75%) or #4",
+            "_hl": false
+          },
+          {
+            "manager": "Glaser",
+            "now": "100%",
+            "res": "W: #4 (61%) or #5<br>L: #5 (87%) or #4",
+            "_hl": false
+          },
+          {
+            "manager": "Palaia",
+            "now": "13%",
+            "res": "W: in at 27% (#6)<br>L: out",
+            "_hl": true
+          }
+        ]
+      }
+    ]
   }
 ]

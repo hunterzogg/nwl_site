@@ -944,5 +944,83 @@
         "wide": false
       }
     ]
+  },
+  {
+    "week": 14,
+    "published": true,
+    "facts": [
+      {
+        "label": "THE DOUBLE",
+        "headline": "{{num}} team has led the league in points for and points against",
+        "num": "1",
+        "sub": "Conlin in 2013, with 1,410 in each. Goetz leads both going into the final week (1,447 PF, 1,401 PA), but his points-against lead over Pfaffinger is only 8.",
+        "tone": "hot",
+        "wide": false
+      },
+      {
+        "label": "LONGSHOT RESULT",
+        "headline": "{{num}} — lowest score of Week 13 (Palaia)",
+        "num": "59.92",
+        "sub": "The window was 56.92 to 62.92. Conlin (57) and Muenchow (62) landed in it, and Muenchow was closest at 2.08 away. Hagan's 63 missed by 0.08. Furthest was Prodahl at 88, 28 points high.",
+        "tone": "green",
+        "wide": true
+      },
+      {
+        "label": "RAZOR THIN",
+        "headline": "{{num}} points — Stover over Conlin",
+        "num": "0.46",
+        "sub": "The 20th-closest of 1,351 games in league history. Ainsworth's 1.44 over Pfaffinger came the same week.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "100-POINT DROUGHT",
+        "headline": "{{num}} teams reached 100 in Week 13",
+        "num": "2",
+        "sub": "Only two regular-season weeks since 2022 had fewer (none in Week 1 of 2023, one in Week 6 of 2022). Hagan and Larson were the only ones.",
+        "tone": "cold",
+        "wide": false
+      },
+      {
+        "label": "BOTTOM OF THE BARREL",
+        "headline": "{{num}} of the 3 lowest scores of 2026 — Palaia",
+        "num": "2 of 3",
+        "sub": "58.84 in Week 2 and 59.92 in Week 13. Only Muenchow's 57.62 in Week 9 is lower. He is at 13% to make the playoffs.",
+        "tone": "red",
+        "wide": false
+      },
+      {
+        "label": "NOT COVERING",
+        "headline": "{{num}} — Glaser's winning score as a 25.5-point favorite",
+        "num": "66.46",
+        "sub": "The lowest winning score of 2026. Glaser beat Palaia by 6.5, so the 25.5-point line was off by 19.",
+        "tone": "red",
+        "wide": false
+      },
+      {
+        "label": "FINALE RIVALRY",
+        "headline": "{{num}} straight wins for Palaia over Larson, until Week 2",
+        "num": "9",
+        "sub": "Palaia won every meeting from 2018 through 2025 (leads the series 14-4 even after Larson's win this year). They meet again in Week 14, with Palaia needing it.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "CLOSEST SERIES",
+        "headline": "{{num}} — Goetz over Prodahl, all-time",
+        "num": "13-12",
+        "sub": "Tied for the closest series on the Week 14 slate with Conlin over Ainsworth (10-9). This one is for the Bronze division and the #3 seed.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "ODDS SWING",
+        "headline": "{{num}} points — Palaia's playoff odds, one week",
+        "num": "-38",
+        "sub": "From 51% to 13% after losing to Glaser. Prodahl moved the other way, from 52% to 87%.",
+        "tone": "cold",
+        "wide": false
+      }
+    ]
   }
 ]
