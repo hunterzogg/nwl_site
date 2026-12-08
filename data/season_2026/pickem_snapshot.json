@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T16:55:50.241Z",
+  "generated_at": "2026-12-08T16:57:31.703Z",
   "questions": [
     {
       "id": 36,
@@ -6676,6 +6676,237 @@
           "choice": "67"
         }
       ]
+    },
+    {
+      "id": 128,
+      "week": 14,
+      "season": 2026,
+      "type": "pick_manager",
+      "prompt": "Which manager scores the most total points in Week 14?",
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Projected highest as of Tuesday: Goetz 112.5, Ainsworth 111.5, Larson 104.1, Pfaffinger 103.3."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 129,
+      "week": 14,
+      "season": 2026,
+      "type": "over_under",
+      "prompt": "Highest individual score in Week 14.",
+      "option_a": "Over 136.5",
+      "option_b": "Under 136.5",
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "label": "Highest score by week",
+        "values": [
+          165.6,
+          138.9,
+          132.2,
+          138.8,
+          168.2,
+          114.6,
+          119.8,
+          143.3,
+          133.6,
+          163.7,
+          124.6,
+          148.7,
+          125.9
+        ]
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 130,
+      "week": 14,
+      "season": 2026,
+      "type": "this_or_that",
+      "prompt": "Game of the week: Goetz (7-6) is favored by 11.5 over Prodahl (7-6) as of Tuesday, with the Bronze division, the #3 seed and a playoff spot on the line. Goetz leads the all-time series 13-12. Who wins?",
+      "option_a": "Goetz",
+      "option_b": "Prodahl",
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Line as of Tuesday."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 131,
+      "week": 14,
+      "season": 2026,
+      "type": "this_or_that",
+      "prompt": "Ainsworth (10-3) is favored by 11.0 over Conlin (4-9) as of Tuesday, with the #1 seed in play. Conlin leads the all-time series 10-9. Does Ainsworth cover, winning by more than 11.0?",
+      "option_a": "Yes",
+      "option_b": "No",
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Line as of Tuesday."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 132,
+      "week": 14,
+      "season": 2026,
+      "type": "over_under",
+      "prompt": "How many teams score 100 or more in Week 14?",
+      "option_a": "Over 4.5",
+      "option_b": "Under 4.5",
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "label": "Teams at 100+ by week",
+        "values": [
+          7,
+          5,
+          7,
+          6,
+          6,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2
+        ]
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 133,
+      "week": 14,
+      "season": 2026,
+      "type": "over_under",
+      "prompt": "Thursday night, Vikings at Patriots (8:15 p.m. ET): how many fantasy points does Jordan Mason (Muenchow) score? Bench or start doesn't matter, and 0 counts if he doesn't play.",
+      "option_a": "Over 9.5",
+      "option_b": "Under 9.5",
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "The site projects Mason for 9.7 as of Tuesday."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 134,
+      "week": 14,
+      "season": 2026,
+      "type": "over_under",
+      "prompt": "Thursday night: how many fantasy points does Rhamondre Stevenson (Larson) score against the Vikings? Bench or start doesn't matter, and 0 counts if he doesn't play.",
+      "option_a": "Over 14.5",
+      "option_b": "Under 14.5",
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "The site projects Stevenson for 14.6 as of Tuesday."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 135,
+      "week": 14,
+      "season": 2026,
+      "type": "pick_manager",
+      "prompt": "Which manager scores the fewest total points in Week 14?",
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Projected lowest as of Tuesday: Zogg 90.6, Hagan 95.0, Glaser 95.2, Muenchow 95.3."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 136,
+      "week": 14,
+      "season": 2026,
+      "type": "over_under",
+      "prompt": "How many Week 14 games are decided by fewer than 5 points?",
+      "option_a": "Over 0.5",
+      "option_b": "Under 0.5",
+      "points": 1,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "At least one game came within 5 points in 32 of the 56 regular-season weeks since 2022. Week 13 had two.",
+        "label": "Games under 5 points, Weeks 1-13 of 2022-2025 averaged"
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 137,
+      "week": 14,
+      "season": 2026,
+      "type": "number_guess",
+      "prompt": "LONGSHOT (3 points): Guess Josh Allen's (Stover) fantasy points against the Packers on Sunday night. 0 counts if he doesn't play.",
+      "option_a": null,
+      "option_b": null,
+      "points": 3,
+      "lock_at": "2026-12-11T01:15:00.000Z",
+      "correct_option": null,
+      "published": false,
+      "tolerance": "3",
+      "closest_bonus": 1,
+      "reference": {
+        "note": "The site projects Allen for 19.3 as of Tuesday."
+      },
+      "pick_count": 0,
+      "locked": false
     }
   ]
 }
