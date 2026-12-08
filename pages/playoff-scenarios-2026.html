@@ -12,7 +12,7 @@
    (body + visuals, same shapes as the recap). ?week=N picks the entry; ?embed=1 hides the chrome for the Commentary sub-tab. */
 .ss-back{display:inline-block;margin-bottom:10px;font-family:var(--font-mono);font-size:.78rem;color:var(--live-bright);text-decoration:none}
 .ss-back:hover{text-decoration:underline}
-html.embed,html.embed body{background:transparent}
+html.embed,html.embed body{background:transparent;overflow:hidden;overscroll-behavior:none}
 html.embed .ss-back,html.embed .hx-hero,html.embed footer,html.embed .site-nav,html.embed nav.nav{display:none!important}
 html.embed .container{padding:0!important;max-width:none}
 .ps-body{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 28px;line-height:1.75;font-size:1rem;margin-bottom:32px}
@@ -23,7 +23,7 @@ html.embed .container{padding:0!important;max-width:none}
 .cv-title { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 10px; color: var(--text); }
 .cv-h { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.04em; margin: 22px 0 6px; }
 .cv-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
-.cv-table-wrap { overflow-x: auto; }
+.cv-table-wrap { overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-y pinch-zoom; }
 .cv table { width: 100%; border-collapse: collapse; font-size: 0.84rem; line-height: 1.4; }
 .cv th { text-align: left; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .cv td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
