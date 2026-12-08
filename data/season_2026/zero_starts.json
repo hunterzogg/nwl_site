@@ -203,8 +203,24 @@
         "points": -1.0,
         "hurt": false
       }
+    ],
+    "13": [
+      {
+        "manager": "Palaia",
+        "player": "Sean Tucker",
+        "team": "TB",
+        "points": 0,
+        "hurt": false
+      },
+      {
+        "manager": "Zogg",
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "points": -0.2,
+        "hurt": true
+      }
     ]
   },
-  "updated_at": "2026-12-03T14:38:11.058418+00:00",
-  "through_week": 12
+  "updated_at": "2026-12-08T15:53:32.478309+00:00",
+  "through_week": 13
 }

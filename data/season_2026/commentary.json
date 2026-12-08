@@ -198,7 +198,7 @@
             "sp": "3.8",
             "benched": "Kyler Murray",
             "bp": "10.4",
-            "cost": "−6.6",
+            "cost": "\u22126.6",
             "_em": [
               "cost"
             ]
@@ -210,7 +210,7 @@
             "sp": "11.5",
             "benched": "Drake Maye",
             "bp": "26.2",
-            "cost": "−14.7",
+            "cost": "\u221214.7",
             "_em": [
               "cost"
             ]
@@ -222,7 +222,7 @@
             "sp": "12.6",
             "benched": "Brock Purdy",
             "bp": "31.3",
-            "cost": "−18.7",
+            "cost": "\u221218.7",
             "_em": [
               "cost"
             ]
@@ -234,7 +234,7 @@
             "sp": "13.5",
             "benched": "Brock Purdy",
             "bp": "19.6",
-            "cost": "−6.1",
+            "cost": "\u22126.1",
             "_em": [
               "cost"
             ]
@@ -717,37 +717,37 @@
           {
             "label": "2023 Wk 1",
             "value": 18.6,
-            "display": "−18.6% · 79.1",
+            "display": "\u221218.6% \u00b7 79.1",
             "tone": ""
           },
           {
             "label": "2021 Wk 9",
             "value": 15.7,
-            "display": "−15.7% · 91.2",
+            "display": "\u221215.7% \u00b7 91.2",
             "tone": ""
           },
           {
             "label": "2020 Wk 10",
             "value": 15.5,
-            "display": "−15.5% · 89.8",
+            "display": "\u221215.5% \u00b7 89.8",
             "tone": ""
           },
           {
             "label": "2016 Wk 14",
             "value": 13.8,
-            "display": "−13.8% · 78.7",
+            "display": "\u221213.8% \u00b7 78.7",
             "tone": ""
           },
           {
             "label": "2022 Wk 6",
             "value": 13.1,
-            "display": "−13.1% · 84.9",
+            "display": "\u221213.1% \u00b7 84.9",
             "tone": ""
           },
           {
             "label": "2026 Wk 6",
             "value": 9.5,
-            "display": "−9.5% · 89.9",
+            "display": "\u22129.5% \u00b7 89.9",
             "tone": "hot"
           }
         ],
@@ -3714,91 +3714,91 @@
           },
           {
             "key": "out",
-            "label": "Record · seed · finish"
+            "label": "Record \u00b7 seed \u00b7 finish"
           }
         ],
         "rows": [
           {
             "yr": "2024",
             "manager": "Zogg",
-            "out": "W: 7-7 · #3 · 1st<br>W/o: 8-6 · #2 · 2nd",
+            "out": "W: 7-7 \u00b7 #3 \u00b7 1st<br>W/o: 8-6 \u00b7 #2 \u00b7 2nd",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Glaser",
-            "out": "W: 6-8 · 12th<br>W/o: 4-10 · 12th",
+            "out": "W: 6-8 \u00b7 12th<br>W/o: 4-10 \u00b7 12th",
             "_top": false,
             "_hl": false
           },
           {
             "yr": "2023",
             "manager": "Muenchow",
-            "out": "W: 8-6 · #2 · 1st<br>W/o: 8-6 · #2 · 1st",
+            "out": "W: 8-6 \u00b7 #2 \u00b7 1st<br>W/o: 8-6 \u00b7 #2 \u00b7 1st",
             "_top": true,
             "_hl": false
           },
           {
             "yr": "",
             "manager": "Pfaffinger",
-            "out": "W: 6-8 · 9th<br>W/o: 5-9 · 12th",
+            "out": "W: 6-8 \u00b7 9th<br>W/o: 5-9 \u00b7 12th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2025",
             "manager": "Muenchow",
-            "out": "W: 12-2 · #1 · 1st<br>W/o: 11-3 · #1 · 1st",
+            "out": "W: 12-2 \u00b7 #1 \u00b7 1st<br>W/o: 11-3 \u00b7 #1 \u00b7 1st",
             "_top": true,
             "_hl": false
           },
           {
             "yr": "",
             "manager": "Palaia",
-            "out": "W: 7-7 · 7th<br>W/o: 7-7 · 7th",
+            "out": "W: 7-7 \u00b7 7th<br>W/o: 7-7 \u00b7 7th",
             "_top": false,
             "_hl": false
           },
           {
             "yr": "2022",
             "manager": "Muenchow",
-            "out": "W: 11-3 · #2 · 3rd<br>W/o: 11-3 · #2 · 1st",
+            "out": "W: 11-3 \u00b7 #2 \u00b7 3rd<br>W/o: 11-3 \u00b7 #2 \u00b7 1st",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Pfaffinger",
-            "out": "W: 2-12 · 7th<br>W/o: 2-12 · 9th",
+            "out": "W: 2-12 \u00b7 7th<br>W/o: 2-12 \u00b7 9th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2022",
             "manager": "Glaser",
-            "out": "W: 12-2 · #1 · 4th<br>W/o: 12-2 · #1 · 2nd",
+            "out": "W: 12-2 \u00b7 #1 \u00b7 4th<br>W/o: 12-2 \u00b7 #1 \u00b7 2nd",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Goetz",
-            "out": "W: 9-5 · #5 · 6th<br>W/o: 9-5 · #5 · 5th",
+            "out": "W: 9-5 \u00b7 #5 \u00b7 6th<br>W/o: 9-5 \u00b7 #5 \u00b7 5th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2025",
             "manager": "Larson",
-            "out": "W: 2-12 · 11th<br>W/o: 3-11 · 9th",
+            "out": "W: 2-12 \u00b7 11th<br>W/o: 3-11 \u00b7 9th",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Goetz",
-            "out": "W: 4-10 · 12th<br>W/o: 1-13 · 12th",
+            "out": "W: 4-10 \u00b7 12th<br>W/o: 1-13 \u00b7 12th",
             "_top": false,
             "_hl": false
           }
@@ -4280,5 +4280,11 @@
         }
       }
     ]
+  },
+  {
+    "week": 14,
+    "published": false,
+    "title": "",
+    "body": ""
   }
 ]

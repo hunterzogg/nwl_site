@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03T14:38:02.998328+00:00",
-  "current_week": 13,
+  "updated_at": "2026-12-08T15:53:29.815783+00:00",
+  "current_week": 14,
   "regular_season_weeks": 14,
   "playoff_teams": 6,
   "playoff_weeks": [
@@ -16,16 +16,16 @@
   "divisions": {
     "Ainsworth": "Gold",
     "Larson": "Silver",
-    "Goetz": "Bronze",
-    "Glaser": "Silver",
     "Stover": "Gold",
-    "Palaia": "Silver",
+    "Glaser": "Silver",
+    "Goetz": "Bronze",
     "Prodahl": "Bronze",
+    "Palaia": "Silver",
+    "Hagan": "Bronze",
     "Zogg": "Bronze",
     "Conlin": "Gold",
     "Muenchow": "Silver",
-    "Pfaffinger": "Gold",
-    "Hagan": "Bronze"
+    "Pfaffinger": "Gold"
   },
   "games": [
     {
@@ -608,49 +608,49 @@
       "week": 13,
       "home": "Conlin",
       "away": "Stover",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 92.92,
+      "away_score": 93.38,
+      "winner": "AWAY"
     },
     {
       "week": 13,
       "home": "Glaser",
       "away": "Palaia",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 66.46,
+      "away_score": 59.92,
+      "winner": "HOME"
     },
     {
       "week": 13,
       "home": "Goetz",
       "away": "Hagan",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 91.48,
+      "away_score": 125.92,
+      "winner": "AWAY"
     },
     {
       "week": 13,
       "home": "Muenchow",
       "away": "Larson",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 75.36,
+      "away_score": 109.8,
+      "winner": "AWAY"
     },
     {
       "week": 13,
       "home": "Pfaffinger",
       "away": "Ainsworth",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 80.82,
+      "away_score": 82.26,
+      "winner": "AWAY"
     },
     {
       "week": 13,
       "home": "Prodahl",
       "away": "Zogg",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 96.14,
+      "away_score": 86.5,
+      "winner": "HOME"
     },
     {
       "week": 14,
