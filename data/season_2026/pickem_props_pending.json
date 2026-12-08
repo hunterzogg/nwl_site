@@ -94,40 +94,53 @@
       "prompt": "How many teams score 100 or more in Week 14?"
     },
     {
-      "option_a": "Justin Jefferson",
-      "option_b": "Rhamondre Stevenson",
+      "option_a": "Over 9.5",
+      "option_b": "Under 9.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "The site projects Jefferson for 16.4 and Stevenson for 14.6 as of Tuesday."
-      },
-      "type": "this_or_that",
-      "prompt": "Thursday night, Vikings at Patriots (8:15 p.m. ET): who scores more fantasy points, Justin Jefferson (Muenchow) or Rhamondre Stevenson (Larson)? Bench or start doesn't matter, and 0 counts if he doesn't play."
-    },
-    {
-      "option_a": "Over 15.5",
-      "option_b": "Under 15.5",
-      "points": 1,
-      "tolerance": null,
-      "closest_bonus": null,
-      "reference": {
-        "note": "The site projects Cousins for 15.9 as of Tuesday."
+        "note": "The site projects Mason for 9.7 as of Tuesday."
       },
       "type": "over_under",
-      "prompt": "Thursday night: how many fantasy points does Kirk Cousins (Goetz) score against the Patriots? Bench or start doesn't matter, and 0 counts if he doesn't play."
+      "prompt": "Thursday night, Vikings at Patriots (8:15 p.m. ET): how many fantasy points does Jordan Mason (Muenchow) score? Bench or start doesn't matter, and 0 counts if he doesn't play."
     },
     {
-      "option_a": "Larson",
-      "option_b": "Palaia",
+      "option_a": "Over 14.5",
+      "option_b": "Under 14.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Line as of Tuesday."
+        "note": "The site projects Stevenson for 14.6 as of Tuesday."
       },
-      "type": "this_or_that",
-      "prompt": "Larson (10-3, seven straight wins) is favored by 5.0 over Palaia (6-7) as of Tuesday. Palaia leads the all-time series 14-4 but lost the meeting earlier this year. Who wins?"
+      "type": "over_under",
+      "prompt": "Thursday night: how many fantasy points does Rhamondre Stevenson (Larson) score against the Vikings? Bench or start doesn't matter, and 0 counts if he doesn't play."
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Projected lowest as of Tuesday: Zogg 90.6, Hagan 95.0, Glaser 95.2, Muenchow 95.3."
+      },
+      "type": "pick_manager",
+      "prompt": "Which manager scores the fewest total points in Week 14?"
+    },
+    {
+      "option_a": "Over 0.5",
+      "option_b": "Under 0.5",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "label": "Games under 5 points, Weeks 1-13 of 2022-2025 averaged",
+        "note": "At least one game came within 5 points in 32 of the 56 regular-season weeks since 2022. Week 13 had two."
+      },
+      "type": "over_under",
+      "prompt": "How many Week 14 games are decided by fewer than 5 points?"
     },
     {
       "option_a": null,
@@ -136,26 +149,10 @@
       "tolerance": 3,
       "closest_bonus": 1,
       "reference": {
-        "label": "Lowest score by week",
-        "values": [
-          68.5,
-          58.8,
-          68.8,
-          73.2,
-          63.4,
-          61.1,
-          70.3,
-          67.2,
-          57.6,
-          73.5,
-          63.0,
-          77.1,
-          59.9
-        ],
-        "note": "A team has been held under 60 three times this season."
+        "note": "The site projects Allen for 19.3 as of Tuesday."
       },
       "type": "number_guess",
-      "prompt": "LONGSHOT (3 points): Guess the lowest team score in Week 14."
+      "prompt": "LONGSHOT (3 points): Guess Josh Allen's (Stover) fantasy points against the Packers on Sunday night. 0 counts if he doesn't play."
     }
   ]
 }
