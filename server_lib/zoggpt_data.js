@@ -5,6 +5,8 @@ const path = require('path');
 const DATA_DIR = path.join(process.cwd(), 'data');
 const SKIP = new Set(['player_weeks']); // nested file; exposed below as a flattened table instead
 const cache = {};
+const extras = {}; // tables supplied at request time (e.g. Pick'em rows from the database)
+function setExtra(name, rows) { extras[name] = rows; cache[name] = rows; }
 
 function listDatasets() {
   const out = [];
@@ -18,7 +20,8 @@ function listDatasets() {
     }
   };
   scan(DATA_DIR, '');
-  out.push('player_weeks', 'team_games', 'trade_assets'); // virtual tables built below
+  out.push(...Object.keys(extras));
+  out.push('player_weeks', 'team_games', 'team_seasons', 'trade_assets'); // virtual tables built below
   return out.sort();
 }
 
@@ -38,6 +41,46 @@ function buildTeamGames() {
       if (g.winner !== 'HOME' && g.winner !== 'AWAY') continue; // not finished yet
       push(2026, wk.week, g.home_manager, g.away_manager, g.home_score, g.away_score);
       push(2026, wk.week, g.away_manager, g.home_manager, g.away_score, g.home_score);
+    }
+  }
+  return rows;
+}
+
+// One row per team per season, regular season only (playoff and consolation weeks excluded): record, points for/against,
+// and the league-wide rank for each. 2026 is the season so far (through_week = last fully played week).
+function buildTeamSeasons() {
+  const ws = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'weekly_scores.json'), 'utf8'));
+  const reg = {}; // season -> Set of regular-season weeks
+  for (const r of ws) if (r.game_type === 'regular') (reg[r.season] = reg[r.season] || new Set()).add(String(r.week));
+  const sched = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'season_2026', 'schedule.json'), 'utf8'));
+  reg['2026'] = new Set(Array.from({ length: sched.regular_season_weeks || 14 }, (_, i) => String(i + 1)));
+  const fin = {};
+  for (const r of JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'team_seasons_regular.json'), 'utf8'))) fin[r.season + '|' + r.manager] = r.final_finish;
+  const by = {};
+  for (const g of load('team_games')) {
+    if (!reg[g.season] || !reg[g.season].has(g.week)) continue;
+    const k = g.season + '|' + g.manager;
+    const t = by[k] = by[k] || { season: g.season, manager: g.manager, wins: 0, losses: 0, ties: 0, points_for: 0, points_against: 0, through_week: 0 };
+    if (g.result === 'W') t.wins++; else if (g.result === 'L') t.losses++; else t.ties++;
+    t.points_for += g.score; t.points_against += g.opp_score; t.through_week = Math.max(t.through_week, +g.week);
+  }
+  const rows = Object.values(by);
+  const r2 = (x) => Math.round(x * 100) / 100;
+  for (const t of rows) {
+    const n = t.wins + t.losses + t.ties;
+    t.record = `${t.wins}-${t.losses}` + (t.ties ? `-${t.ties}` : '');
+    t.win_pct = r2((t.wins + t.ties / 2) / n);
+    t.points_for = r2(t.points_for); t.points_against = r2(t.points_against);
+    t.ppg = r2(t.points_for / n); t.ppg_against = r2(t.points_against / n);
+    t.final_finish = fin[t.season + '|' + t.manager] || '';
+  }
+  for (const season of new Set(rows.map((t) => t.season))) {
+    const grp = rows.filter((t) => t.season === season);
+    for (const t of grp) {
+      t.pf_rank = 1 + grp.filter((o) => o.points_for > t.points_for).length;
+      t.pa_rank = 1 + grp.filter((o) => o.points_against > t.points_against).length; // 1 = most points against
+      t.season_complete = season === '2026' ? 'no' : 'yes';
+      t.most_pf_and_most_pa = t.pf_rank === 1 && t.pa_rank === 1 ? 'yes' : 'no';
     }
   }
   return rows;
@@ -82,7 +125,7 @@ function flattenPlayerWeeks() {
 
 function load(name) {
   if (!listDatasets().includes(name)) throw new Error(`Unknown dataset "${name}". Call describe_data to list datasets.`);
-  if (!cache[name]) cache[name] = name === 'player_weeks' ? flattenPlayerWeeks() : name === 'team_games' ? buildTeamGames() : name === 'trade_assets' ? buildTradeAssets() : JSON.parse(fs.readFileSync(path.join(DATA_DIR, name + '.json'), 'utf8'));
+  if (!cache[name]) cache[name] = name === 'player_weeks' ? flattenPlayerWeeks() : name === 'team_games' ? buildTeamGames() : name === 'team_seasons' ? buildTeamSeasons() : name === 'trade_assets' ? buildTradeAssets() : JSON.parse(fs.readFileSync(path.join(DATA_DIR, name + '.json'), 'utf8'));
   return cache[name];
 }
 
@@ -208,4 +251,4 @@ function getJson({ dataset, key }) {
   return s.length > 12000 ? { truncated: true, text: s.slice(0, 12000) } : d;
 }
 
-module.exports = { describe, query, streaks, getJson, listDatasets };
+module.exports = { describe, query, streaks, getJson, listDatasets, setExtra };
