@@ -7,7 +7,7 @@
 // ON CONFLICT DO NOTHING - this only ever adds rows for managers who don't have one yet.
 //
 // Usage:
-//   cd ~/Sites/nwl_site
+//   cd ~/Documents/Sites/nwl_site
 //   vercel env pull .env.local          # pulls POSTGRES_URL etc. from the linked Vercel project
 //   export $(grep -v '^#' .env.local | xargs)
 //   node scripts/seed_managers.js

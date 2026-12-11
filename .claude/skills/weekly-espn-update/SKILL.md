@@ -1,6 +1,6 @@
 ---
 name: weekly-espn-update
-description: Pull this week's NWL fantasy football matchups, standings, power rankings, and current rosters/trade values from ESPN into data/season_2026/*.json, then walk through reviewing and publishing the results (including commentary and Brian's Fun Facts), grading last week's Pick'em props, and drafting next week's. Use this whenever the user asks to update the site with this week's scores/matchups/standings/rosters, mentions running the weekly ESPN pull, says something like "pull this week's data" or "update the 2026 hub" or "refresh rosters" or "update the weekly pick'em" or "grade last week's picks" or "create next week's props" or "update Brian's Fun Facts", or wants to publish power rankings/commentary for the current NWL season. Applies during the NWL season (roughly September through year-end) whenever real ESPN data needs to land on the site. Note: the data-pull half also runs automatically on a schedule via .github/workflows/weekly-espn-update.yml — this skill is for an on-demand/manual run (e.g. the user wants fresher data right now, is troubleshooting, or wants Pick'em grading/props/Fun Facts handled, which the automated workflow never does).
+description: Pull this week's NWL fantasy football matchups, standings, power rankings, and current rosters/trade values from ESPN into data/season_2026/*.json, then walk through reviewing and publishing the results (including commentary and Brian's Fun Facts), grading last week's Pick'em props, and drafting next week's. Use this whenever the user asks to update the site with this week's scores/matchups/standings/rosters, mentions running the weekly ESPN pull, says something like "pull this week's data" or "update the 2026 hub" or "refresh rosters" or "update the weekly pick'em" or "grade last week's picks" or "create next week's props" or "update Brian's Fun Facts", or wants to publish power rankings/commentary for the current NWL season. Applies during the NWL season (roughly September through year-end) whenever real ESPN data needs to land on the site. The data pull runs automatically on a schedule (.github/workflows/weekly-espn-update.yml); this skill covers the editorial work, Pick'em, on-demand pulls, and troubleshooting, from the desktop app or a phone/cloud session.
 ---
 
 # Weekly ESPN update
@@ -30,15 +30,27 @@ and drafting the next week's. Three parts:
    publish these without the user's explicit sign-off** - draft, insert unpublished, show the
    user, wait for a real yes, only then flip live.
 
-## Before running
+## One path for desktop and phone
 
-Credentials (`scripts/espn_credentials.json`) and the team ID → manager map
-(`scripts/espn_team_map.json`) are already set up and gitignored — don't ask the user to redo
-setup unless the script itself reports a 401 (expired cookies) or missing/unmapped teams. If it
-does, point the user at the docstring in `scripts/fetch_espn_week.py` for how to refresh cookies
-via browser DevTools; don't try to fetch or guess credentials yourself.
+Hunter runs this from the Claude desktop app or the Claude phone app (a cloud session with no ESPN cookies and no
+`.env.local`). Use the same path either way:
 
-## Run the pull
+- **ESPN data is already in the repo.** The scheduled Action commits everything below several times a week, plus
+  `data/player_weeks.json` (every player's weekly points and slot) and `data/season_2026/best_ball.json` (best ball,
+  zero starters, started-HC wins, mid-game injuries). Start from those files; check `standings.json`'s `updated_at`.
+- **Need fresher data?** Start the "Weekly ESPN Update" workflow (`POST /repos/hunterzogg/nwl_site/actions/workflows/
+  weekly-espn-update.yml/dispatches` with `{"ref":"main"}`, or ask Hunter to press Run workflow), wait for its commit,
+  then pull `main`.
+- **Need something only a script with the secrets can get** (box scores beyond `player_weeks.json`, an ESPN history
+  check, a database query)? Commit the script under `scripts/` and start "Run Script" with its path; its output is
+  committed to `ops_output/<name>.txt`. Never print credentials (the repo is public).
+- **Pick'em never needs a database connection here.** Read `pickem_snapshot.json`; write grades, props and wording
+  fixes to files; merging the PR runs them (see the Pick'em sections below).
+- **Everything ends in a PR** with the Vercel preview link. Hunter says "Approve", Claude squash-merges.
+
+If the local machine happens to have `scripts/espn_credentials.json`, running the scripts directly (below) is fine too.
+
+## Run the pull (only when running the scripts directly)
 
 From the repo root:
 
@@ -52,10 +64,10 @@ period. Only pass `--week N` explicitly if the user asks for a specific past/fut
 backfilling a missed week, or pre-loading a schedule week before it's played). Both scripts are
 safe to re-run any time — `fetch_espn_week.py` overwrites that week's entry rather than
 duplicating it (fine to re-run later in the day to catch a score correction), and
-`build_trade_values.py` just overwrites the whole file with a fresh snapshot every time (run it
-whenever the user wants current trade values, e.g. after a waiver period). Run
+`build_trade_values.py` just overwrites the whole file with a fresh snapshot every time. Run
 `fetch_espn_week.py` first if both are needed — `build_trade_values.py` reads the just-written
-`matchups.json` for the weekly score spread.
+`matchups.json` for the weekly score spread. A 401 means the cookies expired: since #34 the pull falls back to ESPN's
+public league view, but tell Hunter so he can replace the `ESPN_S2`/`ESPN_SWID` repo secrets.
 
 This writes/updates five files under `data/season_2026/`:
 
@@ -103,7 +115,7 @@ writes carry that number. Put the recap in that stub, not in the just-finished w
    all auto-chain correctly off whatever the most recent prior entry is (published or not) each
    time the script runs, so there's no need to manually recompute anything week over week - that
    was only ever a one-time backfill fix for entries computed before those fields existed (see
-   the "Power rankings restyled..." and "'Same' rank now shows..." entries in HANDOFF.md). Surface
+   the "Power rankings restyled..." and "'Same' rank now shows..." entries in docs/pages.md). Surface
    every unpublished week's rankings for review; if a week has too few played games to rank anyone
    yet (e.g. week 1 before kickoff), say so plainly rather than presenting an empty list as a
    problem.
@@ -112,7 +124,8 @@ writes carry that number. Put the recap in that stub, not in the just-finished w
    **funny recap grounded in league history**: roast bad lineup calls, celebrate lucky wins, and tie
    each storyline to a real historical comparison (e.g. "first back-to-back 3-0 start in NWL
    history", "16 of 17 prior 3-0 teams made the playoffs"). For player-level detail (who scored
-   what, who was left on the bench), pull that week's box scores with a read-only ESPN call:
+   what, who was left on the bench), read `data/player_weeks.json` and `best_ball.json` first. If you need more, pull
+   that week's box scores with a read-only ESPN call (directly, or in a script through Run Script):
    `view=mMatchupScore&view=mBoxscore&scoringPeriodId=<played week>`, using `fetch_league_raw`'s
    cookie pattern in `scripts/fetch_espn_week.py`. Each team's
    `rosterForCurrentScoringPeriod.entries[]` has `lineupSlotId` (20 = bench, 21 = IR) and
@@ -154,7 +167,8 @@ writes carry that number. Put the recap in that stub, not in the just-finished w
    highest-scoring legal lineup from that week's roster (slots QB, 2 RB, 2 WR, WR/TE, TE, HC, FLEX
    per ESPN `lineupSlotCounts`; IR excluded; use each player's `eligibleSlots`), compared with actual
    records plus season bench points left, as a table with flipped records highlighted.
-   Run `python3 scripts/compute_best_ball.py` (read-only, ~20s): it prints the best-ball table,
+   The Action already writes `data/season_2026/best_ball.json`; to re-run it, `python3 scripts/compute_best_ball.py`
+   (read-only, ~20s, needs ESPN access, or use Run Script): it prints the best-ball table,
    per-week flips, zero-or-negative starters (a negative score counts as a zero-point game; Head
    Coaches excluded), started-HC wins (for grading those props; a Head Coach whose NFL team is on bye counts as not
    started and is left out of the HC record, per Hunter, Nov 10 2026), and the
@@ -169,7 +183,7 @@ writes carry that number. Put the recap in that stub, not in the just-finished w
    spot-check that game before writing the line.
 4. **Draft "Brian's Fun Facts"** (always include a card for last week's longshot result: the real number, whether
    anyone landed in the window and who, plus who was closest and who was furthest, from the `picks` table once the
-   question has locked) for the upcoming week (same look-back convention). Unlike commentary, no script writes
+   question has locked; picks are in `pickem_snapshot.json`) for the upcoming week (same look-back convention). Unlike commentary, no script writes
    `data/season_2026/fun_facts.json` at all, so there's no stub waiting; append a new entry by hand
    (`{"week": N, "published": false, "facts": [...]}`, one array entry per week - see the existing
    week 2 entry for the shape). Each fact is `{label, headline, num, sub, tone, wide}` - `headline`
@@ -201,67 +215,39 @@ writes carry that number. Put the recap in that stub, not in the just-finished w
    has actually reviewed/approved (could be more than one week at once, per point 2 above) — never
    do this automatically as part of running the script. Edit the JSON directly (find the matching
    entry, set `"published": false` → `"published": true`).
-6. **Remind the user that nothing here touches git.** The data files are now updated locally, but
-   the live site (GitHub Pages + Vercel) won't see any of it until it's committed and pushed:
-   ```bash
-   git add -A
-   git commit -m "Update week N data: matchups, standings, power rankings, commentary, fun facts, rosters"
-   git push
-   ```
-   Per this project's standing rule, always ask before running `git push` — don't assume a prior
-   approval carries forward to this week's push.
+6. **Open a PR.** Commit the data and Pick'em files on a branch, push, open a PR titled like "Week N update:
+   commentary, Fun Facts, power rankings, Pick'em grades and props", and give Hunter the Vercel preview link (check
+   the commentary at 430px wide). When he says "Approve", squash-merge it. Never push to `main` directly.
 
 ## Grading last week's Pick'em props
 
 Once a week's games are all final (check `matchups.json` for that week - no game should still
 show `"winner": "UNDECIDED"`), grade whatever questions from that week are gradable from real site
-data. Same rule as everywhere else in Pick'em: Claude never types the `ADMIN_PASSCODE`, so grading
-is a direct Postgres write via `.env.local` + `node`, not a trip through `pickem-admin.html`.
+data. Claude never types the `ADMIN_PASSCODE` and never needs a database connection for this.
 
-1. **Find what needs grading**:
-   ```bash
-   cd ~/Sites/nwl_site
-   export $(grep -v '^#' .env.local | xargs)
-   node -e "
-   const { sql } = require('./api/lib/db');
-   (async () => {
-     const q = await sql\`SELECT id, type, prompt, option_a, option_b FROM questions WHERE week = <N> AND correct_option IS NULL AND published = true\`;
-     console.log(JSON.stringify(q.rows, null, 2));
-     process.exit(0);
-   })();
-   "
-   ```
-2. **Compute the real answer for each, from `matchups.json`/`standings.json` for that week** - the
+1. **Find what needs grading** in `data/season_2026/pickem_snapshot.json` (refreshed every Tuesday and after every
+   Pick'em run; start the "Pick'em Ops" workflow with `snapshot` if it looks stale): questions for that week with
+   `published: true` and no `correct_option`. Locked questions include each manager's pick.
+2. **Compute the real answer for each, from `matchups.json`/`standings.json`/`player_weeks.json` for that week** - the
    same data already on the site, not a fresh guess:
    - `over_under`/`this_or_that` tied to a score, margin, or spread (e.g. "highest individual
      score," "will X cover the spread") - read the actual final scores for that week and compare
      against the line. `correct_option` is `'a'` or `'b'`.
    - `pick_manager` (e.g. "most points this week") - whoever's real score/stat for that week wins;
      `correct_option` is their manager name (not `'a'`/`'b'`).
-   - `number_guess` - `correct_option` is the real number; the leaderboard grades it correct within
-     ±2 automatically (see `CORRECT_CASE` in `api/leaderboard.js`), no special handling needed here.
+   - `number_guess` - `correct_option` is the real number; the leaderboard applies the question's tolerance (±2 if
+     none, see `CORRECT_CASE` in `api/leaderboard.js`) and the closest bonus by itself.
    - **Some props can't be graded from site data at all** - anything asking about a real-world
      event the site doesn't track (e.g. a manager's own lineup decision, something off-platform).
      Don't guess or leave these silently ungraded without saying so - flag them by name and ask the
      user directly, since only they'd know the real answer.
-3. **Show the computed grades (with the numbers behind each one) before writing anything** - e.g.
-   "Highest score was Ainsworth's 142.3, over the 138.5 line → grading Over" - so the user can
-   catch a misread stat before it hits the leaderboard, not after. This is the same sign-off
-   requirement as drafting new props, not a lighter version of it - a wrong grade changes real
-   standings immediately, same live-leaderboard mechanism as every prior grading pass this season.
-4. **Only after sign-off**, write the grades:
-   ```bash
-   node -e "
-   const { sql } = require('./api/lib/db');
-   (async () => {
-     await sql\`UPDATE questions SET correct_option = 'a' WHERE id = <id>\`;
-     // one UPDATE per question, or batch with a CASE expression for several at once
-     process.exit(0);
-   })();
-   "
-   ```
-   Nothing else is needed after this - the leaderboard (`api/leaderboard.js`) computes standings
-   live from `correct_option`, there's no separate "publish the leaderboard" step.
+3. **Show the computed grades (with the numbers behind each one)** - e.g. "Highest score was Ainsworth's 142.3, over
+   the 138.5 line → grading Over" - so the user can catch a misread stat before it hits the leaderboard. A wrong grade
+   changes real standings immediately.
+4. **Write them to `data/season_2026/pickem_grades.json`** in the weekly PR:
+   `{"grades": [{"id": 123, "correct_option": "a"}, {"id": 124, "correct_option": "Ainsworth"}]}`. A grade only fills
+   a question with no grade yet; add `"overwrite": true` to correct one. When the PR merges, `pickem-ops.yml` applies
+   it. The leaderboard computes live from `correct_option`; there's no separate publish step.
 
 **FAAB timing:** waivers process early Wednesday morning, and none process on Tuesday. A FAAB-spend
 prop's window (Wed through Tue) is therefore final by the Tuesday update. Grade it then; don't wait.
@@ -302,7 +288,7 @@ where nobody landed in the window. Size every window to that 20%. A lopsided `th
 **The longshot must be a different question every week** (per Hunter). Before drafting, list the season's earlier
 longshots and don't reuse any of their stats:
 ```bash
-node -e "const { sql } = require('./api/lib/db'); sql\`SELECT week, prompt, tolerance FROM questions WHERE points = 3 AND prompt LIKE 'LONGSHOT%' ORDER BY week\`.then(r => { console.table(r.rows); process.exit(0); });"
+python3 -c "import json; [print(q['week'], q.get('tolerance'), q['prompt'][:100]) for q in json.load(open('data/season_2026/pickem_snapshot.json'))['questions'] if q.get('points') == 3 and q['prompt'].startswith('LONGSHOT')]"
 ```
 Pick a stat that hasn't been used, or come up with a new one, and tie it to that week's storyline when you can.
 Windows below are **measured, not formula estimates**: hit rates come from the 66 regular-season weeks of 2022 to
@@ -329,8 +315,8 @@ teams score 120+") as a longshot: the most likely number hits about 30% of the t
 overlapping that week's regular props (e.g. if the week's high score is the longshot, drop or change the high-score
 over/under).
 
-Set `points: 3` (and `tolerance` for a `number_guess` window) in the seed script's question (the insert uses
-`q.points || 1` and `q.tolerance || null`); every other weekly prop stays 1, and a `number_guess` without a
+Set `points: 3` (and `tolerance` for a `number_guess` window) on the question in `pickem_props_pending.json` (the
+seed uses `points ?? 1` and `tolerance ?? null`); every other weekly prop stays 1, and a `number_guess` without a
 tolerance counts within ±2. The guess box on the Pick'em page already shows the window, so the prompt doesn't repeat it.
 
 **Closest-guess bonus** (per Hunter, from Week 8): a `number_guess` longshot also sets `closest_bonus: 1`. The
@@ -345,13 +331,13 @@ its storyline in a sentence or two. Past weeks' numbers never go in the prompt a
 prompt as a small label, "W1 68.5" chips, and a muted note (`questionReferenceHTML()` in `assets/js/pickem.js`). Use
 `note` for fine print: "Line as of Tuesday", the all-time series, ESPN's projection, and the player-prop rule
 ("Bench or start doesn't matter, and 0 counts if he doesn't play."). A `number_guess` needs no note for its window
-or closest bonus, since the guess box already shows both. Seed scripts set `reference` on each question and insert it
-as `${JSON.stringify(q.reference)}::jsonb`. `scripts/pickem_week11_references.js` is the worked example.
+or closest bonus, since the guess box already shows both. Set `reference` on each question in
+`pickem_props_pending.json`; the questions with a `reference` in `pickem_snapshot.json` are worked examples.
 
 **Use one decimal place for numbers in prop descriptions** (past highs, margins, lines: "165.6", "4.5",
 "Larson by 12.5"). Use two only when the prop's line itself needs it to settle the answer, e.g. a line set
-between two hundredths. **Ground every prop in real data, never invent a line.** The established pattern (see
-`scripts/seed_pickem_week3_props.js` for a full worked example) pulls from:
+between two hundredths. **Ground every prop in real data, never invent a line.** The established pattern (earlier weeks' questions in
+`pickem_snapshot.json` are worked examples) pulls from:
 - That week's own `matchups.json` entries - the real projected spread and over/under per game
   (e.g. "will the week's biggest spread get covered," "will the week's highest-projected game go
   over its total") are lines ESPN itself computed, not a guess.
@@ -363,50 +349,36 @@ between two hundredths. **Ground every prop in real data, never invent a line.**
   two unbeaten teams playing each other) - these make more interesting head-to-head
   `this_or_that` props (two manager names as the options) than generic categories.
 
-**Insert mechanics** - two checkpoints, not one, mirroring how commentary/power rankings stay
-`published: false` until explicitly approved (Claude never types the `ADMIN_PASSCODE`, so every
-step below is a direct Postgres write via `.env.local` + `node`, same as every prior Pick'em
-change):
-1. Copy the most recent weekly seed script (e.g. `scripts/seed_pickem_week8_props.js`, the first with a longshot) to a new
-   one for this week's number, update its `QUESTIONS` array with the newly drafted props.
-2. Set `WEEK` to the real week number, `points = 1` (the established weekly-prop tier - draft-day
-   and weekly props are both 1, season-long batches are 3), except the weekly longshot, which is 3, and `LOCK_AT` to that week's *real*
-   Thursday-night kickoff - pull it from ESPN's public scoreboard, not a guess:
+**Insert mechanics** - everything goes through files and the weekly PR; the merge is the sign-off:
+1. Write `data/season_2026/pickem_props_pending.json` (replace last week's contents):
+   `{"season": 2026, "week": N, "lock_at": "<ISO time>", "questions": [{"type", "prompt", "option_a", "option_b",
+   "points", "tolerance", "closest_bonus", "reference"}]}`. `points` is 1 for weekly props, 3 for the longshot.
+   `lock_at` is that week's *real* Thursday-night kickoff from ESPN's public scoreboard, not a guess:
    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=N&seasontype=2&year=2026`
-   (no auth needed), take the earliest `date` in the response. Set `published: false` in the
-   insert (checkpoint 1: nothing goes live sight-unseen, even after a chat description).
-3. **Show the user the full drafted list in chat and run the insert as unpublished** so they have
-   something concrete to react to - a real question with an id is easier to approve/edit than a
-   plan. State clearly that it's inserted-but-not-live yet.
-4. **Only after explicit sign-off**, flip it live (checkpoint 2) - either Claude runs
-   `UPDATE questions SET published = true WHERE week = <N>` the same way every prior grading/
-   correction has, or the user flips individual questions themselves in `pickem-admin.html` with
-   their own passcode if they'd rather review there. Don't flip anything the user hasn't actually
-   responded to - "no objection after I posted it" is not sign-off, wait for a real yes.
-5. If the user wants edits before or after that flip (wrong line, better wording), see
-   HANDOFF.md's Pick'em sections for the direct `UPDATE questions SET ...` pattern used for every
-   prior correction (grep for "id 44 replaced" or "Fix Season II" for worked examples).
+   (no auth needed; take the earliest `date`).
+2. **Show the user the full drafted list in chat** and in the PR. Don't treat "no objection" as sign-off; wait for
+   "Approve".
+3. On merge, `pickem-ops.yml` seeds the questions (unpublished), publishes week N, and refreshes the snapshot.
+4. **Edits:** wording or reference changes to questions that are already in the database go in
+   `pickem_updates.json` (`{"updates": [{"id", "prompt", "reference", "tolerance?", "closest_bonus?", "force?"}]}`;
+   only unlocked questions with no picks change unless `force: true`, which is for wording that doesn't change what's
+   asked). Never edit a prompt in `pickem_props_pending.json` after that week went live: the post-merge seed stops
+   rather than add a duplicate. A late extra prop: add it to the file and run "Pick'em Ops" → `seed`, then `publish`
+   by hand. Never change a prop's options or threshold once picks are in.
 
 **Season-long batches** (a second, occasional thing, not part of the normal weekly cadence) - see
-`scripts/seed_pickem_season_v2_props.js` and HANDOFF.md's "Season II" section if the user asks for
+`scripts/seed_pickem_season_v2_props.js` and the "Season II" section in `docs/pages.md` if the user asks for
 a *new* season-long batch rather than that week's regular props. Same review-before-publish rule
 applies, doubly so - those lock for the rest of the season, not just one week.
 
 ## Common issues
 
-- **401 Unauthorized** — ESPN session cookies expired. Tell the user to re-grab `espn_s2`/`SWID`
-  from a logged-in browser tab (DevTools → Application → Cookies → espn.com) and update
-  `scripts/espn_credentials.json`; don't attempt this yourself.
+- **401 Unauthorized** — ESPN session cookies expired (the pull then falls back to the public league view). Tell
+  Hunter to re-grab `espn_s2`/`SWID` from a logged-in browser tab (DevTools → Application → Cookies → espn.com) and
+  update the `ESPN_S2`/`ESPN_SWID` repo secrets (and `scripts/espn_credentials.json` if he runs scripts locally);
+  don't attempt this yourself.
 - **`UNMAPPED_TEAM_<id>` showing up in output** — a new/changed team in ESPN isn't in
   `scripts/espn_team_map.json`. Run `python3 scripts/fetch_espn_week.py --map-teams` to refresh
   the template, then have the user fill in the missing manager name.
 - **Power rankings come back empty** — expected before any games have been played that week (e.g.
   right after the schedule is finalized but before kickoff). Not a bug.
-
-## Running without a laptop (Nov 24, 2026)
-
-If the session has no ESPN credentials, no network access to ESPN and no `.env.local` (e.g. a cloud chat), don't try to
-reach ESPN or the database. Read `data/player_weeks.json` and `data/season_2026/best_ball.json` (both committed by the
-weekly Action) for player-level commentary material. For Pick'em, read `data/season_2026/pickem_snapshot.json`; to
-grade or seed, commit `pickem_grades.json` / `pickem_props_pending.json`, show them, and after a yes have the user run
-the "Pick'em Ops" workflow (grade, seed, then publish). See HANDOFF.md, "Running the weekly editorial work without a laptop".

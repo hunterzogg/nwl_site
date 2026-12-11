@@ -1,14 +1,25 @@
 name: Pick'em Ops
 
-# Pick'em work that used to need a laptop with .env.local: snapshot the questions/picks into the repo (read-only),
-# grade, seed next week's props, and publish them. Only "snapshot" runs on a schedule. Grading, seeding and publishing
-# only run when someone presses "Run workflow" on the Actions tab, so nothing reaches the leaderboard without a
-# person approving it. The database URL is the POSTGRES_URL repo secret (the same value as in .env.local).
+# Pick'em work that used to need a laptop with .env.local. The database URL is the POSTGRES_URL repo secret (the same
+# value as in .env.local).
 #
-# Flow for a week: (1) snapshot -> read data/season_2026/pickem_snapshot.json; (2) a draft of grades or props is
-# committed to data/season_2026/pickem_grades.json or pickem_props_pending.json for review; (3) after sign-off, run
-# "grade" or "seed"; (4) run "publish" with the week number once the unpublished props look right.
+# Normal weekly flow (works the same from the desktop app or the Claude phone app):
+#   1. A PR changes data/season_2026/pickem_grades.json and/or pickem_props_pending.json (and maybe pickem_updates.json).
+#   2. Hunter checks the PR and says "Approve"; the PR is merged. The merge is the sign-off.
+#   3. This workflow sees which of those files changed in the merge and runs, in order: grade, update, seed, publish
+#      (publish uses the week in pickem_props_pending.json). Then it refreshes the snapshot.
+# A seed after a merge refuses to add new prompts to a week that is already live, so an edited prompt can never
+# publish a duplicate question (see "seed --auto" in scripts/pickem_ops.js).
+#
+# Manual runs ("Run workflow" on the Actions tab) still do any single command, e.g. reset-password or a one-off seed.
+# "snapshot" also runs on a schedule (read-only).
 on:
+  push:
+    branches: [main]
+    paths:
+      - data/season_2026/pickem_grades.json
+      - data/season_2026/pickem_props_pending.json
+      - data/season_2026/pickem_updates.json
   schedule:
     - cron: '30 14 * * 2'   # Tuesday ~9:30am ET, after the weekly ESPN pull (read-only snapshot)
   workflow_dispatch:
@@ -40,11 +51,13 @@ jobs:
       contents: write
     env:
       POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-      CMD: ${{ github.event_name == 'schedule' && 'snapshot' || inputs.command }}
+      CMD: ${{ github.event_name == 'schedule' && 'snapshot' || github.event_name == 'push' && 'merged' || inputs.command }}
       WEEK: ${{ inputs.week }}
       MANAGER: ${{ inputs.manager }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -54,8 +67,21 @@ jobs:
       - run: npm ci
 
       - name: Run the Pick'em command
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
-          if [ "$CMD" = "publish" ]; then
+          if [ "$CMD" = "merged" ]; then
+            # Run whatever the merge changed, in a safe order.
+            changed=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || git diff --name-only HEAD~1 HEAD)
+            echo "Changed in this push:"; echo "$changed"
+            has() { echo "$changed" | grep -qx "data/season_2026/$1"; }
+            if has pickem_grades.json; then node scripts/pickem_ops.js grade; fi
+            if has pickem_updates.json; then node scripts/pickem_ops.js update; fi
+            if has pickem_props_pending.json; then
+              node scripts/pickem_ops.js seed --auto
+              node scripts/pickem_ops.js publish --week "$(node scripts/pickem_ops.js week)"
+            fi
+          elif [ "$CMD" = "publish" ]; then
             node scripts/pickem_ops.js publish --week "$WEEK"
           elif [ "$CMD" = "reset-password" ]; then
             node scripts/pickem_ops.js reset-password --manager "$MANAGER"

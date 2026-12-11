@@ -12,7 +12,7 @@
 // where week = -1` before re-running if unsure whether this has already been run.
 //
 // Usage:
-//   cd ~/Sites/nwl_site
+//   cd ~/Documents/Sites/nwl_site
 //   vercel env pull .env.local          # if not already pulled
 //   export $(grep -v '^#' .env.local | xargs)
 //   node scripts/seed_pickem_season_props.js

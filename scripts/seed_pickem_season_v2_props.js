@@ -8,7 +8,7 @@
 // the admin page's lock-time tool. See HANDOFF.md for the full research behind each line.
 //
 // Usage (same pattern as scripts/seed_pickem_season_props.js):
-//   cd ~/Sites/nwl_site
+//   cd ~/Documents/Sites/nwl_site
 //   export $(grep -v '^#' .env.local | xargs)
 //   node scripts/seed_pickem_season_v2_props.js
 
