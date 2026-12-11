@@ -79,19 +79,37 @@ def load_credentials():
     return creds
 
 
+def cookie_header(creds):
+    """ESPN login cookie, or None when the cookies are blank (the league is public, so most reads work without them)."""
+    if creds and creds.get("espn_s2") and creds.get("swid"):
+        return f"espn_s2={creds['espn_s2']}; SWID={creds['swid']}"
+    return None
+
+
 def fetch_league_raw(league_id, season, views, creds, extra_query=""):
     path = f"/apis/v3/games/ffl/seasons/{season}/segments/0/leagues/{league_id}"
     query = "&".join(f"view={v}" for v in views) + (f"&{extra_query}" if extra_query else "")
     url = f"{API_HOST}{path}?{query}"
-    req = urllib.request.Request(url)
-    req.add_header("Cookie", f"espn_s2={creds['espn_s2']}; SWID={creds['swid']}")
-    req.add_header("Accept", "application/json")
-    try:
+    def _get(cookie):
+        req = urllib.request.Request(url)
+        if cookie:
+            req.add_header("Cookie", cookie)
+        req.add_header("Accept", "application/json")
         with urllib.request.urlopen(req, context=SSL_CONTEXT) as resp:
             return json.loads(resp.read())
+    try:
+        try:
+            return _get(cookie_header(creds))
+        except urllib.error.HTTPError as e:
+            if e.code != 401 or not cookie_header(creds):
+                raise
+            # Cookies expired: the league is public now, so retry without them (current-season data is identical).
+            print("WARNING: ESPN login cookies rejected (401); using the public league view instead. "
+                  "Trade-feed detection and past seasons need fresh cookies.")
+            return _get(None)
     except urllib.error.HTTPError as e:
         if e.code == 401:
-            print("ERROR: 401 Unauthorized. Your espn_s2/SWID cookies are missing, wrong, or expired.")
+            print("ERROR: 401 Unauthorized. The league is not publicly viewable and the espn_s2/SWID cookies are missing, wrong, or expired.")
             print("Re-fetch them from your browser (see this script's docstring) and try again.")
         else:
             print(f"ERROR: ESPN API returned {e.code}")
@@ -386,7 +404,8 @@ def fetch_projected_points(league_id, season, week, creds, slots):
     path = f"/apis/v3/games/ffl/seasons/{season}/segments/0/leagues/{league_id}"
     url = f"{API_HOST}{path}?view=mRoster&scoringPeriodId={week}"
     req = urllib.request.Request(url)
-    req.add_header("Cookie", f"espn_s2={creds['espn_s2']}; SWID={creds['swid']}")
+    if cookie_header(creds):
+        req.add_header("Cookie", cookie_header(creds))
     req.add_header("Accept", "application/json")
     try:
         with urllib.request.urlopen(req, context=SSL_CONTEXT) as resp:
@@ -440,7 +459,8 @@ def fetch_free_agent_projections(league_id, season, week, creds, slots, week_pro
                        "filterSlotIds": {"value": sorted({s for s in slots if s in (0, 2, 4, 6, 19)})}, "limit": limit,
                        "sortPercOwned": {"sortPriority": 1, "sortAsc": False}}}
     req = urllib.request.Request(url)
-    req.add_header("Cookie", f"espn_s2={creds['espn_s2']}; SWID={creds['swid']}")
+    if cookie_header(creds):
+        req.add_header("Cookie", cookie_header(creds))
     req.add_header("Accept", "application/json")
     req.add_header("x-fantasy-filter", json.dumps(flt))
     try:
