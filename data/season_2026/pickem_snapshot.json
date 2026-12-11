@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:54:16.974Z",
+  "generated_at": "2026-12-11T18:48:39.162Z",
   "questions": [
     {
       "id": 36,
@@ -6694,8 +6694,22 @@
       "reference": {
         "note": "Projected highest as of Tuesday: Goetz 112.5, Ainsworth 111.5, Larson 104.1, Pfaffinger 103.3."
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Palaia"
+        }
+      ]
     },
     {
       "id": 129,
@@ -6729,8 +6743,22 @@
           125.9
         ]
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 130,
@@ -6749,8 +6777,22 @@
       "reference": {
         "note": "Line as of Tuesday."
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 131,
@@ -6769,8 +6811,22 @@
       "reference": {
         "note": "Line as of Tuesday."
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 132,
@@ -6804,8 +6860,22 @@
           2
         ]
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 133,
@@ -6824,8 +6894,22 @@
       "reference": {
         "note": "The site projects Mason for 9.7 as of Tuesday."
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 134,
@@ -6844,8 +6928,22 @@
       "reference": {
         "note": "The site projects Stevenson for 14.6 as of Tuesday."
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 135,
@@ -6864,8 +6962,22 @@
       "reference": {
         "note": "Projected lowest as of Tuesday: Zogg 90.6, Hagan 95.0, Glaser 95.2, Muenchow 95.3."
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "Conlin"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Goetz"
+        }
+      ]
     },
     {
       "id": 136,
@@ -6885,8 +6997,22 @@
         "note": "At least one game came within 5 points in 32 of the 56 regular-season weeks since 2022. Week 13 had two.",
         "label": "Games under 5 points, Weeks 1-13 of 2022-2025 averaged"
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 137,
@@ -6905,8 +7031,22 @@
       "reference": {
         "note": "The site projects Allen for 19.3 as of Tuesday."
       },
-      "pick_count": 2,
-      "locked": false
+      "pick_count": 3,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "-3"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "22"
+        },
+        {
+          "manager": "Stover",
+          "choice": "10000000000000000"
+        }
+      ]
     }
   ]
 }
