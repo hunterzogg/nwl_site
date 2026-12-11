@@ -1,12 +1,14 @@
 // Pick'em operations for GitHub Actions (.github/workflows/pickem-ops.yml), so the weekly Pick'em work can run
 // without anyone's laptop. The database URL comes from the POSTGRES_URL repo secret; nothing here reads or types the
-// ADMIN_PASSCODE. Nothing writes to the database unless a person starts the workflow by hand.
+// ADMIN_PASSCODE. Nothing writes to the database without a person's sign-off: a merged PR that changes one of the
+// input files below (the workflow then runs the matching command), or a manual "Run workflow".
 //
 //   node scripts/pickem_ops.js snapshot            -> data/season_2026/pickem_snapshot.json  (read-only)
 //   node scripts/pickem_ops.js grade               <- data/season_2026/pickem_grades.json
-//   node scripts/pickem_ops.js seed                <- data/season_2026/pickem_props_pending.json
+//   node scripts/pickem_ops.js seed [--auto]       <- data/season_2026/pickem_props_pending.json
 //   node scripts/pickem_ops.js reset-password --manager NAME   clears that manager's password hash
 //   node scripts/pickem_ops.js publish --week N    flips the week's unpublished questions live
+//   node scripts/pickem_ops.js week                prints the week in pickem_props_pending.json (used by the workflow)
 //
 // pickem_grades.json:   {"grades": [{"id": 123, "correct_option": "a"}, {"id": 124, "correct_option": "Ainsworth"}, {"id": 125, "correct_option": "212"}]}
 // pickem_props_pending.json:
@@ -62,12 +64,24 @@ async function grade() {
   }
 }
 
-async function seed() {
+async function seed(auto) {
   const file = path.join(DATA, 'pickem_props_pending.json');
   const spec = JSON.parse(fs.readFileSync(file, 'utf8'));
   const { season, week, lock_at, questions } = spec;
   if (!season || !week || !lock_at || !Array.isArray(questions) || !questions.length) {
     throw new Error('pickem_props_pending.json needs season, week, lock_at and questions');
+  }
+  // --auto (the run that follows a merge): if this week's props are already live, a question whose prompt isn't in the
+  // database yet is most likely an edited prompt, and inserting it would publish a duplicate. Stop and leave it to a
+  // person: wording fixes go through pickem_updates.json ("update"), and a genuinely new prop is seeded by hand.
+  if (auto) {
+    const live = await sql`SELECT prompt FROM questions WHERE season = ${season} AND week = ${week} AND published = true`;
+    const known = new Set(live.rows.map((r) => r.prompt));
+    const fresh = questions.filter((q) => !known.has(q.prompt));
+    if (live.rowCount && fresh.length) {
+      throw new Error(`Week ${week} is already live and ${fresh.length} prompt(s) in pickem_props_pending.json are new. ` +
+        'Use pickem_updates.json for wording changes, or run "seed" by hand to add a prop.');
+    }
   }
   for (const q of questions) {
     const dup = await sql`SELECT id FROM questions WHERE season = ${season} AND week = ${week} AND prompt = ${q.prompt}`;
@@ -119,10 +133,14 @@ async function resetPassword(manager) {
   const mi = rest.indexOf('--manager');
   const manager = mi >= 0 ? rest[mi + 1] : null;
   const week = wi >= 0 ? parseInt(rest[wi + 1], 10) : null;
+  if (cmd === 'week') {
+    console.log(JSON.parse(fs.readFileSync(path.join(DATA, 'pickem_props_pending.json'), 'utf8')).week);
+    process.exit(0);
+  }
   if (!process.env.POSTGRES_URL) throw new Error('POSTGRES_URL is not set (add it as a GitHub repo secret)');
   if (cmd === 'snapshot') await snapshot();
   else if (cmd === 'grade') await grade();
-  else if (cmd === 'seed') await seed();
+  else if (cmd === 'seed') await seed(rest.includes('--auto'));
   else if (cmd === 'publish') await publish(week);
   else if (cmd === 'reset-password') await resetPassword(manager);
   else if (cmd === 'update') await update();
