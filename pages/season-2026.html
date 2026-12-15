@@ -271,6 +271,7 @@
   </div>
 
   <div class="panel active" id="panel-matchups">
+    <div id="bracketContent"></div>
     <div class="controls-row">
       <select id="matchupsWeek"></select>
     </div>
@@ -558,7 +559,6 @@ function renderStandings() {
   const maxPF = Math.max(...standings.standings.map(s => s.points_for));
   const streak = s => !s.streak_length ? '' : `<span class="hx-pill ${s.streak_type === 'WIN' ? 'up' : s.streak_type === 'LOSS' ? 'down' : ''}">${s.streak_type.charAt(0)}${s.streak_length}</span>`;
   document.getElementById('standingsContent').innerHTML = `
-    ${bracketHTML()}
     <p class="updated-note">As of week ${standings.week} &middot; updated ${new Date(standings.updated_at).toLocaleString()}</p>
     <div class="stand-grid">
     ${divisions.map(div => `
@@ -1083,6 +1083,7 @@ async function init() {
   populateWeekSelect('funFactsWeek', funFactsWeeks, renderFunFacts);
 
   renderMatchups();
+  document.getElementById('bracketContent').innerHTML = bracketHTML();
   renderStandings();
   renderPower();
   renderCommentary();
