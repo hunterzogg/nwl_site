@@ -47,6 +47,26 @@
 .stand-row .meta { grid-column: 2 / -1; display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); }
 .stand-row .meta .hx-bar-track { flex: 1; }
 .stand-row .meta .hx-pill { font-size: 0.66rem; }
+/* Playoff and consolation brackets (top of Standings) */
+.bk-wrap { margin-bottom: 22px; }
+.bk-wrap h2 { font-size: 0.95rem; letter-spacing: 0.08em; margin: 0 0 4px; }
+.bk-sub { font-size: 0.74rem; color: var(--text-muted); margin: 0 0 12px; line-height: 1.5; }
+.bk-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 0 8px; }
+.bk-title h3 { font-size: 0.8rem; letter-spacing: 0.08em; margin: 0; }
+.bk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; align-items: start; }
+.bk-round { display: grid; gap: 10px; }
+.bk-round-h { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--text-muted); text-transform: uppercase; }
+.bk-game { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.bk-team { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 9px 12px; font-size: 0.86rem; }
+.bk-team + .bk-team { border-top: 1px solid var(--line); }
+.bk-seed { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+.bk-score { font-family: var(--font-mono); font-size: 0.82rem; text-align: right; }
+.bk-team.win { background: rgba(79, 168, 118, 0.10); font-weight: 600; }
+.bk-team.out { opacity: 0.55; }
+.bk-team.tbd { color: var(--text-muted); font-style: italic; }
+.bk-meta { padding: 5px 12px 7px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); }
+.bk-bye { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 9px 12px; font-size: 0.8rem; color: var(--text-muted); display: grid; gap: 4px; }
+.bk-bye b { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
 /* Power rankings */
 .rank-card { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 18px; margin-bottom: 10px; overflow: hidden; }
 .rank-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--mc, var(--line-strong)); }
@@ -91,6 +111,8 @@
 .cv td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .cv tr:last-child td { border-bottom: none; }
 .cv .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.cv.wrap td, .cv.wrap th { white-space: normal; vertical-align: top; }
+.cv.wrap td:first-child { color: var(--text-muted); font-size: 0.78rem; width: 1%; white-space: nowrap; }
 .cv td.em { color: var(--live-bright); font-weight: 600; }
 .cv tr.top td { border-top: 2px solid rgba(255,255,255,0.22); }
 .cv tr.hl td { background: rgba(61, 95, 224, 0.08); }
@@ -398,6 +420,93 @@ function renderMatchups() {
   `;
 }
 
+
+// Playoff and consolation brackets. Seeds follow the league rules (division winners 1-3, wild cards 4-6, then W/PF for 7-12);
+// results come from matchups.json weeks 15-17. Playoffs: single elimination, seeds 1-2 get byes, the #1 seed plays the lowest remaining
+// seed. Consolation is the reverse: seeds 11-12 get byes, the loser advances each week, and the loser of the final finishes last.
+function bracketHTML() {
+  const st = standings && standings.standings; if (!st || !st.length) return '';
+  const cmp = (a, b) => b.wins - a.wins || b.points_for - a.points_for;
+  const divs = [...new Set(st.map(t => t.division))];
+  const winners = divs.map(d => st.filter(t => t.division === d).sort(cmp)[0]).sort(cmp);
+  const rest = st.filter(t => !winners.includes(t)).sort(cmp);
+  const order = [...winners, ...rest];                 // seeds 1..12
+  const seed = {}; order.forEach((t, i) => { seed[t.manager] = i + 1; });
+  const regWeeks = (schedule && schedule.regular_season_weeks) || 14;
+  const final = st.every(t => t.wins + t.losses + (t.ties || 0) >= regWeeks);
+  const by = n => order[n - 1].manager;
+  const gameOf = (wk, a, b) => {
+    const w = matchups.find(m => m.week === wk); if (!w) return null;
+    const g = (w.games || []).find(g => (g.home_manager === a && g.away_manager === b) || (g.home_manager === b && g.away_manager === a));
+    if (!g) return null;
+    const flip = g.home_manager !== a;
+    const sa = flip ? g.away_score : g.home_score, sb = flip ? g.home_score : g.away_score;
+    const pa = flip ? g.away_projected : g.home_projected, pb = flip ? g.home_projected : g.away_projected;
+    const done = g.winner === 'HOME' || g.winner === 'AWAY';
+    const aWon = done ? ((g.winner === 'HOME') !== flip) : null;
+    return { sa, sb, pa, pb, done, aWon };
+  };
+  const fmt = v => (v === null || v === undefined) ? '' : Number(v).toFixed(1);
+  const team = (m, n, g, side, adv) => {
+    if (!m) return `<div class="bk-team tbd"><span class="bk-seed"></span><span>${n}</span><span class="bk-score"></span></div>`;
+    const mine = side === 'a' ? g && g.aWon : g && g.done ? !g.aWon : null;
+    const cls = g && g.done ? (mine === adv ? 'win' : 'out') : '';
+    const sc = g ? (g.done ? fmt(side === 'a' ? g.sa : g.sb) : (side === 'a' ? g.pa : g.pb) != null ? 'proj ' + fmt(side === 'a' ? g.pa : g.pb) : '') : '';
+    return `<div class="bk-team ${cls}"><span class="bk-seed">#${seed[m]}</span><span>${managerTag(managers, m)}</span><span class="bk-score">${sc}</span></div>`;
+  };
+  // adv = which result means "advances": true = winner (playoffs), false = loser (consolation)
+  const game = (wk, a, b, adv, aLabel, bLabel, note) => {
+    const g = a && b ? gameOf(wk, a, b) : null;
+    const meta = g && g.done ? `Week ${wk} · final` : a && b ? `Week ${wk}${g ? '' : ' · not yet scheduled'}` : `Week ${wk}`;
+    return `<div class="bk-game">${team(a, aLabel, g, 'a', adv)}${team(b, bLabel, g, 'b', adv)}<div class="bk-meta">${note || meta}</div></div>`;
+  };
+  const result = (wk, a, b, adv) => { const g = a && b ? gameOf(wk, a, b) : null; if (!g || !g.done) return null; return (g.aWon === adv) ? a : b; };
+
+  // Playoffs
+  const r1a = [by(3), by(6)], r1b = [by(4), by(5)];
+  const w1a = result(15, ...r1a, true), w1b = result(15, ...r1b, true);
+  let sf1 = [by(1), null], sf2 = [by(2), null];
+  if (w1a && w1b) { const low = seed[w1a] > seed[w1b] ? w1a : w1b, high = low === w1a ? w1b : w1a; sf1[1] = low; sf2[1] = high; }
+  const w2a = result(16, ...sf1, true), w2b = result(16, ...sf2, true);
+  const champ = w2a && w2b ? result(17, w2a, w2b, true) : null;
+  const playoffs = `
+    <div class="bk-title"><h3>Playoffs</h3><span class="hx-muted" style="font-size:.7rem">single elimination · seeds 1-2 bye</span></div>
+    <div class="bk-grid">
+      <div class="bk-round"><div class="bk-round-h">Round 1 · Week 15</div>
+        ${game(15, ...r1a, true)}${game(15, ...r1b, true)}
+        <div class="bk-bye"><b>Byes</b><span>#1 ${managerTag(managers, by(1))}</span><span>#2 ${managerTag(managers, by(2))}</span></div></div>
+      <div class="bk-round"><div class="bk-round-h">Semifinals · Week 16</div>
+        ${game(16, sf1[0], sf1[1], true, '', 'Lowest remaining seed')}${game(16, sf2[0], sf2[1], true, '', 'Other Round 1 winner')}</div>
+      <div class="bk-round"><div class="bk-round-h">Championship · Week 17</div>
+        ${game(17, w2a, w2b, true, 'Winner of #1 semifinal', 'Winner of #2 semifinal')}
+        ${champ ? `<div class="bk-bye"><b>Champion</b><span>${managerTag(managers, champ)}</span></div>` : ''}</div>
+    </div>`;
+  // Consolation (reverse): 11 and 12 have byes, the loser advances
+  const c1a = [by(7), by(10)], c1b = [by(8), by(9)];
+  const l1a = result(15, ...c1a, false), l1b = result(15, ...c1b, false);
+  let k1 = [by(12), null], k2 = [by(11), null];
+  if (l1a && l1b) { const best = seed[l1a] < seed[l1b] ? l1a : l1b, other = best === l1a ? l1b : l1a; k1[1] = best; k2[1] = other; }
+  const l2a = result(16, ...k1, false), l2b = result(16, ...k2, false);
+  const last = l2a && l2b ? result(17, l2a, l2b, false) : null;
+  const consolation = `
+    <div class="bk-title"><h3>Consolation</h3><span class="hx-muted" style="font-size:.7rem">reverse · seeds 11-12 bye · the loser advances</span></div>
+    <div class="bk-grid">
+      <div class="bk-round"><div class="bk-round-h">Round 1 · Week 15</div>
+        ${game(15, ...c1a, false)}${game(15, ...c1b, false)}
+        <div class="bk-bye"><b>Byes</b><span>#11 ${managerTag(managers, by(11))}</span><span>#12 ${managerTag(managers, by(12))}</span></div></div>
+      <div class="bk-round"><div class="bk-round-h">Round 2 · Week 16</div>
+        ${game(16, k1[0], k1[1], false, '', 'Better-seeded Round 1 loser')}${game(16, k2[0], k2[1], false, '', 'Other Round 1 loser')}</div>
+      <div class="bk-round"><div class="bk-round-h">Final · Week 17</div>
+        ${game(17, l2a, l2b, false, 'Loser of the #12 game', 'Loser of the #11 game')}
+        ${last ? `<div class="bk-bye"><b>Finishes last</b><span>${managerTag(managers, last)}</span></div>` : ''}</div>
+    </div>`;
+  return `<section class="bk-wrap">
+    <h2>Brackets</h2>
+    <p class="bk-sub">${final ? 'Seeds are final.' : 'Projected seeds, if the regular season ended today.'} Division winners take seeds 1-3, wild cards 4-6, and points scored breaks ties. Consolation seeds 7-12 go by record, then points; each consolation round the loser advances, and the loser of the final finishes last.</p>
+    ${playoffs}${consolation}
+  </section>`;
+}
+
 function renderStandings() {
   if (!standings || !standings.standings || !standings.standings.length) {
     document.getElementById('standingsContent').innerHTML = emptyState(
@@ -416,6 +525,7 @@ function renderStandings() {
   const maxPF = Math.max(...standings.standings.map(s => s.points_for));
   const streak = s => !s.streak_length ? '' : `<span class="hx-pill ${s.streak_type === 'WIN' ? 'up' : s.streak_type === 'LOSS' ? 'down' : ''}">${s.streak_type.charAt(0)}${s.streak_length}</span>`;
   document.getElementById('standingsContent').innerHTML = `
+    ${bracketHTML()}
     <p class="updated-note">As of week ${standings.week} &middot; updated ${new Date(standings.updated_at).toLocaleString()}</p>
     <div class="stand-grid">
     ${divisions.map(div => `
@@ -589,7 +699,7 @@ function commentaryVisualHTML(v) {
       const cls = [c.num ? 'num' : '', (r._em || []).includes(c.key) ? 'em' : ''].join(' ').trim();
       return `<td class="${cls}">${c.manager && val ? managerTag(managers, val) : val}</td>`;
     }).join('')}</tr>`).join('');
-    return `<div class="cv">${title}<div class="cv-table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${note}</div>`;
+    return `<div class="cv${v.wrap ? ' wrap' : ''}">${title}<div class="cv-table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${note}</div>`;
   }
   if (v.type === 'bar') {
     const max = Math.max(...v.bars.map(b => b.value), 0) || 1;
