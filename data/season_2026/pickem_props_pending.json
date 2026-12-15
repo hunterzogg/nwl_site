@@ -1,140 +1,140 @@
 {
- "season": 2026,
- "week": 15,
- "lock_at": "2026-12-18T01:15:00.000Z",
- "title": "Bracket Challenge",
- "questions": [
-  {
-   "option_a": "Stover",
-   "option_b": "Glaser",
-   "points": 1,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "this_or_that",
-   "prompt": "PLAYOFFS, Round 1 (1 pt): Stover (#4 seed) vs. Glaser (#5 seed). Who advances?",
-   "reference": {
-    "note": "Projected as of Tuesday: Stover 109.8, Glaser 103.2."
-   }
-  },
-  {
-   "option_a": "Goetz",
-   "option_b": "Prodahl",
-   "points": 1,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "this_or_that",
-   "prompt": "PLAYOFFS, Round 1 (1 pt): Goetz (#3 seed) vs. Prodahl (#6 seed). Who advances?",
-   "reference": {
-    "note": "Projected as of Tuesday: Prodahl 115.6, Goetz 107.2."
-   }
-  },
-  {
-   "option_a": null,
-   "option_b": null,
-   "points": 2,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "pick_manager",
-   "prompt": "PLAYOFFS, Semifinal (2 pts): Who wins Ainsworth's semifinal? The #1 seed plays the lowest remaining seed in Week 16.",
-   "reference": {
-    "note": "Ainsworth (#1) and Larson (#2) have byes in Week 15. Pick Ainsworth or whoever you think he plays."
-   }
-  },
-  {
-   "option_a": null,
-   "option_b": null,
-   "points": 2,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "pick_manager",
-   "prompt": "PLAYOFFS, Semifinal (2 pts): Who wins Larson's semifinal? The #2 seed plays the other Round 1 winner in Week 16.",
-   "reference": {
-    "note": "Pick Larson or whoever you think he plays."
-   }
-  },
-  {
-   "option_a": null,
-   "option_b": null,
-   "points": 4,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "pick_manager",
-   "prompt": "PLAYOFFS, Championship (4 pts): Who wins the NWL championship in Week 17?",
-   "reference": {
-    "note": "Title odds from the site simulator: Ainsworth 33.5%, Goetz 20.1%, Larson 19.2%, Stover 12.3%, Glaser 8.6%, Prodahl 6.3%."
-   }
-  },
-  {
-   "option_a": null,
-   "option_b": null,
-   "points": 2,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "pick_manager",
-   "prompt": "PLAYOFFS, Championship (2 pts): Who finishes runner-up?",
-   "reference": {
-    "note": "The runner-up loses the championship game in Week 17."
-   }
-  },
-  {
-   "option_a": "Palaia",
-   "option_b": "Conlin",
-   "points": 1,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "this_or_that",
-   "prompt": "CONSOLATION, Round 1 (1 pt): Palaia (#7) vs. Conlin (#10). Who scores more? The loser advances; Pfaffinger (#11) and Muenchow (#12) have byes.",
-   "reference": {
-    "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week."
-   }
-  },
-  {
-   "option_a": "Hagan",
-   "option_b": "Zogg",
-   "points": 1,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "this_or_that",
-   "prompt": "CONSOLATION, Round 1 (1 pt): Hagan (#8) vs. Zogg (#9). Who scores more? The loser advances.",
-   "reference": {
-    "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week."
-   }
-  },
-  {
-   "option_a": null,
-   "option_b": null,
-   "points": 2,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "pick_manager",
-   "prompt": "CONSOLATION, Round 2 (2 pts): Who wins Muenchow's game in Week 16? The #12 seed (bye) plays the lowest remaining seed from Round 1; the losers advance.",
-   "reference": {
-    "note": "Pick Muenchow or whoever you think he plays."
-   }
-  },
-  {
-   "option_a": null,
-   "option_b": null,
-   "points": 2,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "pick_manager",
-   "prompt": "CONSOLATION, Round 2 (2 pts): Who wins Pfaffinger's game in Week 16? The #11 seed (bye) plays the other Round 1 loser; the losers advance.",
-   "reference": {
-    "note": "Pick Pfaffinger or whoever you think he plays."
-   }
-  },
-  {
-   "option_a": null,
-   "option_b": null,
-   "points": 3,
-   "tolerance": null,
-   "closest_bonus": null,
-   "type": "pick_manager",
-   "prompt": "CONSOLATION, Final (3 pts): Who loses the final consolation game in Week 17 and finishes last?",
-   "reference": {
-    "note": "The two Round 2 losers meet in Week 17; the loser of that game finishes last."
-   }
-  }
- ]
+  "season": 2026,
+  "week": 15,
+  "lock_at": "2026-12-18T01:15:00.000Z",
+  "title": "Bracket Challenge",
+  "questions": [
+    {
+      "option_a": "Stover",
+      "option_b": "Glaser",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "this_or_that",
+      "prompt": "PLAYOFFS, Round 1 (1 pt): Stover (#4 seed) vs. Glaser (#5 seed). Who advances?",
+      "reference": {
+        "note": "Projected as of Tuesday: Stover 109.8, Glaser 103.2."
+      }
+    },
+    {
+      "option_a": "Goetz",
+      "option_b": "Prodahl",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "this_or_that",
+      "prompt": "PLAYOFFS, Round 1 (1 pt): Goetz (#3 seed) vs. Prodahl (#6 seed). Who advances?",
+      "reference": {
+        "note": "Projected as of Tuesday: Prodahl 115.6, Goetz 107.2."
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 2,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "prompt": "PLAYOFFS, Semifinal (2 pts): Who wins Ainsworth's semifinal? The #1 seed plays the lowest remaining seed in Week 16.",
+      "reference": {
+        "note": "Ainsworth (#1) and Larson (#2) have byes in Week 15. Pick Ainsworth or whoever you think he plays."
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 2,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "prompt": "PLAYOFFS, Semifinal (2 pts): Who wins Larson's semifinal? The #2 seed plays the other Round 1 winner in Week 16.",
+      "reference": {
+        "note": "Pick Larson or whoever you think he plays."
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 4,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "prompt": "PLAYOFFS, Championship (4 pts): Who wins the NWL championship in Week 17?",
+      "reference": {
+        "note": "Title odds from the site simulator: Ainsworth 33.5%, Goetz 20.1%, Larson 19.2%, Stover 12.3%, Glaser 8.6%, Prodahl 6.3%."
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 2,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "prompt": "PLAYOFFS, Championship (2 pts): Who finishes runner-up?",
+      "reference": {
+        "note": "The runner-up loses the championship game in Week 17."
+      }
+    },
+    {
+      "option_a": "Palaia",
+      "option_b": "Conlin",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "this_or_that",
+      "prompt": "CONSOLATION, Round 1 (1 pt): Palaia (#7) vs. Conlin (#10). Who scores more? The loser advances; Pfaffinger (#11) and Muenchow (#12) have byes.",
+      "reference": {
+        "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week."
+      }
+    },
+    {
+      "option_a": "Hagan",
+      "option_b": "Zogg",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "this_or_that",
+      "prompt": "CONSOLATION, Round 1 (1 pt): Hagan (#8) vs. Zogg (#9). Who scores more? The loser advances.",
+      "reference": {
+        "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week."
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 2,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "prompt": "CONSOLATION, Round 2 (2 pts): Who wins Muenchow's game in Week 16? The #12 seed (bye) plays the lowest remaining seed from Round 1; the losers advance.",
+      "reference": {
+        "note": "Pick Muenchow or whoever you think he plays."
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 2,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "prompt": "CONSOLATION, Round 2 (2 pts): Who wins Pfaffinger's game in Week 16? The #11 seed (bye) plays the other Round 1 loser; the losers advance.",
+      "reference": {
+        "note": "Pick Pfaffinger or whoever you think he plays."
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 3,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "prompt": "CONSOLATION, Final (3 pts): Who loses the final consolation game in Week 17 and finishes last?",
+      "reference": {
+        "note": "The two Round 2 losers meet in Week 17; the loser of that game finishes last."
+      }
+    }
+  ]
 }

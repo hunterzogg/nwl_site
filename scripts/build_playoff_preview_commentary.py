@@ -105,4 +105,4 @@ e={'week':15,'published':False,'title':'Playoff Preview: Six Teams and Their Clo
 c=json.load(open(D+'commentary.json'))
 c=[x for x in c if x['week']!=15]+[e]
 c.sort(key=lambda x:x['week'])
-json.dump(c,open(D+'commentary.json','w'),indent=2,ensure_ascii=False)
+json.dump(c,open(D+'commentary.json','w'),indent=2,ensure_ascii=True)
