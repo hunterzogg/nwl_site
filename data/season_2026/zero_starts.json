@@ -219,8 +219,24 @@
         "points": -0.2,
         "hurt": true
       }
+    ],
+    "14": [
+      {
+        "manager": "Larson",
+        "player": "Malachi Fields",
+        "team": "NYG",
+        "points": 0,
+        "hurt": false
+      },
+      {
+        "manager": "Zogg",
+        "player": "DeVonta Smith",
+        "team": "PHI",
+        "points": 0,
+        "hurt": false
+      }
     ]
   },
-  "updated_at": "2026-12-14T21:41:30.012899+00:00",
-  "through_week": 13
+  "updated_at": "2026-12-15T08:04:54.535517+00:00",
+  "through_week": 14
 }

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14T21:41:27.507600+00:00",
-  "current_week": 14,
+  "updated_at": "2026-12-15T08:04:53.301283+00:00",
+  "current_week": 15,
   "regular_season_weeks": 14,
   "playoff_teams": 6,
   "playoff_weeks": [
@@ -24,8 +24,8 @@
     "Hagan": "Bronze",
     "Zogg": "Bronze",
     "Conlin": "Gold",
-    "Muenchow": "Silver",
-    "Pfaffinger": "Gold"
+    "Pfaffinger": "Gold",
+    "Muenchow": "Silver"
   },
   "games": [
     {
@@ -656,49 +656,49 @@
       "week": 14,
       "home": "Conlin",
       "away": "Ainsworth",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 100.14,
+      "away_score": 125.88,
+      "winner": "AWAY"
     },
     {
       "week": 14,
       "home": "Glaser",
       "away": "Muenchow",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 115.6,
+      "away_score": 72.38,
+      "winner": "HOME"
     },
     {
       "week": 14,
       "home": "Goetz",
       "away": "Prodahl",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 102.24,
+      "away_score": 91.88,
+      "winner": "HOME"
     },
     {
       "week": 14,
       "home": "Palaia",
       "away": "Larson",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 84.14,
+      "away_score": 107.12,
+      "winner": "AWAY"
     },
     {
       "week": 14,
       "home": "Pfaffinger",
       "away": "Stover",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 89.26,
+      "away_score": 151.94,
+      "winner": "AWAY"
     },
     {
       "week": 14,
       "home": "Zogg",
       "away": "Hagan",
-      "home_score": 0.0,
-      "away_score": 0.0,
-      "winner": "UNDECIDED"
+      "home_score": 74.94,
+      "away_score": 105.58,
+      "winner": "AWAY"
     }
   ]
 }
