@@ -424,6 +424,8 @@ function renderMatchups() {
 // Playoff and consolation brackets. Seeds follow the league rules (division winners 1-3, wild cards 4-6, then W/PF for 7-12);
 // results come from matchups.json weeks 15-17. Playoffs: single elimination, seeds 1-2 get byes, the #1 seed plays the lowest remaining
 // seed. Consolation is the reverse: seeds 11-12 get byes, the loser advances each week, and the loser of the final finishes last.
+// Placement games (Dec 15): 3rd (SF losers) and 10th (consolation Round 2 winners) are Week 17; 5th (Round 1 losers) and 7th (consolation Round 1 winners)
+// are two-week showdowns, Weeks 16-17 combined score. Scores come from each team's own game that week, so pairings need not be ESPN matchups.
 function bracketHTML() {
   const st = standings && standings.standings; if (!st || !st.length) return '';
   const cmp = (a, b) => b.wins - a.wins || b.points_for - a.points_for;
@@ -435,32 +437,47 @@ function bracketHTML() {
   const regWeeks = (schedule && schedule.regular_season_weeks) || 14;
   const final = st.every(t => t.wins + t.losses + (t.ties || 0) >= regWeeks);
   const by = n => order[n - 1].manager;
-  const gameOf = (wk, a, b) => {
-    const w = matchups.find(m => m.week === wk); if (!w) return null;
-    const g = (w.games || []).find(g => (g.home_manager === a && g.away_manager === b) || (g.home_manager === b && g.away_manager === a));
-    if (!g) return null;
-    const flip = g.home_manager !== a;
-    const sa = flip ? g.away_score : g.home_score, sb = flip ? g.home_score : g.away_score;
-    const pa = flip ? g.away_projected : g.home_projected, pb = flip ? g.home_projected : g.away_projected;
-    const done = g.winner === 'HOME' || g.winner === 'AWAY';
-    const aWon = done ? ((g.winner === 'HOME') !== flip) : null;
-    return { sa, sb, pa, pb, done, aWon };
+  const teamWeek = (wk, m) => {
+    const w = matchups.find(x => x.week === wk); if (!w) return null;
+    const g = (w.games || []).find(g => g.home_manager === m || g.away_manager === m); if (!g) return null;
+    const home = g.home_manager === m;
+    return { score: home ? g.home_score : g.away_score, proj: home ? g.home_projected : g.away_projected, done: !!g.winner && g.winner !== 'UNDECIDED' };
+  };
+  // Higher score wins; an exact tie goes to the better seed.
+  const aWins = (sa, sb, a, b) => sa !== sb ? sa > sb : seed[a] < seed[b];
+  // One game (week wk) or a combined multi-week showdown (wks = [16, 17]). Scores come from each team's own game that week,
+  // so a bracket pairing that isn't an ESPN matchup still resolves.
+  const gameOf = (wks, a, b) => {
+    wks = [].concat(wks);
+    const A = wks.map(w => teamWeek(w, a)), B = wks.map(w => teamWeek(w, b));
+    const played = wks.map((w, i) => i).filter(i => A[i] && B[i] && A[i].done && B[i].done);
+    if (wks.length === 1) {
+      if (!A[0] || !B[0]) return null;
+      if (!played.length) return { sa: null, sb: null, pa: A[0].proj, pb: B[0].proj, done: false };
+      return { sa: A[0].score, sb: B[0].score, done: true, aWon: aWins(A[0].score, B[0].score, a, b) };
+    }
+    if (!played.length) return null;
+    const sa = played.reduce((n, i) => n + A[i].score, 0), sb = played.reduce((n, i) => n + B[i].score, 0);
+    const done = played.length === wks.length;
+    return { sa, sb, done, partial: !done, aWon: done ? aWins(sa, sb, a, b) : null };
   };
   const fmt = v => (v === null || v === undefined) ? '' : Number(v).toFixed(1);
   const team = (m, n, g, side, adv) => {
     if (!m) return `<div class="bk-team tbd"><span class="bk-seed"></span><span>${n}</span><span class="bk-score"></span></div>`;
     const mine = side === 'a' ? g && g.aWon : g && g.done ? !g.aWon : null;
     const cls = g && g.done ? (mine === adv ? 'win' : 'out') : '';
-    const sc = g ? (g.done ? fmt(side === 'a' ? g.sa : g.sb) : (side === 'a' ? g.pa : g.pb) != null ? 'proj ' + fmt(side === 'a' ? g.pa : g.pb) : '') : '';
+    const sc = g ? (g.done || g.partial ? fmt(side === 'a' ? g.sa : g.sb) : (side === 'a' ? g.pa : g.pb) != null ? 'proj ' + fmt(side === 'a' ? g.pa : g.pb) : '') : '';
     return `<div class="bk-team ${cls}"><span class="bk-seed">#${seed[m]}</span><span>${managerTag(managers, m)}</span><span class="bk-score">${sc}</span></div>`;
   };
   // adv = which result means "advances": true = winner (playoffs), false = loser (consolation)
+  const wkLabel = wk => Array.isArray(wk) ? `Weeks ${wk[0]}-${wk[wk.length - 1]} combined` : `Week ${wk}`;
   const game = (wk, a, b, adv, aLabel, bLabel, note) => {
     const g = a && b ? gameOf(wk, a, b) : null;
-    const meta = g && g.done ? `Week ${wk} · final` : a && b ? `Week ${wk}${g ? '' : ' · not yet scheduled'}` : `Week ${wk}`;
-    return `<div class="bk-game">${team(a, aLabel, g, 'a', adv)}${team(b, bLabel, g, 'b', adv)}<div class="bk-meta">${note || meta}</div></div>`;
+    const meta = g && g.done ? `${wkLabel(wk)} · final` : g && g.partial ? `${wkLabel(wk)} · running total` : a && b && !g && !Array.isArray(wk) ? `${wkLabel(wk)} · not yet scheduled` : wkLabel(wk);
+    return `<div class="bk-game">${team(a, aLabel, g, 'a', adv)}${team(b, bLabel, g, 'b', adv)}<div class="bk-meta">${note ? `${meta} · ${note}` : meta}</div></div>`;
   };
   const result = (wk, a, b, adv) => { const g = a && b ? gameOf(wk, a, b) : null; if (!g || !g.done) return null; return (g.aWon === adv) ? a : b; };
+  const other = (a, b, w) => w && (w === a ? b : a);
 
   // Playoffs
   const r1a = [by(3), by(6)], r1b = [by(4), by(5)];
@@ -469,6 +486,9 @@ function bracketHTML() {
   if (w1a && w1b) { const low = seed[w1a] > seed[w1b] ? w1a : w1b, high = low === w1a ? w1b : w1a; sf1[1] = low; sf2[1] = high; }
   const w2a = result(16, ...sf1, true), w2b = result(16, ...sf2, true);
   const champ = w2a && w2b ? result(17, w2a, w2b, true) : null;
+  // Placement games: semifinal losers play for 3rd (Week 17); Round 1 losers play a two-week showdown for 5th (Weeks 16-17, combined score)
+  const sl1 = result(16, ...sf1, false), sl2 = result(16, ...sf2, false);
+  const r1l = [result(15, ...r1a, false), result(15, ...r1b, false)];
   const playoffs = `
     <div class="bk-title"><h3>Playoffs</h3><span class="hx-muted" style="font-size:.7rem">single elimination · seeds 1-2 bye</span></div>
     <div class="bk-grid">
@@ -480,6 +500,13 @@ function bracketHTML() {
       <div class="bk-round"><div class="bk-round-h">Championship · Week 17</div>
         ${game(17, w2a, w2b, true, 'Winner of #1 semifinal', 'Winner of #2 semifinal')}
         ${champ ? `<div class="bk-bye"><b>Champion</b><span>${managerTag(managers, champ)}</span></div>` : ''}</div>
+    </div>
+    <div class="bk-title"><h3>Placement games</h3><span class="hx-muted" style="font-size:.7rem">winner takes the higher spot</span></div>
+    <div class="bk-grid">
+      <div class="bk-round"><div class="bk-round-h">3rd place · Week 17</div>
+        ${game(17, sl1, sl2, true, 'Loser of the #1 semifinal', 'Loser of the #2 semifinal')}</div>
+      <div class="bk-round"><div class="bk-round-h">5th place · Weeks 16-17</div>
+        ${game([16, 17], r1l[0], r1l[1], true, 'Round 1 loser', 'Round 1 loser')}</div>
     </div>`;
   // Consolation (reverse): 11 and 12 have byes, the loser advances
   const c1a = [by(7), by(10)], c1b = [by(8), by(9)];
@@ -488,6 +515,9 @@ function bracketHTML() {
   if (l1a && l1b) { const best = seed[l1a] < seed[l1b] ? l1a : l1b, other = best === l1a ? l1b : l1a; k1[1] = best; k2[1] = other; }
   const l2a = result(16, ...k1, false), l2b = result(16, ...k2, false);
   const last = l2a && l2b ? result(17, l2a, l2b, false) : null;
+  // Placement games: Round 1 winners play a two-week showdown for 7th (Weeks 16-17, combined score); Round 2 winners play for 9th/10th in Week 17
+  const w1c = [result(15, ...c1a, true), result(15, ...c1b, true)];
+  const w2c = [result(16, ...k1, true), result(16, ...k2, true)];
   const consolation = `
     <div class="bk-title"><h3>Consolation</h3><span class="hx-muted" style="font-size:.7rem">reverse · seeds 11-12 bye · the loser advances</span></div>
     <div class="bk-grid">
@@ -499,10 +529,17 @@ function bracketHTML() {
       <div class="bk-round"><div class="bk-round-h">Final · Week 17</div>
         ${game(17, l2a, l2b, false, 'Loser of the #12 game', 'Loser of the #11 game')}
         ${last ? `<div class="bk-bye"><b>Finishes last</b><span>${managerTag(managers, last)}</span></div>` : ''}</div>
+    </div>
+    <div class="bk-title"><h3>Consolation placement games</h3><span class="hx-muted" style="font-size:.7rem">winner takes the higher spot</span></div>
+    <div class="bk-grid">
+      <div class="bk-round"><div class="bk-round-h">7th place · Weeks 16-17</div>
+        ${game([16, 17], w1c[0], w1c[1], true, 'Round 1 winner', 'Round 1 winner')}</div>
+      <div class="bk-round"><div class="bk-round-h">10th place · Week 17</div>
+        ${game(17, w2c[0], w2c[1], true, 'Round 2 winner', 'Round 2 winner')}</div>
     </div>`;
   return `<section class="bk-wrap">
     <h2>Brackets</h2>
-    <p class="bk-sub">${final ? 'Seeds are final.' : 'Projected seeds, if the regular season ended today.'} Division winners take seeds 1-3, wild cards 4-6, and points scored breaks ties. Consolation seeds 7-12 go by record, then points; each consolation round the loser advances, and the loser of the final finishes last.</p>
+    <p class="bk-sub">${final ? 'Seeds are final.' : 'Projected seeds, if the regular season ended today.'} Division winners take seeds 1-3, wild cards 4-6, and points scored breaks ties. Consolation seeds 7-12 go by record, then points; each consolation round the loser advances, and the loser of the final finishes last. The 5th and 7th place games are two-week showdowns (Weeks 16-17, combined score); the 3rd and 10th place games are Week 17. Ties go to the better seed.</p>
     ${playoffs}${consolation}
   </section>`;
 }
