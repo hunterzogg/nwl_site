@@ -238,11 +238,183 @@ function questionReferenceHTML(ref) {
   return label || chips || note ? `<div class="q-ref">${label}${chips}${note}</div>` : '';
 }
 
+
+// ---------------------------------------------------------------------------------------------------------------
+// Bracket Challenge: a batch whose questions all carry `reference.bracket` (a slot key) renders as a clickable bracket
+// instead of a list of cards. Picks are still saved per question, so grading and the leaderboard are unchanged.
+// ---------------------------------------------------------------------------------------------------------------
+let seedOf = {}, seedOrder = [];
+async function loadSeeds() {
+  try {
+    const d = await fetch('../data/season_2026/standings.json').then(r => r.json());
+    const st = d.standings || []; if (!st.length) return;
+    const cmp = (a, b) => b.wins - a.wins || b.points_for - a.points_for;
+    const divs = [...new Set(st.map(t => t.division))];
+    const winners = divs.map(dv => st.filter(t => t.division === dv).sort(cmp)[0]).sort(cmp);
+    const rest = st.filter(t => !winners.includes(t)).sort(cmp);
+    seedOrder = [...winners, ...rest].map(t => t.manager);
+    seedOrder.forEach((m, i) => { seedOf[m] = i + 1; });
+  } catch (e) { /* bracket falls back to the card list */ }
+}
+
+const BRACKET_SLOTS = ['po_r1_a', 'po_r1_b', 'po_sf1', 'po_sf2', 'po_champ', 'po_runner', 'co_r1_a', 'co_r1_b', 'co_r2_12', 'co_r2_11', 'co_last'];
+function isBracketBatch(list) {
+  if (!list.length || seedOrder.length < 12) return false;
+  const keys = new Set(list.map(q => q.reference && q.reference.bracket).filter(Boolean));
+  return BRACKET_SLOTS.every(k => keys.has(k));
+}
+
+// Works out every game from the picks so far. A pick that no longer fits the bracket (an upstream pick changed) counts as unpicked.
+function bracketModel(list, picks) {
+  const Q = {}; list.forEach(q => { if (q.reference && q.reference.bracket) Q[q.reference.bracket] = q; });
+  const by = n => seedOrder[n - 1];
+  const worse = (x, y) => seedOf[x] > seedOf[y] ? x : y;
+  const better = (x, y) => seedOf[x] < seedOf[y] ? x : y;
+  const teamPick = q => picks[q.id] === 'a' ? q.option_a : picks[q.id] === 'b' ? q.option_b : null;
+  const otherOf = (q, t) => t === q.option_a ? q.option_b : q.option_a;
+  const mgr = (q, allowed) => { const c = picks[q.id]; return c && allowed.every(Boolean) && allowed.includes(c) ? c : null; };
+  const m = { Q, valid: {} };
+  // Playoffs: seeds 1-2 bye; #1 plays the lowest remaining seed (reseed)
+  const wa = teamPick(Q.po_r1_a), wb = teamPick(Q.po_r1_b);
+  m.wa = wa; m.wb = wb;
+  m.sf1 = [by(1), wa && wb ? worse(wa, wb) : null];
+  m.sf2 = [by(2), wa && wb ? better(wa, wb) : null];
+  m.s1w = mgr(Q.po_sf1, m.sf1); m.s2w = mgr(Q.po_sf2, m.sf2);
+  m.fin = [m.s1w, m.s2w];
+  m.champ = mgr(Q.po_champ, m.fin);
+  m.runner = m.champ ? (m.champ === m.s1w ? m.s2w : m.s1w) : null;
+  // Consolation (reverse): the one who scores more is out of the race; the loser advances. #12 gets the better-seeded loser.
+  const ca = teamPick(Q.co_r1_a), cb = teamPick(Q.co_r1_b);
+  m.ca = ca; m.cb = cb;
+  const la = ca ? otherOf(Q.co_r1_a, ca) : null, lb = cb ? otherOf(Q.co_r1_b, cb) : null;
+  m.k1 = [by(12), la && lb ? better(la, lb) : null];
+  m.k2 = [by(11), la && lb ? worse(la, lb) : null];
+  m.k1w = mgr(Q.co_r2_12, m.k1); m.k2w = mgr(Q.co_r2_11, m.k2);
+  m.cfin = [m.k1w ? (m.k1w === m.k1[0] ? m.k1[1] : m.k1[0]) : null, m.k2w ? (m.k2w === m.k2[0] ? m.k2[1] : m.k2[0]) : null];
+  m.last = mgr(Q.co_last, m.cfin);
+  m.valid = {
+    po_r1_a: wa, po_r1_b: wb, po_sf1: m.s1w, po_sf2: m.s2w, po_champ: m.champ, po_runner: m.runner,
+    co_r1_a: ca, co_r1_b: cb, co_r2_12: m.k1w, co_r2_11: m.k2w, co_last: m.last,
+  };
+  return m;
+}
+
+// After a click, drop local picks that no longer fit and keep the runner-up in step with the champion pick.
+function normalizeBracket(list) {
+  const m = bracketModel(list, draftPicks);
+  BRACKET_SLOTS.forEach(k => {
+    const q = m.Q[k];
+    if (k === 'po_runner') { if (m.runner) draftPicks[q.id] = m.runner; else delete draftPicks[q.id]; }
+    else if (!m.valid[k]) delete draftPicks[q.id];
+  });
+}
+
+function renderBracketPanel(containerId, list, showActionBar) {
+  const el = document.getElementById(containerId);
+  const now = new Date();
+  const m = bracketModel(list, draftPicks);
+  const Q = m.Q;
+  const locked = list.every(q => new Date(q.lock_at) <= now);
+  const editable = !!currentManager && !locked && pageMode !== 'saved';
+  const graded = q => q.correct_option !== null && q.correct_option !== undefined;
+  // Consolation Round 1 is stored as "who scores more", but the bracket asks who ADVANCES (the loser), so those two slots are flipped for display.
+  const flip = q => q.reference.bracket === 'co_r1_a' || q.reference.bracket === 'co_r1_b';
+  const other = (q, t) => t === q.option_a ? q.option_b : q.option_a;
+  const correctName = q => !graded(q) ? null : q.correct_option === 'a' ? (flip(q) ? q.option_b : q.option_a) : q.correct_option === 'b' ? (flip(q) ? q.option_a : q.option_b) : q.correct_option;
+  const seedTag = t => t && seedOf[t] ? `#${seedOf[t]}` : '';
+  const choiceFor = (q, t) => q.type === 'this_or_that' ? ((t === q.option_a) !== flip(q) ? 'a' : 'b') : t;
+
+  // mode: 'adv' (click the winner), 'more' (click who scores more; the loser advances), 'lose' (click who loses)
+  const game = (slot, teams, ph, hint, mode, selected) => {
+    const q = Q[slot];
+    const r2 = q.reference.bracket.startsWith('co_r2');   // stored as the winner of the game; the bracket asks who advances (the loser)
+    const opp = t => teams[0] === t ? teams[1] : teams[0];
+    if (flip(q) && selected) selected = other(q, selected);
+    if (r2 && selected) selected = opp(selected);
+    let cn = correctName(q);
+    if (r2 && cn) cn = teams.includes(cn) ? opp(cn) : null;
+    const body = teams.map((t, i) => {
+      if (!t) return `<div class="bc-team tbd"><span class="bc-seed"></span><span class="bc-name">${ph[i]}</span></div>`;
+      const sel = selected === t;
+      let cls = 'bc-team' + (sel ? ' sel' : '');
+      let mark = '';
+      if (graded(q) && sel) { cls += cn === t ? ' ok' : ' bad'; mark = cn === t ? '✓' : '✗'; }
+      else if (graded(q) && cn === t) { cls += ' actual'; mark = '✓'; }
+      else if (sel && mode === 'lose') mark = 'loses';
+      else if (sel) mark = 'advances';
+      const loserTag = '';
+      return `<button class="${cls}" ${editable ? '' : 'disabled'} data-qid="${q.id}" data-choice="${r2 ? opp(t) : choiceFor(q, t)}">
+        <span class="bc-seed">${seedTag(t)}</span><span class="bc-name">${managerTag(managers, t)}</span>${mark ? `<span class="bc-mark">${mark}</span>` : loserTag}</button>`;
+    }).join('');
+    const foot = graded(q) && cn && selected !== cn ? `<div class="bc-foot">Actual: ${cn}</div>` : '';
+    return `<div class="bc-game"><div class="bc-game-h"><span>${hint}</span><b>${q.points} pt${q.points === 1 ? '' : 's'}</b></div>${body}${foot}</div>`;
+  };
+  const bye = (a, b) => `<div class="bc-bye"><b>Byes</b><span>${seedTag(a)} ${managerTag(managers, a)}</span><span>${seedTag(b)} ${managerTag(managers, b)}</span></div>`;
+  const by = n => seedOrder[n - 1];
+  const ra = Q.po_r1_a, rb = Q.po_r1_b, ca = Q.co_r1_a, cb = Q.co_r1_b;
+  const runnerOk = graded(Q.po_runner) ? ` <span class="bc-res ${draftPicks[Q.po_runner.id] === Q.po_runner.correct_option ? 'ok' : 'bad'}">${draftPicks[Q.po_runner.id] === Q.po_runner.correct_option ? '✓' : '✗'}</span>` : '';
+  const runnerBox = `<div class="bc-bye"><b>Runner-up · ${Q.po_runner.points} pts (set by your champion pick)</b><span>${m.runner ? managerTag(managers, m.runner) + runnerOk : 'Pick a champion first'}</span></div>`;
+
+  const playoffs = `
+    <div class="bc-title"><h3>Playoffs</h3><span>click the team you think wins</span></div>
+    <div class="bc-grid">
+      <div class="bc-round"><div class="bc-round-h">Round 1 · Week 15</div>
+        ${game('po_r1_a', [ra.option_a, ra.option_b], ['', ''], 'Round 1', 'adv', m.wa)}
+        ${game('po_r1_b', [rb.option_a, rb.option_b], ['', ''], 'Round 1', 'adv', m.wb)}
+        ${bye(by(1), by(2))}</div>
+      <div class="bc-round"><div class="bc-round-h">Semifinals · Week 16</div>
+        ${game('po_sf1', m.sf1, ['', 'Lowest remaining seed'], 'Semifinal', 'adv', m.s1w)}
+        ${game('po_sf2', m.sf2, ['', 'Other Round 1 winner'], 'Semifinal', 'adv', m.s2w)}</div>
+      <div class="bc-round"><div class="bc-round-h">Championship · Week 17</div>
+        ${game('po_champ', m.fin, ['Winner of the #1 semifinal', 'Winner of the #2 semifinal'], 'Championship', 'adv', m.champ)}
+        ${runnerBox}</div>
+    </div>`;
+  const consolation = `
+    <div class="bc-title"><h3>Consolation</h3><span>reverse: click the team that advances</span></div>
+    <div class="bc-grid">
+      <div class="bc-round"><div class="bc-round-h">Round 1 · Week 15</div>
+        ${game('co_r1_a', [ca.option_a, ca.option_b], ['', ''], 'Click who advances (the loser)', 'adv', m.ca)}
+        ${game('co_r1_b', [cb.option_a, cb.option_b], ['', ''], 'Click who advances (the loser)', 'adv', m.cb)}
+        ${bye(by(11), by(12))}</div>
+      <div class="bc-round"><div class="bc-round-h">Round 2 · Week 16</div>
+        ${game('co_r2_12', m.k1, ['', 'Better-seeded Round 1 loser'], 'Click who advances (the loser)', 'adv', m.k1w)}
+        ${game('co_r2_11', m.k2, ['', 'Other Round 1 loser'], 'Click who advances (the loser)', 'adv', m.k2w)}</div>
+      <div class="bc-round"><div class="bc-round-h">Final · Week 17</div>
+        ${game('co_last', m.cfin, ['Loser of the #12 game', 'Loser of the #11 game'], 'Click who loses (finishes last)', 'lose', m.last)}</div>
+    </div>`;
+
+  const answered = BRACKET_SLOTS.filter(k => m.valid[k]).length;
+  let topBar = '', bottomBar = '';
+  if (showActionBar && currentManager && !locked) {
+    if (pageMode === 'saved') {
+      topBar = `<div class="picks-actionbar saved"><span class="picks-confirm">&#10003; Your bracket is saved.</span><button class="btn btn-ghost" id="editPicksBtn">Edit Bracket</button></div>`;
+    } else {
+      bottomBar = `<div class="picks-actionbar sticky">
+        <div class="picks-progress"><span>${answered} of ${BRACKET_SLOTS.length} picked</span><div class="bar"><span style="width:${(answered / BRACKET_SLOTS.length * 100).toFixed(0)}%"></span></div></div>
+        <button class="btn" id="submitPicksBtn" ${answered === 0 ? 'disabled' : ''}>Submit Bracket</button>
+        <span class="login-error" id="submitError"></span></div>`;
+    }
+  }
+  const lockNote = locked ? '<p class="bc-note">Brackets are locked.</p>'
+    : !currentManager ? '<p class="bc-note">Log in above to fill out your bracket.</p>'
+    : `<p class="bc-note">Locks ${new Date(list[0].lock_at).toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' })}. Click a team to advance it; later rounds fill in from your picks. ${list.reduce((n, q) => n + q.points, 0)} points available.</p>`;
+  el.innerHTML = `${topBar}${lockNote}${playoffs}${consolation}${bottomBar}`;
+
+  el.querySelectorAll('.bc-team:not(:disabled):not(.tbd)').forEach(btn => btn.addEventListener('click', () => {
+    draftPicks[Number(btn.dataset.qid)] = btn.dataset.choice;
+    normalizeBracket(list);
+    renderBracketPanel(containerId, list, showActionBar);
+  }));
+  const submitBtn = el.querySelector('#submitPicksBtn'); if (submitBtn) submitBtn.addEventListener('click', submitAllPicks);
+  const editBtn = el.querySelector('#editPicksBtn'); if (editBtn) editBtn.addEventListener('click', editPicks);
+}
+
 // Renders one panel's worth of question cards into containerId. showActionBar is only true for
 // the "This Week" panel - archive panels are always fully locked already (every card in them
 // disables itself via questionCardHTML's own locked check), so there's nothing to submit/edit.
 function renderQuestionsPanel(containerId, questionsList, showActionBar) {
   const el = document.getElementById(containerId);
+  if (isBracketBatch(questionsList)) { renderBracketPanel(containerId, questionsList, showActionBar); return; }
   if (!questionsList.length) {
     el.innerHTML = emptyState('No picks here yet', 'Check back once this batch of prop questions is published.');
     return;
@@ -398,6 +570,7 @@ async function init() {
   renderLogin();
 
   questions = await api('questions').catch(() => []);
+  await loadSeeds();
   await loadPicks();
   buildTabs();
   renderPicks();
