@@ -198,7 +198,7 @@
             "sp": "3.8",
             "benched": "Kyler Murray",
             "bp": "10.4",
-            "cost": "\u22126.6",
+            "cost": "−6.6",
             "_em": [
               "cost"
             ]
@@ -210,7 +210,7 @@
             "sp": "11.5",
             "benched": "Drake Maye",
             "bp": "26.2",
-            "cost": "\u221214.7",
+            "cost": "−14.7",
             "_em": [
               "cost"
             ]
@@ -222,7 +222,7 @@
             "sp": "12.6",
             "benched": "Brock Purdy",
             "bp": "31.3",
-            "cost": "\u221218.7",
+            "cost": "−18.7",
             "_em": [
               "cost"
             ]
@@ -234,7 +234,7 @@
             "sp": "13.5",
             "benched": "Brock Purdy",
             "bp": "19.6",
-            "cost": "\u22126.1",
+            "cost": "−6.1",
             "_em": [
               "cost"
             ]
@@ -717,37 +717,37 @@
           {
             "label": "2023 Wk 1",
             "value": 18.6,
-            "display": "\u221218.6% \u00b7 79.1",
+            "display": "−18.6% · 79.1",
             "tone": ""
           },
           {
             "label": "2021 Wk 9",
             "value": 15.7,
-            "display": "\u221215.7% \u00b7 91.2",
+            "display": "−15.7% · 91.2",
             "tone": ""
           },
           {
             "label": "2020 Wk 10",
             "value": 15.5,
-            "display": "\u221215.5% \u00b7 89.8",
+            "display": "−15.5% · 89.8",
             "tone": ""
           },
           {
             "label": "2016 Wk 14",
             "value": 13.8,
-            "display": "\u221213.8% \u00b7 78.7",
+            "display": "−13.8% · 78.7",
             "tone": ""
           },
           {
             "label": "2022 Wk 6",
             "value": 13.1,
-            "display": "\u221213.1% \u00b7 84.9",
+            "display": "−13.1% · 84.9",
             "tone": ""
           },
           {
             "label": "2026 Wk 6",
             "value": 9.5,
-            "display": "\u22129.5% \u00b7 89.9",
+            "display": "−9.5% · 89.9",
             "tone": "hot"
           }
         ],
@@ -3714,91 +3714,91 @@
           },
           {
             "key": "out",
-            "label": "Record \u00b7 seed \u00b7 finish"
+            "label": "Record · seed · finish"
           }
         ],
         "rows": [
           {
             "yr": "2024",
             "manager": "Zogg",
-            "out": "W: 7-7 \u00b7 #3 \u00b7 1st<br>W/o: 8-6 \u00b7 #2 \u00b7 2nd",
+            "out": "W: 7-7 · #3 · 1st<br>W/o: 8-6 · #2 · 2nd",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Glaser",
-            "out": "W: 6-8 \u00b7 12th<br>W/o: 4-10 \u00b7 12th",
+            "out": "W: 6-8 · 12th<br>W/o: 4-10 · 12th",
             "_top": false,
             "_hl": false
           },
           {
             "yr": "2023",
             "manager": "Muenchow",
-            "out": "W: 8-6 \u00b7 #2 \u00b7 1st<br>W/o: 8-6 \u00b7 #2 \u00b7 1st",
+            "out": "W: 8-6 · #2 · 1st<br>W/o: 8-6 · #2 · 1st",
             "_top": true,
             "_hl": false
           },
           {
             "yr": "",
             "manager": "Pfaffinger",
-            "out": "W: 6-8 \u00b7 9th<br>W/o: 5-9 \u00b7 12th",
+            "out": "W: 6-8 · 9th<br>W/o: 5-9 · 12th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2025",
             "manager": "Muenchow",
-            "out": "W: 12-2 \u00b7 #1 \u00b7 1st<br>W/o: 11-3 \u00b7 #1 \u00b7 1st",
+            "out": "W: 12-2 · #1 · 1st<br>W/o: 11-3 · #1 · 1st",
             "_top": true,
             "_hl": false
           },
           {
             "yr": "",
             "manager": "Palaia",
-            "out": "W: 7-7 \u00b7 7th<br>W/o: 7-7 \u00b7 7th",
+            "out": "W: 7-7 · 7th<br>W/o: 7-7 · 7th",
             "_top": false,
             "_hl": false
           },
           {
             "yr": "2022",
             "manager": "Muenchow",
-            "out": "W: 11-3 \u00b7 #2 \u00b7 3rd<br>W/o: 11-3 \u00b7 #2 \u00b7 1st",
+            "out": "W: 11-3 · #2 · 3rd<br>W/o: 11-3 · #2 · 1st",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Pfaffinger",
-            "out": "W: 2-12 \u00b7 7th<br>W/o: 2-12 \u00b7 9th",
+            "out": "W: 2-12 · 7th<br>W/o: 2-12 · 9th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2022",
             "manager": "Glaser",
-            "out": "W: 12-2 \u00b7 #1 \u00b7 4th<br>W/o: 12-2 \u00b7 #1 \u00b7 2nd",
+            "out": "W: 12-2 · #1 · 4th<br>W/o: 12-2 · #1 · 2nd",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Goetz",
-            "out": "W: 9-5 \u00b7 #5 \u00b7 6th<br>W/o: 9-5 \u00b7 #5 \u00b7 5th",
+            "out": "W: 9-5 · #5 · 6th<br>W/o: 9-5 · #5 · 5th",
             "_top": false,
             "_hl": true
           },
           {
             "yr": "2025",
             "manager": "Larson",
-            "out": "W: 2-12 \u00b7 11th<br>W/o: 3-11 \u00b7 9th",
+            "out": "W: 2-12 · 11th<br>W/o: 3-11 · 9th",
             "_top": true,
             "_hl": true
           },
           {
             "yr": "",
             "manager": "Goetz",
-            "out": "W: 4-10 \u00b7 12th<br>W/o: 1-13 \u00b7 12th",
+            "out": "W: 4-10 · 12th<br>W/o: 1-13 · 12th",
             "_top": false,
             "_hl": false
           }
@@ -5157,7 +5157,533 @@
   {
     "week": 15,
     "published": false,
-    "title": "",
-    "body": ""
+    "title": "Playoff Preview: Six Teams and Their Closest Historical Match",
+    "body": "Regular season over. Ainsworth and Larson have the byes; Goetz plays Prodahl and Stover plays Glaser in Week 15, then the survivors re-seed (the #1 seed plays the lowest remaining seed). For each of the six, I found the closest of the 78 playoff teams since 2013: how they won their games, the kind of roster they built, how hard their schedule was, and where that team finished.\n\n{{visual:field}}\n\n{{visual:odds}}\n\n## What history says\n\nEight of 13 champions came from the top two records and six of 13 came from the points-for leader. That favors Ainsworth, Larson and Goetz. The warning label is Prodahl: two teams at .500 or worse have won the title (Conlin 2020, Zogg 2024), and Prodahl himself was 7-7 in 2024 and finished 6th.\n\n{{visual:base}}\n\n## How the matches were made\n\nEach of the six was compared with every prior playoff team on points for and against (relative to the league average that season), average win margin, share of wins that were close, schedule difficulty, luck, and what they drafted in rounds 1-4. Margins are shown as raw points, but the matching is era-adjusted.\n\n## #1 Ainsworth: 2020 Palaia\n\nAinsworth wins by a lot: six wins by 25-plus, the same as Palaia in 2020, and he has the 4th-easiest schedule in the league. Palaia also went 11-2 with a top-two offense and the league's best defense, then finished 2nd behind a 6-7 Conlin team. Both built around two RBs and two WRs early, and Ainsworth's 11-3 came with +2.4 wins of luck.\n\n{{visual:comp-ainsworth}}\n\n## #2 Larson: 2021 Prodahl\n\nLarson has the fewest points allowed in the league and only the 5th-best offense, which is the 2021 Prodahl profile almost exactly (10-4, best defense, 6th-best offense, +2.9 luck). That team finished 3rd. Larson is +3.5 wins ahead of his all-play record, the most in the field, and he went 2-12 last year.\n\n{{visual:comp-larson}}\n\n## #3 Goetz: 2024 Zogg\n\nGoetz has the most points in the league, the 2nd-most points allowed, the easiest schedule in the league and only one win by fewer than 9. That is almost a copy of 2024 Zogg: 7-7, the same points-for rank, the easiest schedule in the league, one close win, and negative luck. Zogg won the championship. The second match, 2022 Palaia (10-4, 2nd-best offense), finished 2nd. Goetz won Week 14 without Jahmyr Gibbs, who sat out with an ankle injury, and Chuba Hubbard keeps the backfield strong.\n\n{{visual:comp-goetz}}\n\n## #4 Stover: 2021 Larson\n\nStover's wins are blowouts, not squeakers: six by 25-plus and 3rd in both points for and against. The 2021 Larson comp (8-6, 4th/4th) finished 6th, which is the risk of a wild-card team that looks good but has no bye. Stover's core is Josh Allen, Tony Pollard, Josh Jacobs and George Kittle, with no injury flags among his top players.\n\n{{visual:comp-stover}}\n\n## #5 Glaser: 2020 Goetz\n\nGlaser lives on his top WR: Jaxon Smith-Njigba produced about a fifth of his starter points. His closest match is 2020 Goetz (7-6, 2 RBs and 2 WRs drafted early), who finished 3rd. The difference is the schedule: Glaser's 9-5 came against the 2nd-easiest schedule in the league, while Goetz faced the 4th-toughest. Trevor Lawrence is questionable.\n\n{{visual:comp-glaser}}\n\n## #6 Prodahl: 2025 Hagan\n\nProdahl is the only playoff team without a winning record, and the closest comp is last year's Hagan, who went 8-6, won only 2 games by 25-plus, and finished 3rd. Prodahl is a WR-first build (3 early WRs). His best argument: the Week 15 projection favors him over Goetz by 8.4.\n\n{{visual:comp-prodahl}}\n\n## What it adds up to\n\nFive of the six closest matches did not win the title. The exception is the one for Goetz: 2024 Zogg won it as a 7-7 points leader with the easiest schedule. Four of the last five champions led the league in points, and that is Goetz.\n\nWild-card round: Stover is projected 109.8-103.2 over Glaser, and Prodahl is projected 115.6-107.2 over Goetz.",
+    "visuals": [
+      {
+        "id": "field",
+        "type": "table",
+        "title": "The field",
+        "columns": [
+          {
+            "key": "seed",
+            "label": "#",
+            "num": true
+          },
+          {
+            "key": "m",
+            "label": "Team",
+            "manager": true
+          },
+          {
+            "key": "rec",
+            "label": "Record"
+          },
+          {
+            "key": "pf",
+            "label": "PF"
+          },
+          {
+            "key": "pa",
+            "label": "PA"
+          },
+          {
+            "key": "odds",
+            "label": "Title",
+            "num": true
+          }
+        ],
+        "rows": [
+          {
+            "seed": 1,
+            "m": "Ainsworth",
+            "rec": "11-3",
+            "pf": "2nd",
+            "pa": "2nd",
+            "odds": "33.5%",
+            "_top": false
+          },
+          {
+            "seed": 2,
+            "m": "Larson",
+            "rec": "11-3",
+            "pf": "5th",
+            "pa": "1st",
+            "odds": "19.2%",
+            "_top": false
+          },
+          {
+            "seed": 3,
+            "m": "Goetz",
+            "rec": "8-6",
+            "pf": "1st",
+            "pa": "11th",
+            "odds": "20.1%",
+            "_top": true
+          },
+          {
+            "seed": 4,
+            "m": "Stover",
+            "rec": "9-5",
+            "pf": "3rd",
+            "pa": "3rd",
+            "odds": "12.3%",
+            "_top": false
+          },
+          {
+            "seed": 5,
+            "m": "Glaser",
+            "rec": "9-5",
+            "pf": "4th",
+            "pa": "5th",
+            "odds": "8.6%",
+            "_top": false
+          },
+          {
+            "seed": 6,
+            "m": "Prodahl",
+            "rec": "7-7",
+            "pf": "6th",
+            "pa": "6th",
+            "odds": "6.3%",
+            "_top": false
+          }
+        ],
+        "note": "PA rank 1st = fewest points allowed. Title odds from the site's playoff simulator (re-seeding after the first round)."
+      },
+      {
+        "id": "odds",
+        "type": "bar",
+        "title": "Championship odds",
+        "bars": [
+          {
+            "manager": "Ainsworth",
+            "label": "Ainsworth",
+            "value": 33.5,
+            "display": "33.5%"
+          },
+          {
+            "manager": "Goetz",
+            "label": "Goetz",
+            "value": 20.1,
+            "display": "20.1%"
+          },
+          {
+            "manager": "Larson",
+            "label": "Larson",
+            "value": 19.2,
+            "display": "19.2%"
+          },
+          {
+            "manager": "Stover",
+            "label": "Stover",
+            "value": 12.3,
+            "display": "12.3%"
+          },
+          {
+            "manager": "Glaser",
+            "label": "Glaser",
+            "value": 8.6,
+            "display": "8.6%"
+          },
+          {
+            "manager": "Prodahl",
+            "label": "Prodahl",
+            "value": 6.3,
+            "display": "6.3%"
+          }
+        ]
+      },
+      {
+        "id": "base",
+        "type": "table",
+        "title": "What 13 playoffs say",
+        "columns": [
+          {
+            "key": "s",
+            "label": "Signal"
+          },
+          {
+            "key": "h",
+            "label": "Titles"
+          },
+          {
+            "key": "n",
+            "label": "2026"
+          }
+        ],
+        "rows": [
+          {
+            "s": "Top-two record",
+            "h": "8 of 13",
+            "n": "Ainsworth, Larson"
+          },
+          {
+            "s": "Points-for leader",
+            "h": "6 of 13",
+            "n": "Goetz"
+          },
+          {
+            "s": "11+ wins",
+            "h": "3 of 9",
+            "n": "Ainsworth, Larson"
+          },
+          {
+            "s": ".500 or worse",
+            "h": "2 of 11",
+            "n": "Prodahl (7-7)"
+          }
+        ],
+        "note": "Top-two record ranks by wins, then points for, among all 12 teams. Every points-for leader since 2013 made the playoffs."
+      },
+      {
+        "id": "comp-ainsworth",
+        "type": "table",
+        "title": "Ainsworth vs. 2020 Palaia",
+        "columns": [
+          {
+            "key": "k",
+            "label": ""
+          },
+          {
+            "key": "a",
+            "label": "2026 Ainsworth"
+          },
+          {
+            "key": "b",
+            "label": "2020 Palaia"
+          }
+        ],
+        "rows": [
+          {
+            "k": "Record",
+            "a": "11-3",
+            "b": "11-2"
+          },
+          {
+            "k": "Scoring",
+            "a": "2nd PF, 2nd-fewest PA",
+            "b": "2nd PF, 1st-fewest PA"
+          },
+          {
+            "k": "Wins",
+            "a": "4 of 11 by under 9<br>6 by 25+ (avg 29)",
+            "b": "2 of 11 by under 9<br>6 by 25+ (avg 27)"
+          },
+          {
+            "k": "Schedule",
+            "a": "4th-easiest<br>opp. win% 46",
+            "b": "7th-toughest<br>opp. win% 44"
+          },
+          {
+            "k": "Luck",
+            "a": "+2.4 wins vs. all-play",
+            "b": "+3.2 wins vs. all-play"
+          },
+          {
+            "k": "Build",
+            "a": "2 RB, 2 WR<br>starters 35% RB, 36% WR",
+            "b": "2 RB, 2 WR"
+          },
+          {
+            "k": "Finish",
+            "a": "Playoffs start Week 15",
+            "b": "Runner-up",
+            "_hl": true
+          }
+        ],
+        "note": "Match score 1.8 (lower is closer). Close win = margin under 9 points; big win = 25 or more."
+      },
+      {
+        "id": "comp-larson",
+        "type": "table",
+        "title": "Larson vs. 2021 Prodahl",
+        "columns": [
+          {
+            "key": "k",
+            "label": ""
+          },
+          {
+            "key": "a",
+            "label": "2026 Larson"
+          },
+          {
+            "key": "b",
+            "label": "2021 Prodahl"
+          }
+        ],
+        "rows": [
+          {
+            "k": "Record",
+            "a": "11-3",
+            "b": "10-4"
+          },
+          {
+            "k": "Scoring",
+            "a": "5th PF, 1st-fewest PA",
+            "b": "6th PF, 1st-fewest PA"
+          },
+          {
+            "k": "Wins",
+            "a": "2 of 11 by under 9<br>5 by 25+ (avg 23)",
+            "b": "2 of 10 by under 9<br>4 by 25+ (avg 24)"
+          },
+          {
+            "k": "Schedule",
+            "a": "7th-toughest<br>opp. win% 47",
+            "b": "2nd-toughest<br>opp. win% 47"
+          },
+          {
+            "k": "Luck",
+            "a": "+3.5 wins vs. all-play",
+            "b": "+2.9 wins vs. all-play"
+          },
+          {
+            "k": "Build",
+            "a": "3 RB, 1 WR<br>starters 44% RB, 31% WR",
+            "b": "3 RB, 1 WR"
+          },
+          {
+            "k": "Finish",
+            "a": "Playoffs start Week 15",
+            "b": "3rd place",
+            "_hl": true
+          }
+        ],
+        "note": "Match score 1.03 (lower is closer). Close win = margin under 9 points; big win = 25 or more."
+      },
+      {
+        "id": "comp-goetz",
+        "type": "table",
+        "title": "Goetz vs. 2024 Zogg",
+        "columns": [
+          {
+            "key": "k",
+            "label": ""
+          },
+          {
+            "key": "a",
+            "label": "2026 Goetz"
+          },
+          {
+            "key": "b",
+            "label": "2024 Zogg"
+          }
+        ],
+        "rows": [
+          {
+            "k": "Record",
+            "a": "8-6",
+            "b": "7-7"
+          },
+          {
+            "k": "Scoring",
+            "a": "1st PF, 2nd-most PA",
+            "b": "1st PF, 3rd-most PA"
+          },
+          {
+            "k": "Wins",
+            "a": "1 of 8 by under 9<br>2 by 25+ (avg 27)",
+            "b": "1 of 7 by under 9<br>3 by 25+ (avg 32)"
+          },
+          {
+            "k": "Schedule",
+            "a": "easiest<br>opp. win% 48",
+            "b": "easiest<br>opp. win% 48"
+          },
+          {
+            "k": "Luck",
+            "a": "-1.4 wins vs. all-play",
+            "b": "-2.5 wins vs. all-play"
+          },
+          {
+            "k": "Build",
+            "a": "1 RB, 3 WR<br>starters 46% RB, 31% WR",
+            "b": "1 QB, 1 RB, 2 WR<br>starters 28% RB, 46% WR"
+          },
+          {
+            "k": "Finish",
+            "a": "Playoffs start Week 15",
+            "b": "Champion",
+            "_hl": true
+          }
+        ],
+        "note": "Match score 2.31 (lower is closer). Close win = margin under 9 points; big win = 25 or more."
+      },
+      {
+        "id": "comp-stover",
+        "type": "table",
+        "title": "Stover vs. 2021 Larson",
+        "columns": [
+          {
+            "key": "k",
+            "label": ""
+          },
+          {
+            "key": "a",
+            "label": "2026 Stover"
+          },
+          {
+            "key": "b",
+            "label": "2021 Larson"
+          }
+        ],
+        "rows": [
+          {
+            "k": "Record",
+            "a": "9-5",
+            "b": "8-6"
+          },
+          {
+            "k": "Scoring",
+            "a": "3rd PF, 3rd-fewest PA",
+            "b": "4th PF, 4th-fewest PA"
+          },
+          {
+            "k": "Wins",
+            "a": "3 of 9 by under 9<br>6 by 25+ (avg 29)",
+            "b": "3 of 8 by under 9<br>3 by 25+ (avg 23)"
+          },
+          {
+            "k": "Schedule",
+            "a": "8th-toughest<br>opp. win% 48",
+            "b": "4th-easiest<br>opp. win% 51"
+          },
+          {
+            "k": "Luck",
+            "a": "+1.2 wins vs. all-play",
+            "b": "+1.2 wins vs. all-play"
+          },
+          {
+            "k": "Build",
+            "a": "2 RB, 2 WR<br>starters 32% RB, 36% WR",
+            "b": "2 RB, 2 WR"
+          },
+          {
+            "k": "Finish",
+            "a": "Playoffs start Week 15",
+            "b": "6th place",
+            "_hl": true
+          }
+        ],
+        "note": "Match score 1.52 (lower is closer). Close win = margin under 9 points; big win = 25 or more."
+      },
+      {
+        "id": "comp-glaser",
+        "type": "table",
+        "title": "Glaser vs. 2020 Goetz",
+        "columns": [
+          {
+            "key": "k",
+            "label": ""
+          },
+          {
+            "key": "a",
+            "label": "2026 Glaser"
+          },
+          {
+            "key": "b",
+            "label": "2020 Goetz"
+          }
+        ],
+        "rows": [
+          {
+            "k": "Record",
+            "a": "9-5",
+            "b": "7-6"
+          },
+          {
+            "k": "Scoring",
+            "a": "4th PF, 5th-fewest PA",
+            "b": "5th PF, 6th-most PA"
+          },
+          {
+            "k": "Wins",
+            "a": "2 of 9 by under 9<br>4 by 25+ (avg 26)",
+            "b": "2 of 7 by under 9<br>3 by 25+ (avg 25)"
+          },
+          {
+            "k": "Schedule",
+            "a": "2nd-easiest<br>opp. win% 49",
+            "b": "4th-toughest<br>opp. win% 50"
+          },
+          {
+            "k": "Luck",
+            "a": "+1.5 wins vs. all-play",
+            "b": "+0.2 wins vs. all-play"
+          },
+          {
+            "k": "Build",
+            "a": "2 RB, 2 WR<br>starters 30% RB, 46% WR",
+            "b": "2 RB, 2 WR"
+          },
+          {
+            "k": "Finish",
+            "a": "Playoffs start Week 15",
+            "b": "3rd place",
+            "_hl": true
+          }
+        ],
+        "note": "Match score 1.43 (lower is closer). Close win = margin under 9 points; big win = 25 or more."
+      },
+      {
+        "id": "comp-prodahl",
+        "type": "table",
+        "title": "Prodahl vs. 2025 Hagan",
+        "columns": [
+          {
+            "key": "k",
+            "label": ""
+          },
+          {
+            "key": "a",
+            "label": "2026 Prodahl"
+          },
+          {
+            "key": "b",
+            "label": "2025 Hagan"
+          }
+        ],
+        "rows": [
+          {
+            "k": "Record",
+            "a": "7-7",
+            "b": "8-6"
+          },
+          {
+            "k": "Scoring",
+            "a": "6th PF, 6th-fewest PA",
+            "b": "5th PF, 5th-fewest PA"
+          },
+          {
+            "k": "Wins",
+            "a": "1 of 7 by under 9<br>2 by 25+ (avg 21)",
+            "b": "2 of 8 by under 9<br>2 by 25+ (avg 21)"
+          },
+          {
+            "k": "Schedule",
+            "a": "4th-toughest<br>opp. win% 49",
+            "b": "2nd-easiest<br>opp. win% 51"
+          },
+          {
+            "k": "Luck",
+            "a": "-1.0 wins vs. all-play",
+            "b": "-0.5 wins vs. all-play"
+          },
+          {
+            "k": "Build",
+            "a": "1 RB, 3 WR<br>starters 32% RB, 38% WR",
+            "b": "1 RB, 3 WR<br>starters 35% RB, 39% WR"
+          },
+          {
+            "k": "Finish",
+            "a": "Playoffs start Week 15",
+            "b": "3rd place",
+            "_hl": true
+          }
+        ],
+        "note": "Match score 1.61 (lower is closer). Close win = margin under 9 points; big win = 25 or more."
+      }
+    ]
   }
 ]
