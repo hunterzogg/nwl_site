@@ -317,14 +317,22 @@ function renderBracketPanel(containerId, list, showActionBar) {
   const locked = list.every(q => new Date(q.lock_at) <= now);
   const editable = !!currentManager && !locked && pageMode !== 'saved';
   const graded = q => q.correct_option !== null && q.correct_option !== undefined;
-  const correctName = q => !graded(q) ? null : q.correct_option === 'a' ? q.option_a : q.correct_option === 'b' ? q.option_b : q.correct_option;
+  // Consolation Round 1 is stored as "who scores more", but the bracket asks who ADVANCES (the loser), so those two slots are flipped for display.
+  const flip = q => q.reference.bracket === 'co_r1_a' || q.reference.bracket === 'co_r1_b';
+  const other = (q, t) => t === q.option_a ? q.option_b : q.option_a;
+  const correctName = q => !graded(q) ? null : q.correct_option === 'a' ? (flip(q) ? q.option_b : q.option_a) : q.correct_option === 'b' ? (flip(q) ? q.option_a : q.option_b) : q.correct_option;
   const seedTag = t => t && seedOf[t] ? `#${seedOf[t]}` : '';
-  const choiceFor = (q, t) => q.type === 'this_or_that' ? (t === q.option_a ? 'a' : 'b') : t;
+  const choiceFor = (q, t) => q.type === 'this_or_that' ? ((t === q.option_a) !== flip(q) ? 'a' : 'b') : t;
 
   // mode: 'adv' (click the winner), 'more' (click who scores more; the loser advances), 'lose' (click who loses)
   const game = (slot, teams, ph, hint, mode, selected) => {
     const q = Q[slot];
-    const cn = correctName(q);
+    const r2 = q.reference.bracket.startsWith('co_r2');   // stored as the winner of the game; the bracket asks who advances (the loser)
+    const opp = t => teams[0] === t ? teams[1] : teams[0];
+    if (flip(q) && selected) selected = other(q, selected);
+    if (r2 && selected) selected = opp(selected);
+    let cn = correctName(q);
+    if (r2 && cn) cn = teams.includes(cn) ? opp(cn) : null;
     const body = teams.map((t, i) => {
       if (!t) return `<div class="bc-team tbd"><span class="bc-seed"></span><span class="bc-name">${ph[i]}</span></div>`;
       const sel = selected === t;
@@ -332,11 +340,10 @@ function renderBracketPanel(containerId, list, showActionBar) {
       let mark = '';
       if (graded(q) && sel) { cls += cn === t ? ' ok' : ' bad'; mark = cn === t ? '✓' : '✗'; }
       else if (graded(q) && cn === t) { cls += ' actual'; mark = '✓'; }
-      else if (sel && mode === 'more') mark = 'scores more';
       else if (sel && mode === 'lose') mark = 'loses';
       else if (sel) mark = 'advances';
-      const loserTag = mode === 'more' && selected && !sel && !graded(q) ? '<span class="bc-mark soft">advances</span>' : '';
-      return `<button class="${cls}" ${editable ? '' : 'disabled'} data-qid="${q.id}" data-choice="${choiceFor(q, t)}">
+      const loserTag = '';
+      return `<button class="${cls}" ${editable ? '' : 'disabled'} data-qid="${q.id}" data-choice="${r2 ? opp(t) : choiceFor(q, t)}">
         <span class="bc-seed">${seedTag(t)}</span><span class="bc-name">${managerTag(managers, t)}</span>${mark ? `<span class="bc-mark">${mark}</span>` : loserTag}</button>`;
     }).join('');
     const foot = graded(q) && cn && selected !== cn ? `<div class="bc-foot">Actual: ${cn}</div>` : '';
@@ -363,15 +370,15 @@ function renderBracketPanel(containerId, list, showActionBar) {
         ${runnerBox}</div>
     </div>`;
   const consolation = `
-    <div class="bc-title"><h3>Consolation</h3><span>reverse: the loser advances</span></div>
+    <div class="bc-title"><h3>Consolation</h3><span>reverse: click the team that advances</span></div>
     <div class="bc-grid">
       <div class="bc-round"><div class="bc-round-h">Round 1 · Week 15</div>
-        ${game('co_r1_a', [ca.option_a, ca.option_b], ['', ''], 'Click who scores more', 'more', m.ca)}
-        ${game('co_r1_b', [cb.option_a, cb.option_b], ['', ''], 'Click who scores more', 'more', m.cb)}
+        ${game('co_r1_a', [ca.option_a, ca.option_b], ['', ''], 'Click who advances (the loser)', 'adv', m.ca)}
+        ${game('co_r1_b', [cb.option_a, cb.option_b], ['', ''], 'Click who advances (the loser)', 'adv', m.cb)}
         ${bye(by(11), by(12))}</div>
       <div class="bc-round"><div class="bc-round-h">Round 2 · Week 16</div>
-        ${game('co_r2_12', m.k1, ['', 'Better-seeded Round 1 loser'], 'Click the winner', 'adv', m.k1w)}
-        ${game('co_r2_11', m.k2, ['', 'Other Round 1 loser'], 'Click the winner', 'adv', m.k2w)}</div>
+        ${game('co_r2_12', m.k1, ['', 'Better-seeded Round 1 loser'], 'Click who advances (the loser)', 'adv', m.k1w)}
+        ${game('co_r2_11', m.k2, ['', 'Other Round 1 loser'], 'Click who advances (the loser)', 'adv', m.k2w)}</div>
       <div class="bc-round"><div class="bc-round-h">Final · Week 17</div>
         ${game('co_last', m.cfin, ['Loser of the #12 game', 'Loser of the #11 game'], 'Click who loses (finishes last)', 'lose', m.last)}</div>
     </div>`;
