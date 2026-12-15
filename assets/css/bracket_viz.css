@@ -1,0 +1,23 @@
+/* March Madness-style bracket tree: rounds are columns, games sit centered between the two games that feed them,
+   with connector lines. Games themselves are styled by each page (.bk-game on Standings, .bc-game on Pick'em). */
+.bv-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-snap-type: x proximity; touch-action: pan-x pan-y; padding: 4px 2px 14px; margin: 0 -2px; }
+.bv { display: flex; align-items: flex-start; width: max-content; }
+.bv-col { display: flex; flex-direction: column; width: min(232px, 72vw); margin-right: 28px; flex: none; scroll-snap-align: start; }
+.bv-col:last-child { margin-right: 4px; }
+.bv-h { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); height: 34px; display: flex; align-items: flex-start; }
+.bv-body { display: flex; flex-direction: column; }
+.bv-slot { position: relative; display: flex; align-items: center; min-height: 0; }
+.bv-box { position: relative; width: 100%; }
+/* line into a game from the previous round */
+.bv-slot.in .bv-box::before { content: ""; position: absolute; left: -14px; top: 50%; width: 14px; border-top: 2px solid var(--line-strong); }
+/* connectors out of a game */
+.bv-slot.top::after, .bv-slot.bot::after, .bv-slot.line::after { content: ""; position: absolute; right: -14px; width: 14px; border-right: 2px solid var(--line-strong); }
+.bv-slot.top::after { top: 50%; bottom: 0; border-top: 2px solid var(--line-strong); }
+.bv-slot.bot::after { top: 0; bottom: 50%; border-bottom: 2px solid var(--line-strong); }
+.bv-slot.line::after { top: 50%; height: 0; border-right: 0; border-top: 2px solid var(--line-strong); }
+.bv-champ { background: linear-gradient(135deg, rgba(242, 183, 5, 0.14), rgba(242, 183, 5, 0) 70%), var(--surface); border: 1px solid rgba(242, 183, 5, 0.5); border-radius: 12px; padding: 14px 12px; text-align: center; font-size: 0.95rem; font-weight: 600; }
+.bv-champ small { display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; margin-bottom: 6px; }
+.bv-champ.last { border-color: rgba(224, 82, 74, 0.5); background: linear-gradient(135deg, rgba(224, 82, 74, 0.12), rgba(224, 82, 74, 0) 70%), var(--surface); }
+.bv-champ .tbd { color: var(--text-muted); font-style: italic; font-weight: 400; }
+.bv-swipe { font-size: 0.74rem; color: var(--text-muted); margin: 6px 0 0; }
+@media (min-width: 1100px) { .bv-swipe { display: none; } }
