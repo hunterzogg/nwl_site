@@ -106,6 +106,35 @@
 
 .lb-list { padding: 4px 16px; }
 .lb-list .hx-bar-row { grid-template-columns: 30px minmax(0, 1fr) auto; }
+
+/* Bracket Challenge */
+.bc-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
+.bc-title h3 { font-size: 0.85rem; letter-spacing: 0.08em; margin: 0; font-family: var(--font-display); text-transform: uppercase; }
+.bc-title span { font-size: 0.72rem; color: var(--text-muted); }
+.bc-note { font-size: 0.8rem; color: var(--text-muted); margin: 0 0 6px; line-height: 1.5; }
+.bc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; align-items: start; }
+.bc-round { display: grid; gap: 10px; }
+.bc-round-h { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--text-muted); text-transform: uppercase; }
+.bc-game { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.bc-game-h { display: flex; justify-content: space-between; gap: 8px; padding: 6px 12px; font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); border-bottom: 1px solid var(--line); }
+.bc-game-h b { color: var(--live-bright); font-weight: 600; }
+.bc-team { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 6px; align-items: center; width: 100%; text-align: left; padding: 12px; font-size: 0.9rem; background: transparent; border: 0; color: var(--text); font-family: var(--font-body); cursor: pointer; }
+.bc-team + .bc-team { border-top: 1px solid var(--line); }
+.bc-team:hover:not(:disabled) { background: var(--surface-raised); }
+.bc-team:disabled { cursor: default; }
+.bc-team.sel { background: var(--live-bg); box-shadow: inset 3px 0 0 var(--live); font-weight: 600; }
+.bc-team.ok { background: rgba(79,168,118,0.16); box-shadow: inset 3px 0 0 #4FA876; }
+.bc-team.bad { background: rgba(224,82,74,0.14); box-shadow: inset 3px 0 0 #E0524A; }
+.bc-team.actual { box-shadow: inset 3px 0 0 #4FA876; }
+.bc-team.tbd { color: var(--text-muted); font-style: italic; cursor: default; }
+.bc-seed { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+.bc-mark { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--live-bright); white-space: nowrap; }
+.bc-mark.soft { color: var(--text-muted); }
+.bc-team.ok .bc-mark { color: #4FA876; } .bc-team.bad .bc-mark { color: #E0524A; }
+.bc-foot { padding: 6px 12px; border-top: 1px solid var(--line); font-size: 0.74rem; color: var(--text-muted); font-family: var(--font-mono); }
+.bc-bye { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; color: var(--text-muted); display: grid; gap: 4px; }
+.bc-bye b { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+.bc-res.ok { color: #4FA876; } .bc-res.bad { color: #E0524A; }
 </style>
 </head>
 <body>
@@ -128,6 +157,6 @@
 <footer>National Wayzata League &middot; est. 2013</footer>
 
 <script src="../assets/js/shared.js?v=25"></script>
-<script src="../assets/js/pickem.js?v=14"></script>
+<script src="../assets/js/pickem.js?v=15"></script>
 </body>
 </html>
