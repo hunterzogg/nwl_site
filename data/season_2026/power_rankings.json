@@ -2845,7 +2845,7 @@
   },
   {
     "week": 15,
-    "published": false,
+    "published": true,
     "rankings": [
       {
         "rank": 1,

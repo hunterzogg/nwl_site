@@ -1022,5 +1022,83 @@
         "wide": false
       }
     ]
+  },
+  {
+    "week": 15,
+    "published": true,
+    "facts": [
+      {
+        "label": "LONGSHOT RESULT",
+        "headline": "{{num}} — Josh Allen's Week 14 score (Stover)",
+        "num": "35.14",
+        "sub": "The window was 32.14 to 38.14 and nobody landed in it. Prodahl was closest with 22, 13.14 short. Conlin guessed -3, 38.14 away. Furthest was Stover, who guessed 10,000,000,000,000,000 for his own quarterback.",
+        "tone": "green",
+        "wide": true
+      },
+      {
+        "label": "STILL JUST ONE",
+        "headline": "{{num}} team has led the league in points for and points against",
+        "num": "1",
+        "sub": "Conlin in 2013, with 1,410 in each. Goetz finished first in points for (1,549) but 52 short of Pfaffinger (1,545) in points against, and Pfaffinger's 4-10 team keeps the points-against crown.",
+        "tone": "hot",
+        "wide": false
+      },
+      {
+        "label": "BIGGEST JUMP",
+        "headline": "{{num}} wins — Larson, 2-12 to 11-3",
+        "num": "+9",
+        "sub": "The biggest one-year turnaround in league history by win percentage. The previous record was also Larson's: 2-11 to 9-4 in 2020.",
+        "tone": "hot",
+        "wide": false
+      },
+      {
+        "label": "THIRD TIME",
+        "headline": "{{num}} playoff trips at .500 or worse — Prodahl",
+        "num": "3",
+        "sub": "The most of any manager: 7-7 in 2014 (finished 2nd), 7-7 in 2024 (6th) and 7-7 now. Palaia and Zogg have two each.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "TWO AT THE TOP",
+        "headline": "{{num}} seasons with two teams at 11 wins or more",
+        "num": "2",
+        "sub": "Ainsworth and Larson both finished 11-3, which last happened in 2022 (Glaser 12-2, Muenchow 11-3). The 2022 pair finished 4th and 3rd.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "WORST DEFENSE ON A LEADER",
+        "headline": "{{num}}th — Goetz's points-against rank",
+        "num": "11",
+        "sub": "Goetz led the league in points for with the second-most points against, the worst defensive rank by a points-for leader in league history. The previous worst was 10th (Conlin 2013, Muenchow 2023, Zogg 2024), and Muenchow and Zogg both won the title.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "OPEN DOORS",
+        "headline": "{{num}}% above average — Pfaffinger's points against",
+        "num": "12.2",
+        "sub": "His opponents averaged 110.4 per game against a league average of 98.4, the 3rd-highest mark relative to the league in 14 seasons.",
+        "tone": "cold",
+        "wide": false
+      },
+      {
+        "label": "THE BOTTOM THREE",
+        "headline": "{{num}} points — the gap between the #10 and #12 consolation seeds",
+        "num": "48.7",
+        "sub": "Conlin (1,316.0), Pfaffinger (1,276.6) and Muenchow (1,267.3) all finished 4-10, so points for set their seeds.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "SERIES TO WATCH",
+        "headline": "{{num}}-12 — Goetz leads Prodahl all-time",
+        "num": "14",
+        "sub": "They meet in the first round with the #3 seed on the line. Glaser leads Stover 13-8 in the other game.",
+        "tone": "",
+        "wide": false
+      }
+    ]
   }
 ]
