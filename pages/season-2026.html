@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css?v=19">
+<link rel="stylesheet" href="../assets/css/bracket_viz.css?v=1">
 <style>
 .empty-state {
   background: var(--surface); border: 1px dashed var(--line); border-radius: 14px;
@@ -337,6 +338,7 @@
 <footer>National Wayzata League &middot; est. 2013</footer>
 
 <script src="../assets/js/shared.js?v=25"></script>
+<script src="../assets/js/bracket_viz.js?v=1"></script>
 <script src="../assets/js/trade_engine.js?v=3"></script>
 <script src="../assets/js/nwl_sim.js?v=2"></script>
 <script src="../assets/js/nwl_records.js?v=8"></script>
@@ -489,18 +491,16 @@ function bracketHTML() {
   // Placement games: semifinal losers play for 3rd (Week 17); Round 1 losers play a two-week showdown for 5th (Weeks 16-17, combined score)
   const sl1 = result(16, ...sf1, false), sl2 = result(16, ...sf2, false);
   const r1l = [result(15, ...r1a, false), result(15, ...r1b, false)];
+  const byeBox = n => `<div class="bk-game"><div class="bk-team"><span class="bk-seed">#${n}</span><span>${managerTag(managers, by(n))}</span><span class="bk-score">BYE</span></div></div>`;
+  const endBox = (label, m, cls) => `<div class="bv-champ ${cls || ''}"><small>${label}</small>${m ? managerTag(managers, m) : '<span class="tbd">TBD</span>'}</div>`;
   const playoffs = `
-    <div class="bk-title"><h3>Playoffs</h3><span class="hx-muted" style="font-size:.7rem">single elimination · seeds 1-2 bye</span></div>
-    <div class="bk-grid">
-      <div class="bk-round"><div class="bk-round-h">Round 1 · Week 15</div>
-        ${game(15, ...r1a, true)}${game(15, ...r1b, true)}
-        <div class="bk-bye"><b>Byes</b><span>#1 ${managerTag(managers, by(1))}</span><span>#2 ${managerTag(managers, by(2))}</span></div></div>
-      <div class="bk-round"><div class="bk-round-h">Semifinals · Week 16</div>
-        ${game(16, sf1[0], sf1[1], true, '', 'Lowest remaining seed')}${game(16, sf2[0], sf2[1], true, '', 'Other Round 1 winner')}</div>
-      <div class="bk-round"><div class="bk-round-h">Championship · Week 17</div>
-        ${game(17, w2a, w2b, true, 'Winner of #1 semifinal', 'Winner of #2 semifinal')}
-        ${champ ? `<div class="bk-bye"><b>Champion</b><span>${managerTag(managers, champ)}</span></div>` : ''}</div>
-    </div>
+    <div class="bk-title"><h3>Playoffs</h3><span class="hx-muted" style="font-size:.7rem">single elimination · #1 plays the lowest remaining seed</span></div>
+    ${bvRender([
+      { title: 'Round 1 · Week 15', join: 'pair', slots: [byeBox(1), game(15, ...r1a, true), byeBox(2), game(15, ...r1b, true)] },
+      { title: 'Semifinals · Week 16', join: 'pair', slots: [game(16, sf1[0], sf1[1], true, '', 'Lowest remaining seed'), game(16, sf2[0], sf2[1], true, '', 'Other Round 1 winner')] },
+      { title: 'Championship · Week 17', join: 'line', slots: [game(17, w2a, w2b, true, 'Winner of #1 semifinal', 'Winner of #2 semifinal')] },
+      { title: 'Champion', slots: [endBox('🏆 Champion', champ)] },
+    ])}
     <div class="bk-title"><h3>Placement games</h3><span class="hx-muted" style="font-size:.7rem">winner takes the higher spot</span></div>
     <div class="bk-grid">
       <div class="bk-round"><div class="bk-round-h">3rd place · Week 17</div>
@@ -520,16 +520,12 @@ function bracketHTML() {
   const w2c = [result(16, ...k1, true), result(16, ...k2, true)];
   const consolation = `
     <div class="bk-title"><h3>Consolation</h3><span class="hx-muted" style="font-size:.7rem">reverse · seeds 11-12 bye · the loser advances</span></div>
-    <div class="bk-grid">
-      <div class="bk-round"><div class="bk-round-h">Round 1 · Week 15</div>
-        ${game(15, ...c1a, false)}${game(15, ...c1b, false)}
-        <div class="bk-bye"><b>Byes</b><span>#11 ${managerTag(managers, by(11))}</span><span>#12 ${managerTag(managers, by(12))}</span></div></div>
-      <div class="bk-round"><div class="bk-round-h">Round 2 · Week 16</div>
-        ${game(16, k1[0], k1[1], false, '', 'Better-seeded Round 1 loser')}${game(16, k2[0], k2[1], false, '', 'Other Round 1 loser')}</div>
-      <div class="bk-round"><div class="bk-round-h">Final · Week 17</div>
-        ${game(17, l2a, l2b, false, 'Loser of the #12 game', 'Loser of the #11 game')}
-        ${last ? `<div class="bk-bye"><b>Finishes last</b><span>${managerTag(managers, last)}</span></div>` : ''}</div>
-    </div>
+    ${bvRender([
+      { title: 'Round 1 · Week 15', join: 'pair', slots: [byeBox(12), game(15, ...c1a, false), byeBox(11), game(15, ...c1b, false)] },
+      { title: 'Round 2 · Week 16', join: 'pair', slots: [game(16, k1[0], k1[1], false, '', 'Better-seeded Round 1 loser'), game(16, k2[0], k2[1], false, '', 'Other Round 1 loser')] },
+      { title: 'Final · Week 17', join: 'line', slots: [game(17, l2a, l2b, false, 'Loser of the #12 game', 'Loser of the #11 game')] },
+      { title: 'Last place', slots: [endBox('Finishes last', last, 'last')] },
+    ])}
     <div class="bk-title"><h3>Consolation placement games</h3><span class="hx-muted" style="font-size:.7rem">winner takes the higher spot</span></div>
     <div class="bk-grid">
       <div class="bk-round"><div class="bk-round-h">7th place · Weeks 16-17</div>

@@ -335,3 +335,7 @@ publishing (see "How updates work" above), so there are no workflows to start by
 ### Bracket placement games (Dec 15, 2026)
 - Added to the Standings brackets: 3rd place (semifinal losers, Week 17), 5th place (Round 1 losers, Weeks 16-17 combined), consolation 7th place (consolation Round 1 winners, Weeks 16-17 combined) and 10th place (consolation Round 2 winners, Week 17). Higher score takes the better spot; ties go to the better seed.
 - `bracketHTML()` now reads each team's own score per week (`teamWeek`), so bracket games resolve even when the pairing isn't an ESPN matchup (the consolation no longer depends on editing ESPN). Combined games show a running total until both weeks are final.
+
+### Visual bracket tree (Dec 15, 2026)
+- `assets/js/bracket_viz.js` (`bvRender`) and `assets/css/bracket_viz.css` lay out a March Madness-style tree: rounds are columns, each game is centered between the two that feed it, with connector lines, and the tree scrolls sideways on phones. Used by the Standings brackets (`bracketHTML`) and the Pick'em Bracket Challenge (`renderBracketPanel`); each page styles its own game boxes. Only these two pages load the new files, so no `?v=` bumps elsewhere.
+- Placement games stay as cards under the tree on Standings. The tree draws #1/#2 byes feeding the semifinals even though the semifinal opponent is reseeded (the line is decorative).

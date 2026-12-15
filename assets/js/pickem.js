@@ -349,39 +349,29 @@ function renderBracketPanel(containerId, list, showActionBar) {
     const foot = graded(q) && cn && selected !== cn ? `<div class="bc-foot">Actual: ${cn}</div>` : '';
     return `<div class="bc-game"><div class="bc-game-h"><span>${hint}</span><b>${q.points} pt${q.points === 1 ? '' : 's'}</b></div>${body}${foot}</div>`;
   };
-  const bye = (a, b) => `<div class="bc-bye"><b>Byes</b><span>${seedTag(a)} ${managerTag(managers, a)}</span><span>${seedTag(b)} ${managerTag(managers, b)}</span></div>`;
   const by = n => seedOrder[n - 1];
+  const byeBox = n => `<div class="bc-game"><div class="bc-team bye"><span class="bc-seed">${seedTag(by(n))}</span><span class="bc-name">${managerTag(managers, by(n))}</span><span class="bc-mark soft">BYE</span></div></div>`;
+  const endBox = (label, t, cls, extra) => `<div class="bv-champ ${cls || ''}"><small>${label}</small>${t ? managerTag(managers, t) : '<span class="tbd">Your pick</span>'}${extra || ''}</div>`;
   const ra = Q.po_r1_a, rb = Q.po_r1_b, ca = Q.co_r1_a, cb = Q.co_r1_b;
   const runnerOk = graded(Q.po_runner) ? ` <span class="bc-res ${draftPicks[Q.po_runner.id] === Q.po_runner.correct_option ? 'ok' : 'bad'}">${draftPicks[Q.po_runner.id] === Q.po_runner.correct_option ? '✓' : '✗'}</span>` : '';
-  const runnerBox = `<div class="bc-bye"><b>Runner-up · ${Q.po_runner.points} pts (set by your champion pick)</b><span>${m.runner ? managerTag(managers, m.runner) + runnerOk : 'Pick a champion first'}</span></div>`;
+  const runnerLine = `<div class="bc-runner">Runner-up (${Q.po_runner.points} pts, from your champion pick): ${m.runner ? managerTag(managers, m.runner) + runnerOk : '—'}</div>`;
 
   const playoffs = `
-    <div class="bc-title"><h3>Playoffs</h3><span>click the team you think wins</span></div>
-    <div class="bc-grid">
-      <div class="bc-round"><div class="bc-round-h">Round 1 · Week 15</div>
-        ${game('po_r1_a', [ra.option_a, ra.option_b], ['', ''], 'Round 1', 'adv', m.wa)}
-        ${game('po_r1_b', [rb.option_a, rb.option_b], ['', ''], 'Round 1', 'adv', m.wb)}
-        ${bye(by(1), by(2))}</div>
-      <div class="bc-round"><div class="bc-round-h">Semifinals · Week 16</div>
-        ${game('po_sf1', m.sf1, ['', 'Lowest remaining seed'], 'Semifinal', 'adv', m.s1w)}
-        ${game('po_sf2', m.sf2, ['', 'Other Round 1 winner'], 'Semifinal', 'adv', m.s2w)}</div>
-      <div class="bc-round"><div class="bc-round-h">Championship · Week 17</div>
-        ${game('po_champ', m.fin, ['Winner of the #1 semifinal', 'Winner of the #2 semifinal'], 'Championship', 'adv', m.champ)}
-        ${runnerBox}</div>
-    </div>`;
+    <div class="bc-title"><h3>Playoffs</h3><span>tap the team you think wins</span></div>
+    ${bvRender([
+      { title: 'Round 1 · Week 15', join: 'pair', slots: [byeBox(1), game('po_r1_a', [ra.option_a, ra.option_b], ['', ''], 'Round 1', 'adv', m.wa), byeBox(2), game('po_r1_b', [rb.option_a, rb.option_b], ['', ''], 'Round 1', 'adv', m.wb)] },
+      { title: 'Semifinals · Week 16', join: 'pair', slots: [game('po_sf1', m.sf1, ['', 'Lowest remaining seed'], 'Semifinal', 'adv', m.s1w), game('po_sf2', m.sf2, ['', 'Other Round 1 winner'], 'Semifinal', 'adv', m.s2w)] },
+      { title: 'Championship · Week 17', join: 'line', slots: [game('po_champ', m.fin, ['Winner of the #1 semifinal', 'Winner of the #2 semifinal'], 'Championship', 'adv', m.champ)] },
+      { title: 'Champion', slots: [endBox('🏆 Champion', m.champ, '', runnerLine)] },
+    ])}`;
   const consolation = `
-    <div class="bc-title"><h3>Consolation</h3><span>reverse: click the team that advances</span></div>
-    <div class="bc-grid">
-      <div class="bc-round"><div class="bc-round-h">Round 1 · Week 15</div>
-        ${game('co_r1_a', [ca.option_a, ca.option_b], ['', ''], 'Click who advances (the loser)', 'adv', m.ca)}
-        ${game('co_r1_b', [cb.option_a, cb.option_b], ['', ''], 'Click who advances (the loser)', 'adv', m.cb)}
-        ${bye(by(11), by(12))}</div>
-      <div class="bc-round"><div class="bc-round-h">Round 2 · Week 16</div>
-        ${game('co_r2_12', m.k1, ['', 'Better-seeded Round 1 loser'], 'Click who advances (the loser)', 'adv', m.k1w)}
-        ${game('co_r2_11', m.k2, ['', 'Other Round 1 loser'], 'Click who advances (the loser)', 'adv', m.k2w)}</div>
-      <div class="bc-round"><div class="bc-round-h">Final · Week 17</div>
-        ${game('co_last', m.cfin, ['Loser of the #12 game', 'Loser of the #11 game'], 'Click who loses (finishes last)', 'lose', m.last)}</div>
-    </div>`;
+    <div class="bc-title"><h3>Consolation</h3><span>reverse: tap the team that advances (the loser)</span></div>
+    ${bvRender([
+      { title: 'Round 1 · Week 15', join: 'pair', slots: [byeBox(12), game('co_r1_a', [ca.option_a, ca.option_b], ['', ''], 'Round 1', 'adv', m.ca), byeBox(11), game('co_r1_b', [cb.option_a, cb.option_b], ['', ''], 'Round 1', 'adv', m.cb)] },
+      { title: 'Round 2 · Week 16', join: 'pair', slots: [game('co_r2_12', m.k1, ['', 'Better-seeded Round 1 loser'], 'Round 2', 'adv', m.k1w), game('co_r2_11', m.k2, ['', 'Other Round 1 loser'], 'Round 2', 'adv', m.k2w)] },
+      { title: 'Final · Week 17', join: 'line', slots: [game('co_last', m.cfin, ['Loser of the #12 game', 'Loser of the #11 game'], 'Final: tap who loses', 'lose', m.last)] },
+      { title: 'Last place', slots: [endBox('Finishes last', m.last, 'last')] },
+    ])}`;
 
   const answered = BRACKET_SLOTS.filter(k => m.valid[k]).length;
   let topBar = '', bottomBar = '';
@@ -400,7 +390,7 @@ function renderBracketPanel(containerId, list, showActionBar) {
     : `<p class="bc-note">Locks ${new Date(list[0].lock_at).toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' })}. Click a team to advance it; later rounds fill in from your picks. ${list.reduce((n, q) => n + q.points, 0)} points available.</p>`;
   el.innerHTML = `${topBar}${lockNote}${playoffs}${consolation}${bottomBar}`;
 
-  el.querySelectorAll('.bc-team:not(:disabled):not(.tbd)').forEach(btn => btn.addEventListener('click', () => {
+  el.querySelectorAll('.bc-team:not(:disabled):not(.tbd):not(.bye)').forEach(btn => btn.addEventListener('click', () => {
     draftPicks[Number(btn.dataset.qid)] = btn.dataset.choice;
     normalizeBracket(list);
     renderBracketPanel(containerId, list, showActionBar);
