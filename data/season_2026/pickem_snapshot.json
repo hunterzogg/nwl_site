@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:23:23.292Z",
+  "generated_at": "2026-12-15T14:43:32.978Z",
   "questions": [
     {
       "id": 36,
@@ -7063,7 +7063,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Projected as of Tuesday: Stover 109.8, Glaser 103.2."
+        "note": "Projected as of Tuesday: Stover 109.8, Glaser 103.2.",
+        "bracket": "po_r1_b"
       },
       "pick_count": 0,
       "locked": false
@@ -7083,7 +7084,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Projected as of Tuesday: Prodahl 115.6, Goetz 107.2."
+        "note": "Projected as of Tuesday: Prodahl 115.6, Goetz 107.2.",
+        "bracket": "po_r1_a"
       },
       "pick_count": 0,
       "locked": false
@@ -7103,7 +7105,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Ainsworth (#1) and Larson (#2) have byes in Week 15. Pick Ainsworth or whoever you think he plays."
+        "note": "Ainsworth (#1) and Larson (#2) have byes in Week 15. Pick Ainsworth or whoever you think he plays.",
+        "bracket": "po_sf1"
       },
       "pick_count": 0,
       "locked": false
@@ -7123,7 +7126,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Pick Larson or whoever you think he plays."
+        "note": "Pick Larson or whoever you think he plays.",
+        "bracket": "po_sf2"
       },
       "pick_count": 0,
       "locked": false
@@ -7143,7 +7147,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Title odds from the site simulator: Ainsworth 33.5%, Goetz 20.1%, Larson 19.2%, Stover 12.3%, Glaser 8.6%, Prodahl 6.3%."
+        "note": "Title odds from the site simulator: Ainsworth 33.5%, Goetz 20.1%, Larson 19.2%, Stover 12.3%, Glaser 8.6%, Prodahl 6.3%.",
+        "bracket": "po_champ"
       },
       "pick_count": 0,
       "locked": false
@@ -7163,7 +7168,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "The runner-up loses the championship game in Week 17."
+        "note": "The runner-up loses the championship game in Week 17.",
+        "bracket": "po_runner"
       },
       "pick_count": 0,
       "locked": false
@@ -7183,7 +7189,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week."
+        "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week.",
+        "bracket": "co_r1_a"
       },
       "pick_count": 0,
       "locked": false
@@ -7203,7 +7210,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week."
+        "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week.",
+        "bracket": "co_r1_b"
       },
       "pick_count": 0,
       "locked": false
@@ -7223,7 +7231,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Pick Muenchow or whoever you think he plays."
+        "note": "Pick Muenchow or whoever you think he plays.",
+        "bracket": "co_r2_12"
       },
       "pick_count": 0,
       "locked": false
@@ -7243,7 +7252,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Pick Pfaffinger or whoever you think he plays."
+        "note": "Pick Pfaffinger or whoever you think he plays.",
+        "bracket": "co_r2_11"
       },
       "pick_count": 0,
       "locked": false
@@ -7263,7 +7273,8 @@
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "The two Round 2 losers meet in Week 17; the loser of that game finishes last."
+        "note": "The two Round 2 losers meet in Week 17; the loser of that game finishes last.",
+        "bracket": "co_last"
       },
       "pick_count": 0,
       "locked": false
