@@ -391,9 +391,14 @@ function renderBracketPanel(containerId, list, showActionBar) {
   el.innerHTML = `${topBar}${lockNote}${playoffs}${consolation}${bottomBar}`;
 
   el.querySelectorAll('.bc-team:not(:disabled):not(.tbd):not(.bye)').forEach(btn => btn.addEventListener('click', () => {
+    // A pick re-renders the bracket; keep each tree's sideways scroll and the page's scroll exactly where they were.
+    const lefts = [...el.querySelectorAll('.bv-scroll')].map(x => x.scrollLeft), top = window.scrollY;
     draftPicks[Number(btn.dataset.qid)] = btn.dataset.choice;
     normalizeBracket(list);
     renderBracketPanel(containerId, list, showActionBar);
+    el.querySelectorAll('.bv-scroll').forEach((x, i) => { x.style.scrollSnapType = 'none'; x.scrollLeft = lefts[i] || 0; });
+    window.scrollTo(window.scrollX, top);
+    requestAnimationFrame(() => el.querySelectorAll('.bv-scroll').forEach((x, i) => { x.scrollLeft = lefts[i] || 0; x.style.scrollSnapType = ''; }));
   }));
   const submitBtn = el.querySelector('#submitPicksBtn'); if (submitBtn) submitBtn.addEventListener('click', submitAllPicks);
   const editBtn = el.querySelector('#editPicksBtn'); if (editBtn) editBtn.addEventListener('click', editPicks);
