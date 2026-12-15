@@ -1,6 +1,0 @@
-Q137 LONGSHOT (3 points): Guess Josh Allen's (Stover) fantasy points against the Packers on Sunday night. 0 counts if he doesn't play. actual null
-guess Conlin -3
-guess Prodahl 22
-guess Stover 10000000000000000
-w14 pick counts [{"manager":"Conlin","picks":"10"},{"manager":"Prodahl","picks":"10"},{"manager":"Stover","picks":"10"}]
-answers matching current correct_option (blank until graded) [{"id":128,"right":"0","n":"3"},{"id":129,"right":"0","n":"3"},{"id":130,"right":"0","n":"3"},{"id":131,"right":"0","n":"3"},{"id":132,"right":"0","n":"3"},{"id":133,"right":"0","n":"3"},{"id":134,"right":"0","n":"3"},{"id":135,"right":"0","n":"3"},{"id":136,"right":"0","n":"3"},{"id":137,"right":"0","n":"3"}]
