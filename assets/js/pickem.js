@@ -258,9 +258,11 @@ async function loadSeeds() {
 }
 
 const BRACKET_SLOTS = ['po_r1_a', 'po_r1_b', 'po_sf1', 'po_sf2', 'po_champ', 'po_runner', 'co_r1_a', 'co_r1_b', 'co_r2_12', 'co_r2_11', 'co_last'];
-// Placement games (added after launch, so a bracket without them still renders): two-week games, Weeks 16-17 combined.
-// po_5th: the two playoff Round 1 losers. co_7th: the two consolation Round 1 teams that score more (out of the last-place race).
-const PLACEMENT_SLOTS = ['po_5th', 'co_7th'];
+// Placement games (added after launch, so a bracket without them still renders).
+// po_3rd: the two semifinal losers, Week 17. po_5th: the two playoff Round 1 losers, and co_7th: the two consolation
+// Round 1 teams that score more (out of the last-place race); both are two-week games, Weeks 16-17 combined.
+// co_9th: the two consolation Round 2 teams that score more, Week 17.
+const PLACEMENT_SLOTS = ['po_3rd', 'po_5th', 'co_7th', 'co_9th'];
 const slotsIn = Q => [...BRACKET_SLOTS, ...PLACEMENT_SLOTS.filter(k => Q[k])];
 function isBracketBatch(list) {
   if (!list.length || seedOrder.length < 12) return false;
@@ -296,12 +298,16 @@ function bracketModel(list, picks) {
   m.k1w = mgr(Q.co_r2_12, m.k1); m.k2w = mgr(Q.co_r2_11, m.k2);
   m.cfin = [m.k1w ? (m.k1w === m.k1[0] ? m.k1[1] : m.k1[0]) : null, m.k2w ? (m.k2w === m.k2[0] ? m.k2[1] : m.k2[0]) : null];
   m.last = mgr(Q.co_last, m.cfin);
+  m.p3 = [m.s1w && m.sf1[1] ? (m.s1w === m.sf1[0] ? m.sf1[1] : m.sf1[0]) : null, m.s2w && m.sf2[1] ? (m.s2w === m.sf2[0] ? m.sf2[1] : m.sf2[0]) : null];
+  m.p3w = Q.po_3rd ? mgr(Q.po_3rd, m.p3) : null;
   m.p5 = [wa ? otherOf(Q.po_r1_a, wa) : null, wb ? otherOf(Q.po_r1_b, wb) : null];
   m.p5w = Q.po_5th ? mgr(Q.po_5th, m.p5) : null;
   m.c7 = [ca, cb];
   m.c7w = Q.co_7th ? mgr(Q.co_7th, m.c7) : null;
+  m.c9 = [m.k1w, m.k2w];
+  m.c9w = Q.co_9th ? mgr(Q.co_9th, m.c9) : null;
   m.valid = {
-    po_5th: m.p5w, co_7th: m.c7w,
+    po_3rd: m.p3w, po_5th: m.p5w, co_7th: m.c7w, co_9th: m.c9w,
     po_r1_a: wa, po_r1_b: wb, po_sf1: m.s1w, po_sf2: m.s2w, po_champ: m.champ, po_runner: m.runner,
     co_r1_a: ca, co_r1_b: cb, co_r2_12: m.k1w, co_r2_11: m.k2w, co_last: m.last,
   };
@@ -383,12 +389,14 @@ function renderBracketPanel(containerId, list, showActionBar) {
     ])}`;
 
   const placement = !PLACEMENT_SLOTS.some(k => Q[k]) ? '' : `
-    <div class="bc-title"><h3>Placement games</h3><span>two-week games, Weeks 16–17 combined: tap the winner</span></div>
+    <div class="bc-title"><h3>Placement games</h3><span>tap the winner; 5th and 7th are two-week games, Weeks 16–17 combined</span></div>
     ${bvRender([
-      { title: 'Weeks 16–17', join: 'line', slots: [
-        Q.po_5th ? game('po_5th', m.p5, ['#3 v #6 loser', '#4 v #5 loser'], '5th place', 'adv', m.p5w) : '',
-        Q.co_7th ? game('co_7th', m.c7, ['#7 v #10 top scorer', '#8 v #9 top scorer'], '7th place', 'adv', m.c7w) : ''].filter(Boolean) },
-      { title: 'Finish', slots: [Q.po_5th ? endBox('5th place', m.p5w) : '', Q.co_7th ? endBox('7th place', m.c7w) : ''].filter(Boolean) },
+      { title: 'Game', join: 'line', slots: [
+        Q.po_3rd ? game('po_3rd', m.p3, ['Semifinal 1 loser', 'Semifinal 2 loser'], '3rd place · Wk 17', 'adv', m.p3w) : '',
+        Q.po_5th ? game('po_5th', m.p5, ['#3 v #6 loser', '#4 v #5 loser'], '5th place · Wks 16–17', 'adv', m.p5w) : '',
+        Q.co_7th ? game('co_7th', m.c7, ['#7 v #10 top scorer', '#8 v #9 top scorer'], '7th place · Wks 16–17', 'adv', m.c7w) : '',
+        Q.co_9th ? game('co_9th', m.c9, ['#12 game top scorer', '#11 game top scorer'], '9th place · Wk 17', 'adv', m.c9w) : ''].filter(Boolean) },
+      { title: 'Finish', slots: [Q.po_3rd ? endBox('3rd place', m.p3w) : '', Q.po_5th ? endBox('5th place', m.p5w) : '', Q.co_7th ? endBox('7th place', m.c7w) : '', Q.co_9th ? endBox('9th place', m.c9w) : ''].filter(Boolean) },
     ], 165)}`;
 
   const ALL = slotsIn(Q);

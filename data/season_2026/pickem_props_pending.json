@@ -163,6 +163,34 @@
         "note": "Pick one of the two teams you have scoring more in consolation Round 1. Highest combined score over Weeks 16-17 wins.",
         "bracket": "co_7th"
       }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "add_to_live": true,
+      "prompt": "PLACEMENT, 3rd place (1 pt): The two semifinal losers play in Week 17. Who finishes 3rd?",
+      "reference": {
+        "note": "Pick one of the two teams you have losing in the semifinals.",
+        "bracket": "po_3rd"
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "add_to_live": true,
+      "prompt": "PLACEMENT, 9th place (1 pt): The two consolation Round 2 teams that score more (out of the last-place game) play in Week 17. Who finishes 9th?",
+      "reference": {
+        "note": "Pick one of the two teams you have scoring more in consolation Round 2.",
+        "bracket": "co_9th"
+      }
     }
   ]
 }
