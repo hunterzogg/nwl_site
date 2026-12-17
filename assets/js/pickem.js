@@ -386,10 +386,10 @@ function renderBracketPanel(containerId, list, showActionBar) {
     <div class="bc-title"><h3>Placement games</h3><span>two-week games, Weeks 16–17 combined: tap the winner</span></div>
     ${bvRender([
       { title: 'Weeks 16–17', join: 'line', slots: [
-        Q.po_5th ? game('po_5th', m.p5, ['Loser of #3 vs #6', 'Loser of #4 vs #5'], '5th place', 'adv', m.p5w) : '',
-        Q.co_7th ? game('co_7th', m.c7, ['Higher scorer of #7 vs #10', 'Higher scorer of #8 vs #9'], '7th place', 'adv', m.c7w) : ''].filter(Boolean) },
+        Q.po_5th ? game('po_5th', m.p5, ['#3 v #6 loser', '#4 v #5 loser'], '5th place', 'adv', m.p5w) : '',
+        Q.co_7th ? game('co_7th', m.c7, ['#7 v #10 top scorer', '#8 v #9 top scorer'], '7th place', 'adv', m.c7w) : ''].filter(Boolean) },
       { title: 'Finish', slots: [Q.po_5th ? endBox('5th place', m.p5w) : '', Q.co_7th ? endBox('7th place', m.c7w) : ''].filter(Boolean) },
-    ])}`;
+    ], 165)}`;
 
   const ALL = slotsIn(Q);
   const answered = ALL.filter(k => m.valid[k]).length;
