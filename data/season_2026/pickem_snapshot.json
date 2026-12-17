@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T19:23:10.824Z",
+  "generated_at": "2026-12-17T20:48:04.677Z",
   "questions": [
     {
       "id": 36,
@@ -7066,7 +7066,7 @@
         "note": "Projected as of Tuesday: Stover 109.8, Glaser 103.2.",
         "bracket": "po_r1_b"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7087,7 +7087,7 @@
         "note": "Projected as of Tuesday: Prodahl 115.6, Goetz 107.2.",
         "bracket": "po_r1_a"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7108,7 +7108,7 @@
         "note": "Ainsworth (#1) and Larson (#2) have byes in Week 15. Pick Ainsworth or whoever you think he plays.",
         "bracket": "po_sf1"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7129,7 +7129,7 @@
         "note": "Pick Larson or whoever you think he plays.",
         "bracket": "po_sf2"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7150,7 +7150,7 @@
         "note": "Title odds from the site simulator: Ainsworth 33.5%, Goetz 20.1%, Larson 19.2%, Stover 12.3%, Glaser 8.6%, Prodahl 6.3%.",
         "bracket": "po_champ"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7171,7 +7171,7 @@
         "note": "The runner-up loses the championship game in Week 17.",
         "bracket": "po_runner"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7192,7 +7192,7 @@
         "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week.",
         "bracket": "co_r1_a"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7213,7 +7213,7 @@
         "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week.",
         "bracket": "co_r1_b"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7234,7 +7234,7 @@
         "note": "Pick Muenchow or whoever you think he plays.",
         "bracket": "co_r2_12"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7255,7 +7255,7 @@
         "note": "Pick Pfaffinger or whoever you think he plays.",
         "bracket": "co_r2_11"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7276,7 +7276,7 @@
         "note": "The two Round 2 losers meet in Week 17; the loser of that game finishes last.",
         "bracket": "co_last"
       },
-      "pick_count": 8,
+      "pick_count": 11,
       "locked": false
     },
     {
@@ -7297,7 +7297,7 @@
         "note": "Pick one of the two teams you have losing in Round 1. Highest combined score over Weeks 16-17 wins.",
         "bracket": "po_5th"
       },
-      "pick_count": 0,
+      "pick_count": 4,
       "locked": false
     },
     {
@@ -7317,6 +7317,48 @@
       "reference": {
         "note": "Pick one of the two teams you have scoring more in consolation Round 1. Highest combined score over Weeks 16-17 wins.",
         "bracket": "co_7th"
+      },
+      "pick_count": 4,
+      "locked": false
+    },
+    {
+      "id": 151,
+      "week": 15,
+      "season": 2026,
+      "type": "pick_manager",
+      "prompt": "PLACEMENT, 3rd place (1 pt): The two semifinal losers play in Week 17. Who finishes 3rd?",
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "lock_at": "2026-12-18T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Pick one of the two teams you have losing in the semifinals.",
+        "bracket": "po_3rd"
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 152,
+      "week": 15,
+      "season": 2026,
+      "type": "pick_manager",
+      "prompt": "PLACEMENT, 9th place (1 pt): The two consolation Round 2 teams that score more (out of the last-place game) play in Week 17. Who finishes 9th?",
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "lock_at": "2026-12-18T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Pick one of the two teams you have scoring more in consolation Round 2.",
+        "bracket": "co_9th"
       },
       "pick_count": 0,
       "locked": false
