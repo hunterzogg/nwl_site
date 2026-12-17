@@ -77,7 +77,8 @@ async function seed(auto) {
   if (auto) {
     const live = await sql`SELECT prompt FROM questions WHERE season = ${season} AND week = ${week} AND published = true`;
     const known = new Set(live.rows.map((r) => r.prompt));
-    const fresh = questions.filter((q) => !known.has(q.prompt));
+    // A question marked "add_to_live": true is a deliberate addition to a live week (e.g. a new bracket slot).
+    const fresh = questions.filter((q) => !known.has(q.prompt) && !q.add_to_live);
     if (live.rowCount && fresh.length) {
       throw new Error(`Week ${week} is already live and ${fresh.length} prompt(s) in pickem_props_pending.json are new. ` +
         'Use pickem_updates.json for wording changes, or run "seed" by hand to add a prop.');

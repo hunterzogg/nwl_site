@@ -135,6 +135,34 @@
       "reference": {
         "note": "The two Round 2 losers meet in Week 17; the loser of that game finishes last."
       }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "add_to_live": true,
+      "prompt": "PLACEMENT, 5th place (1 pt): The two playoff Round 1 losers play a two-week game, Weeks 16 and 17 combined. Who finishes 5th?",
+      "reference": {
+        "note": "Pick one of the two teams you have losing in Round 1. Highest combined score over Weeks 16-17 wins.",
+        "bracket": "po_5th"
+      }
+    },
+    {
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "type": "pick_manager",
+      "add_to_live": true,
+      "prompt": "PLACEMENT, 7th place (1 pt): The two consolation teams knocked out in Round 1 (the higher scorers in #7 vs #10 and #8 vs #9) play a two-week game, Weeks 16 and 17 combined. Who finishes 7th?",
+      "reference": {
+        "note": "Pick one of the two teams you have scoring more in consolation Round 1. Highest combined score over Weeks 16-17 wins.",
+        "bracket": "co_7th"
+      }
     }
   ]
 }

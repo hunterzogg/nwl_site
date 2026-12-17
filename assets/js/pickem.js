@@ -258,6 +258,10 @@ async function loadSeeds() {
 }
 
 const BRACKET_SLOTS = ['po_r1_a', 'po_r1_b', 'po_sf1', 'po_sf2', 'po_champ', 'po_runner', 'co_r1_a', 'co_r1_b', 'co_r2_12', 'co_r2_11', 'co_last'];
+// Placement games (added after launch, so a bracket without them still renders): two-week games, Weeks 16-17 combined.
+// po_5th: the two playoff Round 1 losers. co_7th: the two consolation Round 1 teams that score more (out of the last-place race).
+const PLACEMENT_SLOTS = ['po_5th', 'co_7th'];
+const slotsIn = Q => [...BRACKET_SLOTS, ...PLACEMENT_SLOTS.filter(k => Q[k])];
 function isBracketBatch(list) {
   if (!list.length || seedOrder.length < 12) return false;
   const keys = new Set(list.map(q => q.reference && q.reference.bracket).filter(Boolean));
@@ -292,7 +296,12 @@ function bracketModel(list, picks) {
   m.k1w = mgr(Q.co_r2_12, m.k1); m.k2w = mgr(Q.co_r2_11, m.k2);
   m.cfin = [m.k1w ? (m.k1w === m.k1[0] ? m.k1[1] : m.k1[0]) : null, m.k2w ? (m.k2w === m.k2[0] ? m.k2[1] : m.k2[0]) : null];
   m.last = mgr(Q.co_last, m.cfin);
+  m.p5 = [wa ? otherOf(Q.po_r1_a, wa) : null, wb ? otherOf(Q.po_r1_b, wb) : null];
+  m.p5w = Q.po_5th ? mgr(Q.po_5th, m.p5) : null;
+  m.c7 = [ca, cb];
+  m.c7w = Q.co_7th ? mgr(Q.co_7th, m.c7) : null;
   m.valid = {
+    po_5th: m.p5w, co_7th: m.c7w,
     po_r1_a: wa, po_r1_b: wb, po_sf1: m.s1w, po_sf2: m.s2w, po_champ: m.champ, po_runner: m.runner,
     co_r1_a: ca, co_r1_b: cb, co_r2_12: m.k1w, co_r2_11: m.k2w, co_last: m.last,
   };
@@ -302,7 +311,7 @@ function bracketModel(list, picks) {
 // After a click, drop local picks that no longer fit and keep the runner-up in step with the champion pick.
 function normalizeBracket(list) {
   const m = bracketModel(list, draftPicks);
-  BRACKET_SLOTS.forEach(k => {
+  slotsIn(m.Q).forEach(k => {
     const q = m.Q[k];
     if (k === 'po_runner') { if (m.runner) draftPicks[q.id] = m.runner; else delete draftPicks[q.id]; }
     else if (!m.valid[k]) delete draftPicks[q.id];
@@ -373,14 +382,24 @@ function renderBracketPanel(containerId, list, showActionBar) {
       { title: 'Last place', slots: [endBox('Finishes last', m.last, 'last')] },
     ])}`;
 
-  const answered = BRACKET_SLOTS.filter(k => m.valid[k]).length;
+  const placement = !PLACEMENT_SLOTS.some(k => Q[k]) ? '' : `
+    <div class="bc-title"><h3>Placement games</h3><span>two-week games, Weeks 16–17 combined: tap the winner</span></div>
+    ${bvRender([
+      { title: 'Weeks 16–17', join: 'line', slots: [
+        Q.po_5th ? game('po_5th', m.p5, ['Loser of #3 vs #6', 'Loser of #4 vs #5'], '5th place', 'adv', m.p5w) : '',
+        Q.co_7th ? game('co_7th', m.c7, ['Higher scorer of #7 vs #10', 'Higher scorer of #8 vs #9'], '7th place', 'adv', m.c7w) : ''].filter(Boolean) },
+      { title: 'Finish', slots: [Q.po_5th ? endBox('5th place', m.p5w) : '', Q.co_7th ? endBox('7th place', m.c7w) : ''].filter(Boolean) },
+    ])}`;
+
+  const ALL = slotsIn(Q);
+  const answered = ALL.filter(k => m.valid[k]).length;
   let topBar = '', bottomBar = '';
   if (showActionBar && currentManager && !locked) {
     if (pageMode === 'saved') {
       topBar = `<div class="picks-actionbar saved"><span class="picks-confirm">&#10003; Your bracket is saved.</span><button class="btn btn-ghost" id="editPicksBtn">Edit Bracket</button></div>`;
     } else {
       bottomBar = `<div class="picks-actionbar sticky">
-        <div class="picks-progress"><span>${answered} of ${BRACKET_SLOTS.length} picked</span><div class="bar"><span style="width:${(answered / BRACKET_SLOTS.length * 100).toFixed(0)}%"></span></div></div>
+        <div class="picks-progress"><span>${answered} of ${ALL.length} picked</span><div class="bar"><span style="width:${(answered / ALL.length * 100).toFixed(0)}%"></span></div></div>
         <button class="btn" id="submitPicksBtn" ${answered === 0 ? 'disabled' : ''}>Submit Bracket</button>
         <span class="login-error" id="submitError"></span></div>`;
     }
@@ -388,7 +407,7 @@ function renderBracketPanel(containerId, list, showActionBar) {
   const lockNote = locked ? '<p class="bc-note">Brackets are locked.</p>'
     : !currentManager ? '<p class="bc-note">Log in above to fill out your bracket.</p>'
     : `<p class="bc-note">Locks ${new Date(list[0].lock_at).toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' })}. Click a team to advance it; later rounds fill in from your picks. ${list.reduce((n, q) => n + q.points, 0)} points available.</p>`;
-  el.innerHTML = `${topBar}${lockNote}${playoffs}${consolation}${bottomBar}`;
+  el.innerHTML = `${topBar}${lockNote}${playoffs}${consolation}${placement}${bottomBar}`;
 
   el.querySelectorAll('.bc-team:not(:disabled):not(.tbd):not(.bye)').forEach(btn => btn.addEventListener('click', () => {
     // A pick re-renders the bracket; keep each tree's sideways scroll and the page's scroll exactly where they were.
