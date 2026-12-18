@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:06:48.876Z",
+  "generated_at": "2026-12-18T01:28:31.615Z",
   "questions": [
     {
       "id": 36,
@@ -7067,7 +7067,57 @@
         "bracket": "po_r1_b"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "b"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "b"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "a"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 139,
@@ -7088,7 +7138,57 @@
         "bracket": "po_r1_a"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "b"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "a"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "b"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "a"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 140,
@@ -7109,7 +7209,57 @@
         "bracket": "po_sf1"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Glaser"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Prodahl"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Ainsworth"
+        }
+      ]
     },
     {
       "id": 141,
@@ -7130,7 +7280,57 @@
         "bracket": "po_sf2"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Goetz"
+        }
+      ]
     },
     {
       "id": 142,
@@ -7151,7 +7351,57 @@
         "bracket": "po_champ"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Glaser"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Prodahl"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Ainsworth"
+        }
+      ]
     },
     {
       "id": 143,
@@ -7172,7 +7422,57 @@
         "bracket": "po_runner"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Goetz"
+        }
+      ]
     },
     {
       "id": 144,
@@ -7193,7 +7493,57 @@
         "bracket": "co_r1_a"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "a"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "b"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "a"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "b"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "a"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 145,
@@ -7214,7 +7564,57 @@
         "bracket": "co_r1_b"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "b"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "a"
+        },
+        {
+          "manager": "Larson",
+          "choice": "a"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "a"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 146,
@@ -7235,7 +7635,57 @@
         "bracket": "co_r2_12"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Zogg"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Zogg"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Zogg"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Muenchow"
+        }
+      ]
     },
     {
       "id": 147,
@@ -7256,7 +7706,57 @@
         "bracket": "co_r2_11"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Conlin"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Zogg"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Conlin"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Conlin"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Hagan"
+        }
+      ]
     },
     {
       "id": 148,
@@ -7277,7 +7777,57 @@
         "bracket": "co_last"
       },
       "pick_count": 12,
-      "locked": false
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Conlin",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Palaia"
+        }
+      ]
     },
     {
       "id": 149,
@@ -7297,8 +7847,46 @@
         "note": "Pick one of the two teams you have losing in Round 1. Highest combined score over Weeks 16-17 wins.",
         "bracket": "po_5th"
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Prodahl"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Prodahl"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Glaser"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Prodahl"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Prodahl"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Glaser"
+        }
+      ]
     },
     {
       "id": 150,
@@ -7318,8 +7906,46 @@
         "note": "Pick one of the two teams you have scoring more in consolation Round 1. Highest combined score over Weeks 16-17 wins.",
         "bracket": "co_7th"
       },
-      "pick_count": 6,
-      "locked": false
+      "pick_count": 9,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Conlin"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Larson",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Palaia"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Zogg"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Conlin"
+        }
+      ]
     },
     {
       "id": 151,
@@ -7339,8 +7965,38 @@
         "note": "Pick one of the two teams you have losing in the semifinals.",
         "bracket": "po_3rd"
       },
-      "pick_count": 4,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Prodahl"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Larson"
+        }
+      ]
     },
     {
       "id": 152,
@@ -7360,8 +8016,38 @@
         "note": "Pick one of the two teams you have scoring more in consolation Round 2.",
         "bracket": "co_9th"
       },
-      "pick_count": 4,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Ainsworth",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Glaser",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Zogg"
+        },
+        {
+          "manager": "Palaia",
+          "choice": "Conlin"
+        },
+        {
+          "manager": "Pfaffinger",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Muenchow"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Hagan"
+        }
+      ]
     }
   ]
 }
