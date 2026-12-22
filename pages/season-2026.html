@@ -68,6 +68,17 @@
 .bk-meta { padding: 5px 12px 7px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); }
 .bk-bye { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 9px 12px; font-size: 0.8rem; color: var(--text-muted); display: grid; gap: 4px; }
 .bk-bye b { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+/* Power rankings: rank-by-week chart */
+.pt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.pt-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text-muted); font: 500 0.74rem var(--font-body); cursor: pointer; }
+.pt-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mc); opacity: 0.45; }
+.pt-chip[aria-pressed="true"] { color: var(--text); border-color: var(--line-strong); background: var(--surface-raised); }
+.pt-chip[aria-pressed="true"]::before { opacity: 1; }
+.pt-chip.plain::before { display: none; }
+#powerTrend svg { display: block; width: 100%; }
+#powerTrend text { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); }
+#powerTrend text.on { fill: var(--text); font-weight: 600; }
+
 /* Power rankings */
 .rank-card { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 18px; margin-bottom: 10px; overflow: hidden; }
 .rank-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--mc, var(--line-strong)); }
@@ -307,6 +318,7 @@
     <div class="controls-row">
       <select id="powerWeek"></select>
     </div>
+    <div class="cv" id="powerTrend" hidden></div>
     <div id="powerContent">
       <div class="skeleton-block"></div><div class="skeleton-block"></div><div class="skeleton-block"></div>
     </div>
@@ -613,6 +625,56 @@ function shotgunHTML() {
       </div>`).join('')}</div>
     ${calls.length ? `<ul class="sg-calls">${calls.sort((a, b) => b.wk - a.wk).map(c => `<li><span class="sg-kind ${c.kind}">${label[c.kind]}</span> <b>${esc(c.m)}</b>, week ${c.wk}: ${c.html}</li>`).join('')}</ul>` : ''}
   </section>`;
+}
+
+// Rank-by-week chart of every published week. Starts with the latest top four highlighted; the
+// chips toggle teams. Redraws on resize (and when the tab first opens, since a hidden panel has
+// no width). Week numbers go inside the dots only where there's room.
+let ptOn = null;
+function renderPowerTrend() {
+  const box = document.getElementById('powerTrend');
+  const weeks = powerRankings.filter(p => p.published).sort((a, b) => a.week - b.week);
+  if (weeks.length < 2) { box.hidden = true; return; }
+  const last = weeks[weeks.length - 1];
+  const names = [...last.rankings].sort((a, b) => a.rank - b.rank).map(r => r.manager);
+  const rankIn = (w, m) => (w.rankings.find(r => r.manager === m) || {}).rank;
+  if (!ptOn) ptOn = new Set(names.slice(0, 4));
+  box.hidden = false;
+  box.innerHTML = `<h3 class="cv-title">Rank by Week</h3>
+    <div class="pt-chips">${names.map(m => `<button type="button" class="pt-chip" data-m="${m}" style="--mc:${managerColor(managers, m)}">${m}</button>`).join('')}<button type="button" class="pt-chip plain" data-all></button></div>
+    <div class="pt-plot"></div>`;
+  const plot = box.querySelector('.pt-plot');
+  const ink = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 0.299 + (n >> 8 & 255) * 0.587 + (n & 255) * 0.114) > 125 ? '#0B0F17' : '#FFFFFF'; };
+  const draw = () => {
+    box.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', ptOn.has(b.dataset.m)));
+    box.querySelector('[data-all]').textContent = ptOn.size ? 'Clear' : 'Show all';
+    const W = plot.clientWidth;
+    if (!W) return;
+    const left = 12, right = 104, top = 26, step = W < 560 ? 25 : 30, H = top + step * (names.length - 1) + 16;
+    const gap = (W - left - right) / (weeks.length - 1), big = gap >= 23;
+    const x = i => left + i * gap, y = r => top + (r - 1) * step;
+    const every = gap >= 20 ? 1 : Math.ceil(20 / gap);
+    const line = m => {
+      const c = managerColor(managers, m), on = ptOn.has(m);
+      const pts = weeks.map((w, i) => [i, rankIn(w, m)]).filter(p => p[1]);
+      const d = pts.map(([i, r], k) => { if (!k) return `M${x(i)} ${y(r)}`; const [pi, pr] = pts[k - 1], h = (x(pi) + x(i)) / 2; return `C${h} ${y(pr)} ${h} ${y(r)} ${x(i)} ${y(r)}`; }).join('');
+      return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${on ? 2.5 : 1.5}" opacity="${on ? 1 : 0.2}"/>` + (on ? pts.map(([i, r]) => {
+        const num = big || i === weeks.length - 1;
+        return `<circle cx="${x(i)}" cy="${y(r)}" r="${num ? 9 : 3}" fill="${c}"/>${num ? `<text x="${x(i)}" y="${y(r) + 4}" text-anchor="middle" style="fill:${ink(c)};font-weight:600">${r}</text>` : ''}`;
+      }).join('') : '');
+    };
+    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Power rankings from week ${weeks[0].week} to week ${last.week}. Latest order: ${names.join(', ')}.">
+      ${weeks.map((w, i) => (weeks.length - 1 - i) % every ? '' : `<text x="${x(i)}" y="10" text-anchor="middle">${w.week}</text>`).join('')}
+      <text x="${W - right + 16}" y="10">Week</text>
+      ${names.filter(m => !ptOn.has(m)).map(line).join('')}${names.filter(m => ptOn.has(m)).map(line).join('')}
+      ${names.map(m => `<text class="${ptOn.has(m) ? 'on' : ''}" x="${W - right + 16}" y="${y(rankIn(last, m)) + 4}">${ptOn.has(m) ? '' : rankIn(last, m) + ' '}${m}</text>`).join('')}
+    </svg>`;
+  };
+  box.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { const m = b.dataset.m; ptOn.has(m) ? ptOn.delete(m) : ptOn.add(m); draw(); }));
+  box.querySelector('[data-all]').addEventListener('click', () => { ptOn = new Set(ptOn.size ? [] : names); draw(); });
+  let seen = -1;
+  new ResizeObserver(() => { if (plot.clientWidth !== seen) { seen = plot.clientWidth; draw(); } }).observe(plot);
+  draw();
 }
 
 function renderPower() {
@@ -1086,6 +1148,7 @@ async function init() {
   document.getElementById('bracketContent').innerHTML = bracketHTML();
   renderStandings();
   renderPower();
+  renderPowerTrend();
   renderCommentary();
   renderFunFacts();
   renderOdds();

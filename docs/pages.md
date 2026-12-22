@@ -71,6 +71,10 @@ renders it as `▲3`/`▼2`/`—`, and appends 🔥 for any swing bigger than +2
 exactly ±2 gets no emoji. Existing Week 1/2/3 `power_rankings.json` entries were recomputed to
 backfill the new field (Zogg's Week 1→2 jump was +6, the biggest swing so far).
 
+**Rank by Week chart (Dec 2026)**: `renderPowerTrend()` draws every published week above the ranking
+cards, so it picks up each new week when the rankings are published. The latest top four start
+highlighted and chips toggle teams.
+
 **Power rankings restyled as stacked bullet stats + strength-of-schedule rank added (later
 follow-up)**: per explicit request, the single `blurb` string (e.g. "2-0 actual (1.9 expected
 wins) · 141.9 PPG · last 2: 2.0-0.0, 141.9 PPG") was replaced with structured per-manager fields -
