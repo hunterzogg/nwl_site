@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T01:28:31.615Z",
+  "generated_at": "2026-12-22T14:38:51.916Z",
   "questions": [
     {
       "id": 36,
@@ -7058,7 +7058,7 @@
       "option_b": "Glaser",
       "points": 1,
       "lock_at": "2026-12-18T01:15:00.000Z",
-      "correct_option": null,
+      "correct_option": "a",
       "published": true,
       "tolerance": null,
       "closest_bonus": null,
@@ -7129,7 +7129,7 @@
       "option_b": "Prodahl",
       "points": 1,
       "lock_at": "2026-12-18T01:15:00.000Z",
-      "correct_option": null,
+      "correct_option": "a",
       "published": true,
       "tolerance": null,
       "closest_bonus": null,
@@ -7484,7 +7484,7 @@
       "option_b": "Conlin",
       "points": 1,
       "lock_at": "2026-12-18T01:15:00.000Z",
-      "correct_option": null,
+      "correct_option": "a",
       "published": true,
       "tolerance": null,
       "closest_bonus": null,
@@ -7555,7 +7555,7 @@
       "option_b": "Zogg",
       "points": 1,
       "lock_at": "2026-12-18T01:15:00.000Z",
-      "correct_option": null,
+      "correct_option": "b",
       "published": true,
       "tolerance": null,
       "closest_bonus": null,
@@ -8048,6 +8048,238 @@
           "choice": "Hagan"
         }
       ]
+    },
+    {
+      "id": 153,
+      "week": 16,
+      "season": 2026,
+      "type": "pick_manager",
+      "prompt": "Which manager scores the most total points in Week 16?",
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Projected highest as of Tuesday: Ainsworth 112.3, Conlin 111.7, Goetz 109.4, Stover 108.4."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 154,
+      "week": 16,
+      "season": 2026,
+      "type": "pick_manager",
+      "prompt": "Which manager scores the fewest total points in Week 16?",
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Projected lowest as of Tuesday: Larson 95.8, Prodahl 96.4, Palaia 96.5, Muenchow 98.5."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 155,
+      "week": 16,
+      "season": 2026,
+      "type": "this_or_that",
+      "prompt": "Game of the week: #1 Ainsworth is favored by 4.0 over #4 Stover in the semifinals, as of Tuesday. They split two games this year. Who wins?",
+      "option_a": "Ainsworth",
+      "option_b": "Stover",
+      "points": 1,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Line as of Tuesday. Stover leads the all-time series 10-9."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 156,
+      "week": 16,
+      "season": 2026,
+      "type": "this_or_that",
+      "prompt": "#3 Goetz is favored by 13.5 over #2 Larson in the other semifinal, the week's biggest spread, as of Tuesday. Does Goetz cover, winning by more than 13.5?",
+      "option_a": "Yes",
+      "option_b": "No",
+      "points": 1,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Line as of Tuesday. Larson won their Week 9 game 105.8-78.9."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 157,
+      "week": 16,
+      "season": 2026,
+      "type": "over_under",
+      "prompt": "How many teams score 100 or more in Week 16?",
+      "option_a": "Over 5.5",
+      "option_b": "Under 5.5",
+      "points": 1,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "label": "Teams at 100+ by week",
+        "values": [
+          7,
+          5,
+          7,
+          6,
+          6,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2,
+          7,
+          6
+        ]
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 158,
+      "week": 16,
+      "season": 2026,
+      "type": "over_under",
+      "prompt": "How many started Head Coaches win in Week 16?",
+      "option_a": "Over 7.5",
+      "option_b": "Under 7.5",
+      "points": 1,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "An average of 10 coaches counted each week. A coach on bye doesn't count, and neither did the two bye teams in Week 15.",
+        "label": "Started Head Coach wins by week",
+        "values": [
+          7,
+          8,
+          5,
+          7,
+          5,
+          5,
+          7,
+          7,
+          11,
+          7,
+          9,
+          8,
+          6,
+          8,
+          6
+        ]
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 159,
+      "week": 16,
+      "season": 2026,
+      "type": "over_under",
+      "prompt": "Christmas Eve, Texans at Eagles (8:15 p.m. ET): how many fantasy points does Nico Collins (Stover) score?",
+      "option_a": "Over 10.5",
+      "option_b": "Under 10.5",
+      "points": 1,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "ESPN projects Collins for 10.7 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 160,
+      "week": 16,
+      "season": 2026,
+      "type": "this_or_that",
+      "prompt": "Christmas Day, Packers at Bears (1:00 p.m. ET): who scores more fantasy points, Jordan Love (Ainsworth) or Caleb Williams (Muenchow)?",
+      "option_a": "Jordan Love",
+      "option_b": "Caleb Williams",
+      "points": 1,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "ESPN projects Williams for 19.7 and Love for 17.9 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
+      },
+      "pick_count": 0,
+      "locked": false
+    },
+    {
+      "id": 161,
+      "week": 16,
+      "season": 2026,
+      "type": "number_guess",
+      "prompt": "LONGSHOT (3 points): Guess the highest team score in Week 16.",
+      "option_a": null,
+      "option_b": null,
+      "points": 3,
+      "lock_at": "2026-12-25T01:15:00.000Z",
+      "correct_option": null,
+      "published": true,
+      "tolerance": "5",
+      "closest_bonus": 1,
+      "reference": {
+        "label": "Highest score by week",
+        "values": [
+          165.6,
+          138.9,
+          132.2,
+          138.8,
+          168.2,
+          114.6,
+          119.8,
+          143.3,
+          133.6,
+          163.7,
+          124.6,
+          148.7,
+          125.9,
+          151.9,
+          144.2
+        ]
+      },
+      "pick_count": 0,
+      "locked": false
     }
   ]
 }
