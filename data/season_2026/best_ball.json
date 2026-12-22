@@ -1,5 +1,5 @@
 {
-  "through": 14,
+  "through": 15,
   "slots": [
     0,
     2,
@@ -13,58 +13,58 @@
   ],
   "records": {
     "Goetz": {
-      "actual": "8-6",
-      "best_ball": "8-6",
-      "optimal_vs_actual": "10-4",
-      "bench_points_left": 117.0
+      "actual": "9-6",
+      "best_ball": "9-6",
+      "optimal_vs_actual": "11-4",
+      "bench_points_left": 122.8
     },
     "Stover": {
-      "actual": "9-5",
-      "best_ball": "9-5",
-      "optimal_vs_actual": "9-5",
-      "bench_points_left": 160.6
+      "actual": "10-5",
+      "best_ball": "10-5",
+      "optimal_vs_actual": "10-5",
+      "bench_points_left": 178.8
     },
     "Palaia": {
-      "actual": "6-8",
-      "best_ball": "5-9",
-      "optimal_vs_actual": "6-8",
-      "bench_points_left": 118.3
+      "actual": "7-8",
+      "best_ball": "6-9",
+      "optimal_vs_actual": "7-8",
+      "bench_points_left": 140.2
     },
     "Glaser": {
-      "actual": "9-5",
-      "best_ball": "8-6",
-      "optimal_vs_actual": "10-4",
-      "bench_points_left": 238.9
+      "actual": "9-6",
+      "best_ball": "8-7",
+      "optimal_vs_actual": "10-5",
+      "bench_points_left": 264.2
     },
     "Hagan": {
-      "actual": "6-8",
-      "best_ball": "6-8",
-      "optimal_vs_actual": "7-7",
-      "bench_points_left": 146.6
+      "actual": "6-9",
+      "best_ball": "6-9",
+      "optimal_vs_actual": "7-8",
+      "bench_points_left": 165.6
     },
     "Conlin": {
-      "actual": "4-10",
-      "best_ball": "4-10",
-      "optimal_vs_actual": "7-7",
-      "bench_points_left": 156.7
+      "actual": "4-11",
+      "best_ball": "4-11",
+      "optimal_vs_actual": "7-8",
+      "bench_points_left": 163.3
     },
     "Muenchow": {
-      "actual": "4-10",
-      "best_ball": "4-10",
-      "optimal_vs_actual": "5-9",
-      "bench_points_left": 231.2
+      "actual": "4-11",
+      "best_ball": "4-11",
+      "optimal_vs_actual": "5-10",
+      "bench_points_left": 243.9
     },
     "Pfaffinger": {
-      "actual": "4-10",
-      "best_ball": "7-7",
-      "optimal_vs_actual": "8-6",
+      "actual": "5-10",
+      "best_ball": "8-7",
+      "optimal_vs_actual": "9-6",
       "bench_points_left": 198.1
     },
     "Zogg": {
-      "actual": "5-9",
-      "best_ball": "6-8",
-      "optimal_vs_actual": "9-5",
-      "bench_points_left": 215.7
+      "actual": "6-9",
+      "best_ball": "7-8",
+      "optimal_vs_actual": "10-5",
+      "bench_points_left": 231.9
     },
     "Ainsworth": {
       "actual": "11-3",
@@ -79,10 +79,10 @@
       "bench_points_left": 210.3
     },
     "Prodahl": {
-      "actual": "7-7",
-      "best_ball": "8-6",
-      "optimal_vs_actual": "11-3",
-      "bench_points_left": 187.1
+      "actual": "7-8",
+      "best_ball": "8-7",
+      "optimal_vs_actual": "11-4",
+      "bench_points_left": 190.4
     }
   },
   "weeks": [
@@ -10202,6 +10202,623 @@
           "manager": "Larson",
           "player": "Tucker Kraft",
           "points": 6.7
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "games": [
+        {
+          "home": {
+            "manager": "Stover",
+            "actual": 114.54,
+            "optimal": 132.74,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Josh Allen",
+                "points": 32.54
+              },
+              {
+                "slot": 2,
+                "player": "Josh Jacobs",
+                "points": 17.0
+              },
+              {
+                "slot": 2,
+                "player": "Tony Pollard",
+                "points": 16.8
+              },
+              {
+                "slot": 4,
+                "player": "Chris Olave",
+                "points": 17.9
+              },
+              {
+                "slot": 4,
+                "player": "Treylon Burks",
+                "points": 11.9
+              },
+              {
+                "slot": 6,
+                "player": "Hunter Henry",
+                "points": 12.5
+              },
+              {
+                "slot": 19,
+                "player": "49ers Coach",
+                "points": 5.0
+              },
+              {
+                "slot": 5,
+                "player": "George Kittle",
+                "points": 11.8
+              },
+              {
+                "slot": 23,
+                "player": "Aaron Jones Sr.",
+                "points": 7.3
+              }
+            ]
+          },
+          "away": {
+            "manager": "Glaser",
+            "actual": 76.64,
+            "optimal": 101.94,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Bo Nix",
+                "points": 21.04
+              },
+              {
+                "slot": 2,
+                "player": "Chase Brown",
+                "points": 10.1
+              },
+              {
+                "slot": 2,
+                "player": "Bijan Robinson",
+                "points": 10.0
+              },
+              {
+                "slot": 4,
+                "player": "Jaxon Smith-Njigba",
+                "points": 15.0
+              },
+              {
+                "slot": 4,
+                "player": "Tre Tucker",
+                "points": 8.5
+              },
+              {
+                "slot": 6,
+                "player": "Dalton Kincaid",
+                "points": 1.1
+              },
+              {
+                "slot": 19,
+                "player": "Bills Coach",
+                "points": 5.0
+              },
+              {
+                "slot": 5,
+                "player": "Stefon Diggs",
+                "points": 9.9
+              },
+              {
+                "slot": 23,
+                "player": "Sean Tucker",
+                "points": 21.3
+              }
+            ]
+          }
+        },
+        {
+          "home": {
+            "manager": "Goetz",
+            "actual": 144.18,
+            "optimal": 149.98,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Kirk Cousins",
+                "points": 18.78
+              },
+              {
+                "slot": 2,
+                "player": "Jahmyr Gibbs",
+                "points": 28.7
+              },
+              {
+                "slot": 2,
+                "player": "Chuba Hubbard",
+                "points": 24.5
+              },
+              {
+                "slot": 4,
+                "player": "George Pickens",
+                "points": 11.5
+              },
+              {
+                "slot": 4,
+                "player": "Malik Nabers",
+                "points": 18.4
+              },
+              {
+                "slot": 6,
+                "player": "Harold Fannin Jr.",
+                "points": 14.9
+              },
+              {
+                "slot": 19,
+                "player": "Broncos Coach",
+                "points": 5.0
+              },
+              {
+                "slot": 5,
+                "player": "Luther Burden III",
+                "points": 18.2
+              },
+              {
+                "slot": 23,
+                "player": "Justice Hill",
+                "points": 10.0
+              }
+            ]
+          },
+          "away": {
+            "manager": "Prodahl",
+            "actual": 126.78,
+            "optimal": 130.08,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Joe Burrow",
+                "points": 16.18
+              },
+              {
+                "slot": 2,
+                "player": "Kyle Monangai",
+                "points": 12.4
+              },
+              {
+                "slot": 2,
+                "player": "Jonah Coleman",
+                "points": 16.2
+              },
+              {
+                "slot": 4,
+                "player": "Ja'Marr Chase",
+                "points": 22.6
+              },
+              {
+                "slot": 4,
+                "player": "Quentin Johnston",
+                "points": 9.2
+              },
+              {
+                "slot": 6,
+                "player": "Pat Freiermuth",
+                "points": 6.9
+              },
+              {
+                "slot": 19,
+                "player": "Seahawks Coach",
+                "points": 5.0
+              },
+              {
+                "slot": 5,
+                "player": "Khalil Shakir",
+                "points": 22.5
+              },
+              {
+                "slot": 23,
+                "player": "Braelon Allen",
+                "points": 19.1
+              }
+            ]
+          }
+        },
+        {
+          "home": {
+            "manager": "Palaia",
+            "actual": 105.18,
+            "optimal": 127.08,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Jared Goff",
+                "points": 6.58
+              },
+              {
+                "slot": 2,
+                "player": "Derrick Henry",
+                "points": 11.9
+              },
+              {
+                "slot": 2,
+                "player": "Tyrone Tracy Jr.",
+                "points": 12.6
+              },
+              {
+                "slot": 4,
+                "player": "Tee Higgins",
+                "points": 18.6
+              },
+              {
+                "slot": 4,
+                "player": "DJ Moore",
+                "points": 26.3
+              },
+              {
+                "slot": 6,
+                "player": "Brock Bowers",
+                "points": 15.5
+              },
+              {
+                "slot": 19,
+                "player": "Rams Coach",
+                "points": 5.0
+              },
+              {
+                "slot": 5,
+                "player": "Christian Watson",
+                "points": 14.6
+              },
+              {
+                "slot": 23,
+                "player": "Elic Ayomanor",
+                "points": 16.0
+              }
+            ]
+          },
+          "away": {
+            "manager": "Conlin",
+            "actual": 83.84,
+            "optimal": 90.44,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Dak Prescott",
+                "points": 28.04
+              },
+              {
+                "slot": 2,
+                "player": "James Cook III",
+                "points": 11.5
+              },
+              {
+                "slot": 2,
+                "player": "Ashton Jeanty",
+                "points": 20.5
+              },
+              {
+                "slot": 4,
+                "player": "Denzel Boston",
+                "points": 2.1
+              },
+              {
+                "slot": 4,
+                "player": "Jaylen Waddle",
+                "points": 8.9
+              },
+              {
+                "slot": 6,
+                "player": "Chig Okonkwo",
+                "points": 1.4
+              },
+              {
+                "slot": 19,
+                "player": "Buccaneers Coach",
+                "points": -5.0
+              },
+              {
+                "slot": 5,
+                "player": "Trey McBride",
+                "points": 10.1
+              },
+              {
+                "slot": 23,
+                "player": "Travis Etienne Jr.",
+                "points": 12.9
+              }
+            ]
+          }
+        },
+        {
+          "home": {
+            "manager": "Zogg",
+            "actual": 117.9,
+            "optimal": 134.06,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Cam Ward",
+                "points": 18.76
+              },
+              {
+                "slot": 2,
+                "player": "Cam Skattebo",
+                "points": 18.7
+              },
+              {
+                "slot": 2,
+                "player": "Blake Corum",
+                "points": 22.4
+              },
+              {
+                "slot": 4,
+                "player": "DeVonta Smith",
+                "points": 17.9
+              },
+              {
+                "slot": 4,
+                "player": "Rome Odunze",
+                "points": 12.7
+              },
+              {
+                "slot": 6,
+                "player": "Sam LaPorta",
+                "points": 3.8
+              },
+              {
+                "slot": 19,
+                "player": "Packers Coach",
+                "points": 5.0
+              },
+              {
+                "slot": 5,
+                "player": "Pat Bryant",
+                "points": 17.9
+              },
+              {
+                "slot": 23,
+                "player": "Harrison Wallace III",
+                "points": 16.9
+              }
+            ]
+          },
+          "away": {
+            "manager": "Hagan",
+            "actual": 93.88,
+            "optimal": 112.88,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Brock Purdy",
+                "points": 22.58
+              },
+              {
+                "slot": 2,
+                "player": "Christian McCaffrey",
+                "points": 24.7
+              },
+              {
+                "slot": 2,
+                "player": "Saquon Barkley",
+                "points": 6.6
+              },
+              {
+                "slot": 4,
+                "player": "Cooper Kupp",
+                "points": 13.6
+              },
+              {
+                "slot": 4,
+                "player": "DK Metcalf",
+                "points": 9.7
+              },
+              {
+                "slot": 6,
+                "player": "AJ Barner",
+                "points": 6.5
+              },
+              {
+                "slot": 19,
+                "player": "Steelers Coach",
+                "points": 0.0
+              },
+              {
+                "slot": 5,
+                "player": "Jordan Addison",
+                "points": 20.1
+              },
+              {
+                "slot": 23,
+                "player": "Kaelon Black",
+                "points": 9.1
+              }
+            ]
+          }
+        },
+        {
+          "home": {
+            "manager": "Pfaffinger",
+            "actual": 115.9,
+            "optimal": 115.9,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Bryce Young",
+                "points": 30.5
+              },
+              {
+                "slot": 2,
+                "player": "Bhayshul Tuten",
+                "points": 13.4
+              },
+              {
+                "slot": 2,
+                "player": "Raheim Sanders",
+                "points": 11.2
+              },
+              {
+                "slot": 4,
+                "player": "Jameson Williams",
+                "points": 10.8
+              },
+              {
+                "slot": 4,
+                "player": "KC Concepcion",
+                "points": 4.6
+              },
+              {
+                "slot": 6,
+                "player": "T.J. Hockenson",
+                "points": 12.2
+              },
+              {
+                "slot": 19,
+                "player": "Chiefs Coach",
+                "points": -5.0
+              },
+              {
+                "slot": 5,
+                "player": "Tetairoa McMillan",
+                "points": 31.6
+              },
+              {
+                "slot": 23,
+                "player": "Omarion Hampton",
+                "points": 6.6
+              }
+            ]
+          },
+          "away": {
+            "manager": "Muenchow",
+            "actual": 99.34,
+            "optimal": 112.04,
+            "optimal_lineup": [
+              {
+                "slot": 0,
+                "player": "Caleb Williams",
+                "points": 32.04
+              },
+              {
+                "slot": 2,
+                "player": "Kyren Williams",
+                "points": 12.4
+              },
+              {
+                "slot": 2,
+                "player": "J.K. Dobbins",
+                "points": 6.1
+              },
+              {
+                "slot": 4,
+                "player": "Mike Evans",
+                "points": 13.1
+              },
+              {
+                "slot": 4,
+                "player": "Garrett Wilson",
+                "points": 15.7
+              },
+              {
+                "slot": 6,
+                "player": "Tyler Warren",
+                "points": 8.5
+              },
+              {
+                "slot": 19,
+                "player": "Vikings Coach",
+                "points": -5.0
+              },
+              {
+                "slot": 5,
+                "player": "Justin Jefferson",
+                "points": 15.4
+              },
+              {
+                "slot": 23,
+                "player": "Marvin Harrison Jr.",
+                "points": 13.8
+              }
+            ]
+          }
+        }
+      ],
+      "zero_starters": [
+        {
+          "manager": "Stover",
+          "player": "Jakobi Meyers",
+          "points": 0.0
+        },
+        {
+          "manager": "Conlin",
+          "player": "Drake London",
+          "points": 0.0
+        }
+      ],
+      "hc_started": [
+        {
+          "manager": "Stover",
+          "coach": "49ers Coach",
+          "points": 5.0
+        },
+        {
+          "manager": "Glaser",
+          "coach": "Bills Coach",
+          "points": 5.0
+        },
+        {
+          "manager": "Goetz",
+          "coach": "Broncos Coach",
+          "points": 5.0
+        },
+        {
+          "manager": "Prodahl",
+          "coach": "Seahawks Coach",
+          "points": 5.0
+        },
+        {
+          "manager": "Palaia",
+          "coach": "Rams Coach",
+          "points": 5.0
+        },
+        {
+          "manager": "Conlin",
+          "coach": "Buccaneers Coach",
+          "points": -5.0
+        },
+        {
+          "manager": "Zogg",
+          "coach": "Packers Coach",
+          "points": 5.0
+        },
+        {
+          "manager": "Hagan",
+          "coach": "Steelers Coach",
+          "points": 0.0
+        },
+        {
+          "manager": "Pfaffinger",
+          "coach": "Chiefs Coach",
+          "points": -5.0
+        },
+        {
+          "manager": "Muenchow",
+          "coach": "Vikings Coach",
+          "points": -5.0
+        }
+      ],
+      "hc_bye": [],
+      "injured_starters": [
+        {
+          "manager": "Glaser",
+          "player": "Chase Brown",
+          "points": 10.100000000000001
+        },
+        {
+          "manager": "Palaia",
+          "player": "Deebo Samuel Sr.",
+          "points": 7.5
+        },
+        {
+          "manager": "Hagan",
+          "player": "Saquon Barkley",
+          "points": 6.6000000000000005
         }
       ]
     }
