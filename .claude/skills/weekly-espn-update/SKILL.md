@@ -299,7 +299,7 @@ had no winners. Re-measure if the season looks different.
 | Longshot (`number_guess` unless noted) | Spread | Window | Typical / best | Used |
 |---|---|---|---|---|
 | Combined score of the game of the week | SD 30 | ±11 | ~20% / ~30% | Week 8 (±5, too tight) |
-| The week's highest score | SD 14 | ±4.5 | ~19% / ~29% | |
+| The week's highest score | SD 14 | ±5 | ~20% / ~30% | Week 16 (±5) |
 | The week's lowest score | SD 10 | ±3 | ~20% / ~36% | |
 | The week's biggest margin of victory | SD 17 | ±5.5 | ~20% / ~32% | Week 10 (±4, too tight) |
 | League-wide total points for the week | SD 77 | ±25 | ~20% / ~27% | Week 11 (±25, widened from ±15) |

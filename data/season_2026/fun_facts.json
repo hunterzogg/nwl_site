@@ -1100,5 +1100,83 @@
         "wide": false
       }
     ]
+  },
+  {
+    "week": 16,
+    "published": true,
+    "facts": [
+      {
+        "label": "RECORD SHOOTOUT",
+        "headline": "{{num}} points — Goetz 144, Prodahl 127",
+        "num": "271",
+        "sub": "The highest-scoring first-round playoff game in league history, 29 points clear of the next one (Stover over Goetz in 2022).",
+        "tone": "hot",
+        "wide": true
+      },
+      {
+        "label": "WRONG WEEK, WRONG OPPONENT",
+        "headline": "{{num}} — Prodahl's losing score",
+        "num": "126.8",
+        "sub": "The most ever in a first-round loss. The old mark was Goetz's 111.4 in 2022. Prodahl outscored the other 10 teams and went home.",
+        "tone": "cold",
+        "wide": false
+      },
+      {
+        "label": "THE SWEEP",
+        "headline": "{{num}} of 5 — finale winners who won the playoff rematch",
+        "num": "1",
+        "sub": "Five pairs have closed the regular season against each other and met again a week later. Goetz is the first to win both. Zogg kept the trend alive by flipping his loss to Hagan.",
+        "tone": "green",
+        "wide": false
+      },
+      {
+        "label": "REST AND RUST",
+        "headline": "{{num}}-12 — bye teams in the semifinals",
+        "num": "12",
+        "sub": "Exactly .500 since 2014. The last #1 or #2 seed to win the title was Muenchow in 2025.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "PERFECT, FOR NOTHING",
+        "headline": "{{num}} perfect lineups — Pfaffinger",
+        "num": "4",
+        "sub": "His 115.9 was the most his roster could have scored, his 4th perfect lineup of 2026 and the most in the league. It came in a bye week for his side of the bracket.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "TOP TEN",
+        "headline": "{{num}}th-best regular season ever — Goetz",
+        "num": "10",
+        "sub": "Out of 166, adjusted for each year's scoring. He also owns #1 (2018), a team that finished 4th.",
+        "tone": "hot",
+        "wide": false
+      },
+      {
+        "label": "CAREER YEARS",
+        "headline": "{{num}} semifinalists with their best regular season ever",
+        "num": "2",
+        "sub": "Ainsworth (#23 all-time) passed his 2021 team by one spot. Stover (#41) passed his 2022 champions.",
+        "tone": "green",
+        "wide": false
+      },
+      {
+        "label": "TITLE-LESS",
+        "headline": "{{num}} seasons without a title — Ainsworth and Larson",
+        "num": "13",
+        "sub": "The top two seeds are both chasing their first. There's a 20% chance they meet in the final, which would guarantee a new champion.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "ALL SQUARE",
+        "headline": "{{num}}-11 — Glaser vs. Prodahl all-time",
+        "num": "11",
+        "sub": "They open the two-week 5th-place game dead even after 22 meetings.",
+        "tone": "",
+        "wide": false
+      }
+    ]
   }
 ]

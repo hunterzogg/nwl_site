@@ -1,195 +1,167 @@
 {
   "season": 2026,
-  "week": 15,
-  "lock_at": "2026-12-18T01:15:00.000Z",
-  "title": "Bracket Challenge",
+  "week": 16,
+  "lock_at": "2026-12-25T01:15:00.000Z",
+  "title": "Week 16",
   "questions": [
     {
-      "option_a": "Stover",
-      "option_b": "Glaser",
+      "type": "pick_manager",
+      "prompt": "Which manager scores the most total points in Week 16?",
+      "option_a": null,
+      "option_b": null,
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
-      "type": "this_or_that",
-      "prompt": "PLAYOFFS, Round 1 (1 pt): Stover (#4 seed) vs. Glaser (#5 seed). Who advances?",
       "reference": {
-        "note": "Projected as of Tuesday: Stover 109.8, Glaser 103.2."
+        "note": "Projected highest as of Tuesday: Ainsworth 112.3, Conlin 111.7, Goetz 109.4, Stover 108.4."
       }
     },
     {
-      "option_a": "Goetz",
-      "option_b": "Prodahl",
+      "type": "pick_manager",
+      "prompt": "Which manager scores the fewest total points in Week 16?",
+      "option_a": null,
+      "option_b": null,
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
+      "reference": {
+        "note": "Projected lowest as of Tuesday: Larson 95.8, Prodahl 96.4, Palaia 96.5, Muenchow 98.5."
+      }
+    },
+    {
       "type": "this_or_that",
-      "prompt": "PLAYOFFS, Round 1 (1 pt): Goetz (#3 seed) vs. Prodahl (#6 seed). Who advances?",
-      "reference": {
-        "note": "Projected as of Tuesday: Prodahl 115.6, Goetz 107.2."
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 2,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "prompt": "PLAYOFFS, Semifinal (2 pts): Who wins Ainsworth's semifinal? The #1 seed plays the lowest remaining seed in Week 16.",
-      "reference": {
-        "note": "Ainsworth (#1) and Larson (#2) have byes in Week 15. Pick Ainsworth or whoever you think he plays."
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 2,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "prompt": "PLAYOFFS, Semifinal (2 pts): Who wins Larson's semifinal? The #2 seed plays the other Round 1 winner in Week 16.",
-      "reference": {
-        "note": "Pick Larson or whoever you think he plays."
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 4,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "prompt": "PLAYOFFS, Championship (4 pts): Who wins the NWL championship in Week 17?",
-      "reference": {
-        "note": "Title odds from the site simulator: Ainsworth 33.5%, Goetz 20.1%, Larson 19.2%, Stover 12.3%, Glaser 8.6%, Prodahl 6.3%."
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 2,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "prompt": "PLAYOFFS, Championship (2 pts): Who finishes runner-up?",
-      "reference": {
-        "note": "The runner-up loses the championship game in Week 17."
-      }
-    },
-    {
-      "option_a": "Palaia",
-      "option_b": "Conlin",
+      "prompt": "Game of the week: #1 Ainsworth is favored by 4.0 over #4 Stover in the semifinals, as of Tuesday. They split two games this year. Who wins?",
+      "option_a": "Ainsworth",
+      "option_b": "Stover",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
-      "type": "this_or_that",
-      "prompt": "CONSOLATION, Round 1 (1 pt): Palaia (#7) vs. Conlin (#10). Who scores more? The loser advances; Pfaffinger (#11) and Muenchow (#12) have byes.",
       "reference": {
-        "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week."
+        "note": "Line as of Tuesday. Stover leads the all-time series 10-9."
       }
     },
     {
-      "option_a": "Hagan",
-      "option_b": "Zogg",
+      "type": "this_or_that",
+      "prompt": "#3 Goetz is favored by 13.5 over #2 Larson in the other semifinal, the week's biggest spread, as of Tuesday. Does Goetz cover, winning by more than 13.5?",
+      "option_a": "Yes",
+      "option_b": "No",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
+      "reference": {
+        "note": "Line as of Tuesday. Larson won their Week 9 game 105.8-78.9."
+      }
+    },
+    {
+      "type": "over_under",
+      "prompt": "How many teams score 100 or more in Week 16?",
+      "option_a": "Over 5.5",
+      "option_b": "Under 5.5",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "label": "Teams at 100+ by week",
+        "values": [
+          7,
+          5,
+          7,
+          6,
+          6,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2,
+          7,
+          6
+        ]
+      }
+    },
+    {
+      "type": "over_under",
+      "prompt": "How many started Head Coaches win in Week 16?",
+      "option_a": "Over 7.5",
+      "option_b": "Under 7.5",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "label": "Started Head Coach wins by week",
+        "values": [
+          7,
+          8,
+          5,
+          7,
+          5,
+          5,
+          7,
+          7,
+          11,
+          7,
+          9,
+          8,
+          6,
+          8,
+          6
+        ],
+        "note": "An average of 10 coaches counted each week. A coach on bye doesn't count, and neither did the two bye teams in Week 15."
+      }
+    },
+    {
+      "type": "over_under",
+      "prompt": "Christmas Eve, Texans at Eagles (8:15 p.m. ET): how many fantasy points does Nico Collins (Stover) score?",
+      "option_a": "Over 10.5",
+      "option_b": "Under 10.5",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "ESPN projects Collins for 10.7 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
+      }
+    },
+    {
       "type": "this_or_that",
-      "prompt": "CONSOLATION, Round 1 (1 pt): Hagan (#8) vs. Zogg (#9). Who scores more? The loser advances.",
-      "reference": {
-        "note": "Seeds 7-12 are the non-playoff teams ranked by record, then points for. Losers advance each week."
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 2,
+      "prompt": "Christmas Day, Packers at Bears (1:00 p.m. ET): who scores more fantasy points, Jordan Love (Ainsworth) or Caleb Williams (Muenchow)?",
+      "option_a": "Jordan Love",
+      "option_b": "Caleb Williams",
+      "points": 1,
       "tolerance": null,
       "closest_bonus": null,
-      "type": "pick_manager",
-      "prompt": "CONSOLATION, Round 2 (2 pts): Who wins Muenchow's game in Week 16? The #12 seed (bye) plays the lowest remaining seed from Round 1; the losers advance.",
       "reference": {
-        "note": "Pick Muenchow or whoever you think he plays."
+        "note": "ESPN projects Williams for 19.7 and Love for 17.9 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
       }
     },
     {
-      "option_a": null,
-      "option_b": null,
-      "points": 2,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "prompt": "CONSOLATION, Round 2 (2 pts): Who wins Pfaffinger's game in Week 16? The #11 seed (bye) plays the other Round 1 loser; the losers advance.",
-      "reference": {
-        "note": "Pick Pfaffinger or whoever you think he plays."
-      }
-    },
-    {
+      "type": "number_guess",
+      "prompt": "LONGSHOT (3 points): Guess the highest team score in Week 16.",
       "option_a": null,
       "option_b": null,
       "points": 3,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "prompt": "CONSOLATION, Final (3 pts): Who loses the final consolation game in Week 17 and finishes last?",
+      "tolerance": 5,
+      "closest_bonus": 1,
       "reference": {
-        "note": "The two Round 2 losers meet in Week 17; the loser of that game finishes last."
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 1,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "add_to_live": true,
-      "prompt": "PLACEMENT, 5th place (1 pt): The two playoff Round 1 losers play a two-week game, Weeks 16 and 17 combined. Who finishes 5th?",
-      "reference": {
-        "note": "Pick one of the two teams you have losing in Round 1. Highest combined score over Weeks 16-17 wins.",
-        "bracket": "po_5th"
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 1,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "add_to_live": true,
-      "prompt": "PLACEMENT, 7th place (1 pt): The two consolation teams knocked out in Round 1 (the higher scorers in #7 vs #10 and #8 vs #9) play a two-week game, Weeks 16 and 17 combined. Who finishes 7th?",
-      "reference": {
-        "note": "Pick one of the two teams you have scoring more in consolation Round 1. Highest combined score over Weeks 16-17 wins.",
-        "bracket": "co_7th"
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 1,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "add_to_live": true,
-      "prompt": "PLACEMENT, 3rd place (1 pt): The two semifinal losers play in Week 17. Who finishes 3rd?",
-      "reference": {
-        "note": "Pick one of the two teams you have losing in the semifinals.",
-        "bracket": "po_3rd"
-      }
-    },
-    {
-      "option_a": null,
-      "option_b": null,
-      "points": 1,
-      "tolerance": null,
-      "closest_bonus": null,
-      "type": "pick_manager",
-      "add_to_live": true,
-      "prompt": "PLACEMENT, 9th place (1 pt): The two consolation Round 2 teams that score more (out of the last-place game) play in Week 17. Who finishes 9th?",
-      "reference": {
-        "note": "Pick one of the two teams you have scoring more in consolation Round 2.",
-        "bracket": "co_9th"
+        "label": "Highest score by week",
+        "values": [
+          165.6,
+          138.9,
+          132.2,
+          138.8,
+          168.2,
+          114.6,
+          119.8,
+          143.3,
+          133.6,
+          163.7,
+          124.6,
+          148.7,
+          125.9,
+          151.9,
+          144.2
+        ]
       }
     }
   ]
