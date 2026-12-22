@@ -5694,8 +5694,604 @@
   },
   {
     "week": 16,
-    "published": false,
-    "title": "",
-    "body": ""
+    "published": true,
+    "title": "Goetz Wins a 271-Point Shootout, and the Byes Slept In",
+    "body": "Goetz beat Prodahl 144-127 in the highest-scoring first-round playoff game in league history. Jahmyr Gibbs (29), Chuba Hubbard (25) and Kirk Cousins (19) led the way. Stover had no such drama, beating Glaser 115-77 behind Josh Allen (33).\n\n{{visual:week15-scores}}\n\nProdahl's 127 was the second-best score of the week and would have beaten every team except the one he played. It's also the most points anyone has scored in a first-round loss, by 15.\n\n{{visual:shootouts}}\n\nNo bench move would have changed anything: all five losers would still have lost with their best possible lineup. The ugliest one was Glaser's, with Sean Tucker (21) sitting behind Jacory Croskey-Merritt (1).\n\n## The byes slept in\n\nAinsworth scored 93 and Larson scored 72, the lowest score of the week. Good week to be off. Teams on a bye are 12-12 in the semifinals, so the week of rest hasn't been worth much. Six earlier bye teams also had a bottom-four score that week. They went 3-3 in the semifinals, and two won the title (Glaser 2014, Prodahl 2015).\n\n## Where the 2026 teams rank all-time\n\nGoetz has the 10th-best regular season of the 166 in league history. Three of the nine teams above him won the title, and one that didn't was his own 2018 team, still #1 all-time. Ainsworth and Stover both just had the best regular season of their careers, and Stover's edges out his 2022 championship team (#46).\n\n{{visual:alltime-ranks}}\n\nLarson went 11-3 with the #74 team, helped by the 6th-fewest points against per game ever. Pfaffinger got the opposite: the 3rd-most points against ever, and a 4-10 record. Muenchow fell from #5 last year to #135.\n\n## The semifinals\n\nGoetz is a 13.5-point favorite over Larson, who beat him 106-79 in Week 9. Ainsworth and Stover split this year's two meetings and have never met in the playoffs. Neither Ainsworth nor Larson has won a title, and Goetz (2021) and Stover (2022) have one each.\n\n{{visual:semis}}\n\nGoetz takes over as the title favorite.\n\n{{visual:title-odds}}\n\n## The race to the bottom\n\nConlin and Hagan lost, so they advance. Hagan gets Muenchow, Conlin gets Pfaffinger, and the two losers play in Week 17 for last place. Muenchow is the defending champion and the favorite to finish last. It has happened before: Stover won it all in 2022 and finished 12th in 2023.\n\n{{visual:last-odds}}\n\n## Bracket Challenge: zero perfect brackets left\n\nAll 12 brackets are already busted. Nobody went 4-for-4 in Round 1.\n\nSix are still perfect on the playoff side: Goetz, Hagan, Palaia, Pfaffinger, Stover and Zogg. Only Ainsworth is perfect on the consolation side, and he missed both playoff games. That side fooled the room: 7 of 12 had Palaia losing to Conlin, and 7 of 12 had Zogg losing to Hagan.\n\nTen of the 12 champion picks are alive: six on Ainsworth, two on Goetz, and one each on Larson and Stover. Glaser and Prodahl picked themselves and are done.\n\n{{visual:pool}}\n\n## Week 16\n\nThe 5th- and 7th-place games are two-week totals, so this is only the first half for those four. Glaser and Prodahl are 11-11 all-time.\n\n{{visual:week16-lines}}",
+    "visuals": [
+      {
+        "id": "week15-scores",
+        "type": "bar",
+        "title": "Week 15 Scores",
+        "legend": [
+          {
+            "label": "Won",
+            "tone": ""
+          },
+          {
+            "label": "Lost",
+            "tone": "muted"
+          },
+          {
+            "label": "Bye",
+            "tone": "hot"
+          }
+        ],
+        "bars": [
+          {
+            "manager": "Goetz",
+            "value": 144.18,
+            "display": "144",
+            "tone": ""
+          },
+          {
+            "manager": "Prodahl",
+            "value": 126.78,
+            "display": "127",
+            "tone": "muted"
+          },
+          {
+            "manager": "Zogg",
+            "value": 117.9,
+            "display": "118",
+            "tone": ""
+          },
+          {
+            "manager": "Pfaffinger",
+            "value": 115.9,
+            "display": "116",
+            "tone": ""
+          },
+          {
+            "manager": "Stover",
+            "value": 114.54,
+            "display": "115",
+            "tone": ""
+          },
+          {
+            "manager": "Palaia",
+            "value": 105.18,
+            "display": "105",
+            "tone": ""
+          },
+          {
+            "manager": "Muenchow",
+            "value": 99.34,
+            "display": "99",
+            "tone": "muted"
+          },
+          {
+            "manager": "Hagan",
+            "value": 93.88,
+            "display": "94",
+            "tone": "muted"
+          },
+          {
+            "manager": "Ainsworth",
+            "value": 93.3,
+            "display": "93",
+            "tone": "hot"
+          },
+          {
+            "manager": "Conlin",
+            "value": 83.84,
+            "display": "84",
+            "tone": "muted"
+          },
+          {
+            "manager": "Glaser",
+            "value": 76.64,
+            "display": "77",
+            "tone": "muted"
+          },
+          {
+            "manager": "Larson",
+            "value": 72.46,
+            "display": "72",
+            "tone": "hot"
+          }
+        ]
+      },
+      {
+        "id": "shootouts",
+        "type": "table",
+        "title": "Highest-Scoring First-Round Games",
+        "columns": [
+          {
+            "key": "y",
+            "label": "Year",
+            "num": true
+          },
+          {
+            "key": "g",
+            "label": "Result"
+          },
+          {
+            "key": "t",
+            "label": "Total",
+            "num": true
+          }
+        ],
+        "rows": [
+          {
+            "y": 2026,
+            "g": "Goetz 144,<br>Prodahl 127",
+            "t": "271",
+            "_hl": true
+          },
+          {
+            "y": 2022,
+            "g": "Stover 130,<br>Goetz 111",
+            "t": "242"
+          },
+          {
+            "y": 2022,
+            "g": "Palaia 150,<br>Zogg 91",
+            "t": "240"
+          },
+          {
+            "y": 2024,
+            "g": "Palaia 132,<br>Hagan 101",
+            "t": "233"
+          }
+        ],
+        "note": "Playoff bracket only, 28 first-round games since 2013."
+      },
+      {
+        "id": "alltime-ranks",
+        "type": "table",
+        "title": "2026 Teams, Ranked All-Time",
+        "columns": [
+          {
+            "key": "r",
+            "label": "Rank",
+            "num": true
+          },
+          {
+            "key": "m",
+            "label": "Team",
+            "manager": true
+          },
+          {
+            "key": "p",
+            "label": "Adj. PPG",
+            "num": true
+          },
+          {
+            "key": "w",
+            "label": "Rec."
+          },
+          {
+            "key": "b",
+            "label": "Best"
+          }
+        ],
+        "rows": [
+          {
+            "r": "#10",
+            "m": "Goetz",
+            "p": "110.2",
+            "w": "8-6",
+            "b": "#1 '18",
+            "_hl": true
+          },
+          {
+            "r": "#23",
+            "m": "Ainsworth",
+            "p": "107.4",
+            "w": "11-3",
+            "b": "2026",
+            "_hl": true
+          },
+          {
+            "r": "#41",
+            "m": "Stover",
+            "p": "104.4",
+            "w": "9-5",
+            "b": "2026",
+            "_hl": true
+          },
+          {
+            "r": "#56",
+            "m": "Glaser",
+            "p": "101.3",
+            "w": "9-5",
+            "b": "#9 '22",
+            "_hl": false
+          },
+          {
+            "r": "#74",
+            "m": "Larson",
+            "p": "98.8",
+            "w": "11-3",
+            "b": "#48 '20",
+            "_hl": false
+          },
+          {
+            "r": "#78",
+            "m": "Prodahl",
+            "p": "97.9",
+            "w": "7-7",
+            "b": "#3 '15",
+            "_hl": false
+          },
+          {
+            "r": "#104",
+            "m": "Palaia",
+            "p": "95.7",
+            "w": "6-8",
+            "b": "#8 '22",
+            "_hl": false
+          },
+          {
+            "r": "#107",
+            "m": "Hagan",
+            "p": "95.0",
+            "w": "6-8",
+            "b": "#47 '25",
+            "_hl": false
+          },
+          {
+            "r": "#118",
+            "m": "Conlin",
+            "p": "93.6",
+            "w": "4-10",
+            "b": "#13 '13",
+            "_hl": false
+          },
+          {
+            "r": "#127",
+            "m": "Pfaffinger",
+            "p": "90.8",
+            "w": "4-10",
+            "b": "#36 '14",
+            "_hl": false
+          },
+          {
+            "r": "#135",
+            "m": "Muenchow",
+            "p": "90.1",
+            "w": "4-10",
+            "b": "#2 '23",
+            "_hl": false
+          },
+          {
+            "r": "#136",
+            "m": "Zogg",
+            "p": "90.1",
+            "w": "5-9",
+            "b": "#11 '24",
+            "_hl": false
+          }
+        ],
+        "note": "Regular season only, out of 166 team-seasons since 2013. Points per game adjusted for each year's scoring, the same method as the Team Rankings page. Best = his highest-ranked season."
+      },
+      {
+        "id": "semis",
+        "type": "table",
+        "title": "The Semifinals",
+        "columns": [
+          {
+            "key": "m",
+            "label": "Team",
+            "manager": true
+          },
+          {
+            "key": "s",
+            "label": "Seed"
+          },
+          {
+            "key": "w",
+            "label": "Wins",
+            "num": true
+          },
+          {
+            "key": "h",
+            "label": "Series"
+          },
+          {
+            "key": "y",
+            "label": "2026"
+          }
+        ],
+        "rows": [
+          {
+            "m": "Ainsworth",
+            "s": "#1",
+            "w": "54%",
+            "h": "9",
+            "y": "1-1"
+          },
+          {
+            "m": "Stover",
+            "s": "#4",
+            "w": "46%",
+            "h": "10",
+            "y": "1-1"
+          },
+          {
+            "m": "Goetz",
+            "s": "#3",
+            "w": "63%",
+            "h": "14",
+            "y": "0-1",
+            "_hl": true
+          },
+          {
+            "m": "Larson",
+            "s": "#2",
+            "w": "37%",
+            "h": "10",
+            "y": "1-0"
+          }
+        ],
+        "note": "Wins = odds from the site simulator, 200,000 runs. Series = all-time wins against this opponent."
+      },
+      {
+        "id": "title-odds",
+        "type": "bar",
+        "title": "Championship Odds",
+        "bars": [
+          {
+            "manager": "Goetz",
+            "label": "was 20.1%",
+            "value": 34.1,
+            "display": "34.1%"
+          },
+          {
+            "manager": "Ainsworth",
+            "label": "was 33.5%",
+            "value": 28.2,
+            "display": "28.2%"
+          },
+          {
+            "manager": "Stover",
+            "label": "was 12.3%",
+            "value": 22.0,
+            "display": "22.0%"
+          },
+          {
+            "manager": "Larson",
+            "label": "was 19.2%",
+            "value": 15.7,
+            "display": "15.7%"
+          }
+        ]
+      },
+      {
+        "id": "last-odds",
+        "type": "bar",
+        "title": "Odds of Finishing Last",
+        "bars": [
+          {
+            "manager": "Muenchow",
+            "value": 33.2,
+            "display": "33.2%"
+          },
+          {
+            "manager": "Pfaffinger",
+            "value": 25.7,
+            "display": "25.7%"
+          },
+          {
+            "manager": "Conlin",
+            "value": 20.8,
+            "display": "20.8%"
+          },
+          {
+            "manager": "Hagan",
+            "value": 20.2,
+            "display": "20.2%"
+          }
+        ]
+      },
+      {
+        "id": "pool",
+        "type": "table",
+        "title": "Bracket Challenge After Round 1",
+        "columns": [
+          {
+            "key": "m",
+            "label": "Manager",
+            "manager": true
+          },
+          {
+            "key": "p",
+            "label": "Pts",
+            "num": true
+          },
+          {
+            "key": "po",
+            "label": "Playoffs"
+          },
+          {
+            "key": "co",
+            "label": "Consol."
+          },
+          {
+            "key": "x",
+            "label": "Max",
+            "num": true
+          }
+        ],
+        "rows": [
+          {
+            "m": "Stover",
+            "p": 3,
+            "x": 23,
+            "po": "2 of 2",
+            "co": "1 of 2",
+            "_em": [
+              "po"
+            ]
+          },
+          {
+            "m": "Palaia",
+            "p": 3,
+            "x": 22,
+            "po": "2 of 2",
+            "co": "1 of 2",
+            "_em": [
+              "po"
+            ]
+          },
+          {
+            "m": "Hagan",
+            "p": 3,
+            "x": 20,
+            "po": "2 of 2",
+            "co": "1 of 2",
+            "_em": [
+              "po"
+            ]
+          },
+          {
+            "m": "Pfaffinger",
+            "p": 3,
+            "x": 20,
+            "po": "2 of 2",
+            "co": "1 of 2",
+            "_em": [
+              "po"
+            ]
+          },
+          {
+            "m": "Zogg",
+            "p": 3,
+            "x": 18,
+            "po": "2 of 2",
+            "co": "1 of 2",
+            "_em": [
+              "po"
+            ]
+          },
+          {
+            "m": "Goetz",
+            "p": 3,
+            "x": 15,
+            "po": "2 of 2",
+            "co": "1 of 2",
+            "_em": [
+              "po"
+            ]
+          },
+          {
+            "m": "Ainsworth",
+            "p": 2,
+            "x": 21,
+            "po": "0 of 2",
+            "co": "2 of 2",
+            "_em": [
+              "co"
+            ]
+          },
+          {
+            "m": "Larson",
+            "p": 2,
+            "x": 17,
+            "po": "1 of 2",
+            "co": "1 of 2",
+            "_em": []
+          },
+          {
+            "m": "Conlin",
+            "p": 2,
+            "x": 13,
+            "po": "1 of 2",
+            "co": "1 of 2",
+            "_em": []
+          },
+          {
+            "m": "Glaser",
+            "p": 1,
+            "x": 12,
+            "po": "1 of 2",
+            "co": "0 of 2",
+            "_em": []
+          },
+          {
+            "m": "Muenchow",
+            "p": 1,
+            "x": 12,
+            "po": "1 of 2",
+            "co": "0 of 2",
+            "_em": []
+          },
+          {
+            "m": "Prodahl",
+            "p": 0,
+            "x": 8,
+            "po": "0 of 2",
+            "co": "0 of 2",
+            "_em": []
+          }
+        ],
+        "note": "4 of 25 points are settled. Max = points now plus every pick still alive."
+      },
+      {
+        "id": "week16-lines",
+        "type": "table",
+        "title": "Week 16 Lines (as of Tuesday)",
+        "columns": [
+          {
+            "key": "g",
+            "label": "Game"
+          },
+          {
+            "key": "f",
+            "label": "Favorite",
+            "manager": true
+          },
+          {
+            "key": "l",
+            "label": "Line",
+            "num": true
+          },
+          {
+            "key": "s",
+            "label": "For"
+          }
+        ],
+        "rows": [
+          {
+            "g": "Ainsworth vs.<br>Stover",
+            "f": "Ainsworth",
+            "l": "4.0",
+            "s": "Semi",
+            "_hl": true
+          },
+          {
+            "g": "Larson vs.<br>Goetz",
+            "f": "Goetz",
+            "l": "13.5",
+            "s": "Semi",
+            "_hl": true
+          },
+          {
+            "g": "Glaser vs.<br>Prodahl",
+            "f": "Glaser",
+            "l": "9.5",
+            "s": "5th, gm 1"
+          },
+          {
+            "g": "Palaia vs.<br>Zogg",
+            "f": "Zogg",
+            "l": "4.0",
+            "s": "7th, gm 1"
+          },
+          {
+            "g": "Conlin vs.<br>Pfaffinger",
+            "f": "Conlin",
+            "l": "12.0",
+            "s": "Consol."
+          },
+          {
+            "g": "Hagan vs.<br>Muenchow",
+            "f": "Hagan",
+            "l": "1.5",
+            "s": "Consol."
+          }
+        ]
+      }
+    ]
   }
 ]
