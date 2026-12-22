@@ -5843,7 +5843,12 @@
         "columns": [
           {
             "key": "r",
-            "label": "Rank",
+            "label": "PF",
+            "num": true
+          },
+          {
+            "key": "pa",
+            "label": "PA",
             "num": true
           },
           {
@@ -5853,12 +5858,12 @@
           },
           {
             "key": "p",
-            "label": "Adj. PPG",
+            "label": "PPG",
             "num": true
           },
           {
             "key": "w",
-            "label": "Rec."
+            "label": "W-L"
           },
           {
             "key": "b",
@@ -5872,7 +5877,8 @@
             "p": "110.2",
             "w": "8-6",
             "b": "#1 '18",
-            "_hl": true
+            "_hl": true,
+            "pa": "#15"
           },
           {
             "r": "#23",
@@ -5880,7 +5886,8 @@
             "p": "107.4",
             "w": "11-3",
             "b": "2026",
-            "_hl": true
+            "_hl": true,
+            "pa": "#149"
           },
           {
             "r": "#41",
@@ -5888,7 +5895,8 @@
             "p": "104.4",
             "w": "9-5",
             "b": "2026",
-            "_hl": true
+            "_hl": true,
+            "pa": "#120"
           },
           {
             "r": "#56",
@@ -5896,7 +5904,8 @@
             "p": "101.3",
             "w": "9-5",
             "b": "#9 '22",
-            "_hl": false
+            "_hl": false,
+            "pa": "#105"
           },
           {
             "r": "#74",
@@ -5904,7 +5913,8 @@
             "p": "98.8",
             "w": "11-3",
             "b": "#48 '20",
-            "_hl": false
+            "_hl": false,
+            "pa": "#161"
           },
           {
             "r": "#78",
@@ -5912,7 +5922,8 @@
             "p": "97.9",
             "w": "7-7",
             "b": "#3 '15",
-            "_hl": false
+            "_hl": false,
+            "pa": "#104"
           },
           {
             "r": "#104",
@@ -5920,7 +5931,8 @@
             "p": "95.7",
             "w": "6-8",
             "b": "#8 '22",
-            "_hl": false
+            "_hl": false,
+            "pa": "#63"
           },
           {
             "r": "#107",
@@ -5928,7 +5940,8 @@
             "p": "95.0",
             "w": "6-8",
             "b": "#47 '25",
-            "_hl": false
+            "_hl": false,
+            "pa": "#102"
           },
           {
             "r": "#118",
@@ -5936,7 +5949,8 @@
             "p": "93.6",
             "w": "4-10",
             "b": "#13 '13",
-            "_hl": false
+            "_hl": false,
+            "pa": "#111"
           },
           {
             "r": "#127",
@@ -5944,7 +5958,8 @@
             "p": "90.8",
             "w": "4-10",
             "b": "#36 '14",
-            "_hl": false
+            "_hl": false,
+            "pa": "#3"
           },
           {
             "r": "#135",
@@ -5952,7 +5967,8 @@
             "p": "90.1",
             "w": "4-10",
             "b": "#2 '23",
-            "_hl": false
+            "_hl": false,
+            "pa": "#23"
           },
           {
             "r": "#136",
@@ -5960,10 +5976,11 @@
             "p": "90.1",
             "w": "5-9",
             "b": "#11 '24",
-            "_hl": false
+            "_hl": false,
+            "pa": "#86"
           }
         ],
-        "note": "Regular season only, out of 166 team-seasons since 2013. Points per game adjusted for each year's scoring, the same method as the Team Rankings page. Best = his highest-ranked season."
+        "note": "Regular season only, out of 166 team-seasons since 2013, adjusted for each year's scoring like the Team Rankings page. PF = points scored rank. PA = points against rank, where #1 had the most scored on him. Best = his highest PF rank."
       },
       {
         "id": "semis",
