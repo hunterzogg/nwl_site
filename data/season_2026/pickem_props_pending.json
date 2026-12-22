@@ -125,14 +125,14 @@
     },
     {
       "type": "this_or_that",
-      "prompt": "Christmas Day, Bills at Broncos (4:30 p.m. ET): who scores more fantasy points, Josh Allen (Stover) or Bo Nix (Glaser)?",
-      "option_a": "Josh Allen",
-      "option_b": "Bo Nix",
+      "prompt": "Christmas Day, Packers at Bears (1:00 p.m. ET): who scores more fantasy points, Jordan Love (Ainsworth) or Caleb Williams (Muenchow)?",
+      "option_a": "Jordan Love",
+      "option_b": "Caleb Williams",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "ESPN projects Allen for 20.8 and Nix for 17.1 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
+        "note": "ESPN projects Williams for 19.7 and Love for 17.9 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
       }
     },
     {
