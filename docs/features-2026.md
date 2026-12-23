@@ -865,7 +865,8 @@ trade offers; generated outside the repo, not refreshed by the Action).
 `assets/js/schedule_swap.js` computes and draws every manager's record with each other manager's schedule (the
 weeks a schedule's owner played that team, the team plays the league median instead: a win if he beat that week's
 median score, per Hunter Nov 19; ties count half). It's used by the 2026 Schedule Swap page
-(`pages/schedule-swap-2026.html?through=N`, the Week 11 commentary sub-tab) and by the Hall of Fame Seasons tab,
+(`pages/schedule-swap-2026.html`: `?through=10` is the Week 11 commentary sub-tab; without `through` it's the final
+regular-season version with findings cards, the Week 16 sub-tab) and by the Hall of Fame Seasons tab,
 which shows a Schedule swap section for every past season's regular season, with findings cards (best and worst
 possible schedule, luckiest and unluckiest, hardest and easiest schedule). A League median row plays a team that scores
 the week's median score on every schedule (a neutral difficulty check). Nothing is precomputed; both read the

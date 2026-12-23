@@ -404,7 +404,7 @@ function buildSeason() {
 }
 
 /* Schedule swap for a past season (regular season only): every manager's record with each other manager's schedule.
-   Shared grid and math in assets/js/schedule_swap.js; the 2026 version is the Week 11 commentary sub-tab. */
+   Shared grid and math in assets/js/schedule_swap.js; the 2026 version is pages/schedule-swap-2026.html, a commentary sub-tab. */
 function scheduleSwapSection(season, sm, regWeeks) {
   if (typeof ScheduleSwap === 'undefined') return '';
   const reg = new Set(regWeeks);
