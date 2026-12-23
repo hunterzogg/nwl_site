@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="../assets/css/style.css?v=19">
 <style>
 /* Schedule swap: every manager's record if he'd had each other manager's schedule. Computed in the browser from
-   data/season_2026/matchups.json. ?through=N fixes the cutoff week (commentary snapshots use it); otherwise it uses
-   the last fully played week. ?embed=1 hides the nav, header and footer for the Commentary sub-tab. */
+   data/season_2026/matchups.json, regular season only. ?through=N fixes the cutoff week (commentary snapshots use it);
+   otherwise it uses the last fully played regular-season week, and once that's the final one it shows the findings
+   cards too, like the Hall of Fame's past seasons. ?embed=1 hides the nav, header and footer for the Commentary sub-tab. */
 .ss-back{display:inline-block;margin-bottom:10px;font-family:var(--font-mono);font-size:.78rem;color:var(--live-bright);text-decoration:none}
 .ss-back:hover{text-decoration:underline}
 html.embed,html.embed body{background:transparent}
@@ -43,15 +44,17 @@ html.embed .container{padding:0!important;max-width:none}
 (async () => {
   const embedded = document.documentElement.classList.contains('embed');
   if (!embedded) renderNav('2026 hub');
-  const [managers, weeks] = await Promise.all([getManagers(), loadData('season_2026/matchups')]);
-  const done = weeks.filter(w => w.games.length && w.games.every(g => g.winner !== 'UNDECIDED')).map(w => w.week);
+  const [managers, weeks, sched] = await Promise.all([getManagers(), loadData('season_2026/matchups'), loadData('season_2026/schedule')]);
+  const lastReg = sched.regular_season_weeks;
+  const done = weeks.filter(w => w.week <= lastReg && w.games.length && w.games.every(g => g.winner !== 'UNDECIDED')).map(w => w.week);
   const through = Number(new URLSearchParams(location.search).get('through')) || Math.max(...done);
+  const final = through >= lastReg && done.includes(lastReg);
   const games = weeks.filter(w => w.week <= through && done.includes(w.week)).flatMap(w => w.games.map(g =>
     ({ week: w.week, a: g.home_manager, b: g.away_manager, sa: g.home_score, sb: g.away_score })));
   const R = ScheduleSwap.compute(games);
   document.getElementById('ssRoot').innerHTML = `
-    <p class="ss-intro">Through Week ${through}. Each row is a team's real weekly scores; each column is whose schedule he plays. The highlighted diagonal is his real record.</p>
-    <section>${ScheduleSwap.html(managers, R, { luckBars: true })}</section>`;
+    <p class="ss-intro">${final ? `Final: the full regular season, Weeks 1–${lastReg}.` : `Through Week ${through}.`} Each row is a team's real weekly scores; each column is whose schedule he plays. The highlighted diagonal is his real record.</p>
+    <section>${ScheduleSwap.html(managers, R, { findings: final, luckBars: true })}</section>`;
   if (embedded && parent !== window) {
     const box = document.querySelector('.container');
     const send = () => parent.postMessage({ nwlEmbedHeight: box.getBoundingClientRect().bottom + scrollY }, location.origin);
