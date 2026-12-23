@@ -7,9 +7,10 @@
 // beat that week's median score, a loss if not (per Hunter, Nov 19 2026). So every swapped record covers the same
 // games as the real one. Ties (2013-14) count as half a win.
 (function () {
+  // overflow:visible on the grid undoes style.css's table{overflow:hidden}, which would stop the first column sticking
   const CSS = `
 .ss-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.ss-grid{border-collapse:separate;border-spacing:0;font-family:var(--font-mono);font-size:.78rem;font-variant-numeric:tabular-nums;width:100%}
+.ss-grid{overflow:visible;border-collapse:separate;border-spacing:0;font-family:var(--font-mono);font-size:.78rem;font-variant-numeric:tabular-nums;width:100%}
 .ss-grid th,.ss-grid td{padding:7px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
 .ss-grid thead th{font-weight:600;color:var(--text-muted);font-size:.68rem;letter-spacing:.04em;vertical-align:bottom;background:var(--surface)}
 .ss-grid thead th .dot{display:block;width:8px;height:8px;border-radius:50%;margin:0 auto 4px}
