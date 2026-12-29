@@ -1,89 +1,72 @@
 {
   "season": 2026,
-  "week": 16,
-  "lock_at": "2026-12-25T01:15:00.000Z",
-  "title": "Week 16",
+  "week": 17,
+  "lock_at": "2027-01-01T01:15:00.000Z",
+  "title": "Week 17",
   "questions": [
     {
-      "type": "pick_manager",
-      "prompt": "Which manager scores the most total points in Week 16?",
-      "option_a": null,
-      "option_b": null,
-      "points": 1,
-      "tolerance": null,
-      "closest_bonus": null,
-      "reference": {
-        "note": "Projected highest as of Tuesday: Ainsworth 112.3, Conlin 111.7, Goetz 109.4, Stover 108.4."
-      }
-    },
-    {
-      "type": "pick_manager",
-      "prompt": "Which manager scores the fewest total points in Week 16?",
-      "option_a": null,
-      "option_b": null,
-      "points": 1,
-      "tolerance": null,
-      "closest_bonus": null,
-      "reference": {
-        "note": "Projected lowest as of Tuesday: Larson 95.8, Prodahl 96.4, Palaia 96.5, Muenchow 98.5."
-      }
-    },
-    {
       "type": "this_or_that",
-      "prompt": "Game of the week: #1 Ainsworth is favored by 4.0 over #4 Stover in the semifinals, as of Tuesday. They split two games this year. Who wins?",
+      "prompt": "The championship: #1 Ainsworth is favored by 5.5 over #3 Goetz, as of Tuesday. Who wins the title?",
       "option_a": "Ainsworth",
-      "option_b": "Stover",
+      "option_b": "Goetz",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Line as of Tuesday. Stover leads the all-time series 10-9."
+        "note": "Line as of Tuesday. Goetz leads the all-time series 13-6 and won in Week 10, 163.7-93.0."
+      }
+    },
+    {
+      "type": "over_under",
+      "prompt": "How many points is the championship decided by?",
+      "option_a": "Over 20.5",
+      "option_b": "Under 20.5",
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Last four finals: 8.6 (2022), 31.4 (2023), 4.2 (2024), 29.4 (2025)."
       }
     },
     {
       "type": "this_or_that",
-      "prompt": "#3 Goetz is favored by 13.5 over #2 Larson in the other semifinal, the week's biggest spread, as of Tuesday. Does Goetz cover, winning by more than 13.5?",
-      "option_a": "Yes",
-      "option_b": "No",
+      "prompt": "The 12th-place game: Hagan is favored by 8.5 over Pfaffinger, as of Tuesday. Who loses and finishes last?",
+      "option_a": "Hagan",
+      "option_b": "Pfaffinger",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "Line as of Tuesday. Larson won their Week 9 game 105.8-78.9."
+        "note": "Line as of Tuesday. Pfaffinger leads the all-time series 11-6. Hagan won in Week 2, 105.1-70.9."
       }
     },
     {
-      "type": "over_under",
-      "prompt": "How many teams score 100 or more in Week 16?",
-      "option_a": "Over 5.5",
-      "option_b": "Under 5.5",
+      "type": "pick_manager",
+      "prompt": "Which manager scores the most total points in Week 17?",
+      "option_a": null,
+      "option_b": null,
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "label": "Teams at 100+ by week",
-        "values": [
-          7,
-          5,
-          7,
-          6,
-          6,
-          3,
-          5,
-          5,
-          5,
-          5,
-          5,
-          5,
-          2,
-          7,
-          6
-        ]
+        "note": "Projected highest as of Tuesday: Ainsworth 119.5, Goetz 113.9, Stover 108.2, Conlin 105.7."
+      }
+    },
+    {
+      "type": "pick_manager",
+      "prompt": "Which manager scores the fewest total points in Week 17?",
+      "option_a": null,
+      "option_b": null,
+      "points": 1,
+      "tolerance": null,
+      "closest_bonus": null,
+      "reference": {
+        "note": "Projected lowest as of Tuesday: Prodahl 93.0, Muenchow 93.2, Pfaffinger 94.3, Palaia 96.5."
       }
     },
     {
       "type": "over_under",
-      "prompt": "How many started Head Coaches win in Week 16?",
+      "prompt": "How many started Head Coaches win in Week 17?",
       "option_a": "Over 7.5",
       "option_b": "Under 7.5",
       "points": 1,
@@ -106,62 +89,46 @@
           8,
           6,
           8,
-          6
+          6,
+          8
         ],
-        "note": "An average of 10 coaches counted each week. A coach on bye doesn't count, and neither did the two bye teams in Week 15."
+        "note": "An empty Head Coach slot doesn't count as a win."
       }
     },
     {
       "type": "over_under",
-      "prompt": "Christmas Eve, Texans at Eagles (8:15 p.m. ET): how many fantasy points does Nico Collins (Stover) score?",
-      "option_a": "Over 10.5",
-      "option_b": "Under 10.5",
+      "prompt": "New Year's Eve, Ravens at Bengals (8:15 p.m. ET): how many fantasy points does Zay Flowers (Ainsworth) score?",
+      "option_a": "Over 12.5",
+      "option_b": "Under 12.5",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "ESPN projects Collins for 10.7 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
+        "note": "ESPN projects Flowers for 12.1 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
       }
     },
     {
       "type": "this_or_that",
-      "prompt": "Christmas Day, Packers at Bears (1:00 p.m. ET): who scores more fantasy points, Jordan Love (Ainsworth) or Caleb Williams (Muenchow)?",
-      "option_a": "Jordan Love",
-      "option_b": "Caleb Williams",
+      "prompt": "Lions at Bears for the NFC North: who scores more fantasy points, Jahmyr Gibbs (Goetz) or D'Andre Swift (Ainsworth)?",
+      "option_a": "Jahmyr Gibbs",
+      "option_b": "D'Andre Swift",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "ESPN projects Williams for 19.7 and Love for 17.9 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
+        "note": "ESPN projects Gibbs for 22.4 and Swift for 17.9 as of Tuesday. Gibbs bruised his hip Monday and says he'll play. Bench or start doesn't matter, and 0 counts if a player doesn't play."
       }
     },
     {
       "type": "number_guess",
-      "prompt": "LONGSHOT (3 points): Guess the highest team score in Week 16.",
+      "prompt": "LONGSHOT (3 points): Guess the winning score in the championship game.",
       "option_a": null,
       "option_b": null,
       "points": 3,
-      "tolerance": 5,
+      "tolerance": 7,
       "closest_bonus": 1,
       "reference": {
-        "label": "Highest score by week",
-        "values": [
-          165.6,
-          138.9,
-          132.2,
-          138.8,
-          168.2,
-          114.6,
-          119.8,
-          143.3,
-          133.6,
-          163.7,
-          124.6,
-          148.7,
-          125.9,
-          151.9,
-          144.2
-        ]
+        "note": "Winning scores in the last four finals: 102.3 (2022), 136.4 (2023), 105.4 (2024), 116.3 (2025)."
       }
     }
   ]

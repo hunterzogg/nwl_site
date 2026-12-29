@@ -23,6 +23,12 @@ const NWL_REC = (() => {
       const hw = x.winner !== 'AWAY';
       g.push({ season: SEASON, week: x.week, winner: hw ? x.home : x.away, loser: hw ? x.away : x.home, ws: hw ? x.home_score : x.away_score, ls: hw ? x.away_score : x.home_score, tie: x.winner === 'TIE' });
     });
+    // Postseason games come from matchups.json (schedule.json only holds the regular season). Byes have no away team.
+    const reg = d.schedule ? d.schedule.regular_season_weeks : 14;
+    (d.live || []).filter(w => w.week > reg).forEach(w => w.games.filter(x => x.away_manager && x.home_manager && ['HOME', 'AWAY', 'TIE'].includes(x.winner)).forEach(x => {
+      const hw = x.winner !== 'AWAY';
+      g.push({ season: SEASON, week: w.week, winner: hw ? x.home_manager : x.away_manager, loser: hw ? x.away_manager : x.home_manager, ws: hw ? x.home_score : x.away_score, ls: hw ? x.away_score : x.home_score, tie: x.winner === 'TIE' });
+    }));
     return g.sort((a, b) => a.season - b.season || a.week - b.week);
   }
 
@@ -81,9 +87,9 @@ const NWL_REC = (() => {
       const left = reg - mine.length, apPct = ap[t] && ap[t].n ? ap[t].w / ap[t].n : w / mine.length;
       const projW = Math.round(w + left * apPct), projL = Math.round(l + left * (1 - apPct));
       // grp + tpl let teams in the same spot share one sentence ("Ainsworth and Glaser are both 4-1...")
-      if (winsRows[0] && projW >= winsRows[0].w - 1) items.push({ m: t, score: 50 + w, grp: `w|${w}-${l}|${projW}`,
+      if (left > 0 && winsRows[0] && projW >= winsRows[0].w - 1) items.push({ m: t, score: 50 + w, grp: `w|${w}-${l}|${projW}`,
         tpl: (ws, many) => `${ws} ${many ? 'are both' : 'is'} ${w}-${l} and ${many ? 'project' : 'projects'} to <b>${projW} wins</b> on ${many ? 'their' : 'his'} scoring so far (regular-season record: ${winsRows[0].w}, ${holders(winsRows, 'w')}).` });
-      if (mostLosses[0] && projL >= mostLosses[0].l - 1) items.push({ m: t, score: 50 + l, grp: `l|${w}-${l}|${projL}`,
+      if (left > 0 && mostLosses[0] && projL >= mostLosses[0].l - 1) items.push({ m: t, score: 50 + l, grp: `l|${w}-${l}|${projL}`,
         tpl: (ws, many) => `${ws} ${many ? 'are both' : 'is'} ${w}-${l} and ${many ? 'project' : 'projects'} to <b>${projL} losses</b> on ${many ? 'their' : 'his'} scoring so far (most ever in a regular season: ${mostLosses[0].l}, ${holders(mostLosses, 'l')}).` });
     });
 

@@ -1178,5 +1178,83 @@
         "wide": false
       }
     ]
+  },
+  {
+    "week": 17,
+    "published": true,
+    "facts": [
+      {
+        "label": "FAVORITE VICTIM",
+        "headline": "{{num}} for 3: Goetz's best games ever, all against Ainsworth",
+        "num": "3",
+        "sub": "186.0 in 2019, 168.1 in 2018 and 163.7 in Week 10 this year. No other manager's three highest scores all came against the same opponent.",
+        "tone": "hot",
+        "wide": true
+      },
+      {
+        "label": "WORST TO FIRST",
+        "headline": "{{num}} champions who finished last the year before",
+        "num": "0",
+        "sub": "Goetz can be the first. The best follow-up to a 12th-place finish is Muenchow's 3rd in 2022, and Goetz has already beaten that.",
+        "tone": "green",
+        "wide": false
+      },
+      {
+        "label": "COACH KILLER",
+        "headline": "{{num}} points: Stover's semifinal without a coach",
+        "num": "95.24",
+        "sub": "Ainsworth scored 95.00. The 49ers Coach's -5 was the difference between the final and the 3rd-place game.",
+        "tone": "red",
+        "wide": false
+      },
+      {
+        "label": "COACHLESS",
+        "headline": "{{num}} losses by less than one Head Coach win",
+        "num": "2",
+        "sub": "Pfaffinger left the slot empty in Weeks 13 and 16, lost by 1.4 and 2.7, and had a winning Chiefs Coach (+5) on the bench both times.",
+        "tone": "cold",
+        "wide": false
+      },
+      {
+        "label": "OFF THE PODIUM",
+        "headline": "{{num}}th: the worst follow-up to a 2nd- or 3rd-place finish",
+        "num": "11",
+        "sub": "Zogg in 2019 and Pfaffinger in 2015. Pfaffinger (2nd) and Hagan (3rd) play Week 17 to set a new low.",
+        "tone": "red",
+        "wide": false
+      },
+      {
+        "label": "KNOW THYSELF",
+        "headline": "{{num}} manager picked Hagan to score the fewest in Week 16",
+        "num": "1",
+        "sub": "It was Hagan. He scored 69.3 and got the point.",
+        "tone": "green",
+        "wide": false
+      },
+      {
+        "label": "LONGSHOT",
+        "headline": "{{num}}: the highest score of Week 16",
+        "num": "118.4",
+        "sub": "Nobody landed within 5. Goetz was closest at 128 and takes the bonus point. Conlin was furthest, with a guess of -12.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "NEXT MAN UP",
+        "headline": "{{num}} starting quarterbacks for Goetz",
+        "num": "8",
+        "sub": "Jackson, Rodgers, Nix, McCarthy, Cousins, Murray, Darnold and now Herbert, who also started for Ainsworth this year.",
+        "tone": "",
+        "wide": false
+      },
+      {
+        "label": "ZERO VOTES",
+        "headline": "{{num}} of 12 brackets have Hagan finishing last",
+        "num": "0",
+        "sub": "Five had Muenchow, four had Palaia and three had Pfaffinger. Muenchow and Palaia are already safe.",
+        "tone": "",
+        "wide": false
+      }
+    ]
   }
 ]
