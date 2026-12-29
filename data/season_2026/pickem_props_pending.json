@@ -109,14 +109,14 @@
     },
     {
       "type": "this_or_that",
-      "prompt": "Lions at Bears for the NFC North: who scores more fantasy points, Jahmyr Gibbs (Goetz) or D'Andre Swift (Ainsworth)?",
-      "option_a": "Jahmyr Gibbs",
-      "option_b": "D'Andre Swift",
+      "prompt": "Championship running backs: who scores more fantasy points in Week 17, D'Andre Swift (Ainsworth) or Chuba Hubbard (Goetz)?",
+      "option_a": "D'Andre Swift",
+      "option_b": "Chuba Hubbard",
       "points": 1,
       "tolerance": null,
       "closest_bonus": null,
       "reference": {
-        "note": "ESPN projects Gibbs for 22.4 and Swift for 17.9 as of Tuesday. Gibbs bruised his hip Monday and says he'll play. Bench or start doesn't matter, and 0 counts if a player doesn't play."
+        "note": "ESPN projects Swift for 17.9 and Hubbard for 17.5 as of Tuesday. Bench or start doesn't matter, and 0 counts if a player doesn't play."
       }
     },
     {
