@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T20:29:32.187Z",
+  "generated_at": "2026-12-29T15:08:03.029Z",
   "questions": [
     {
       "id": 36,
@@ -8066,8 +8066,38 @@
       "reference": {
         "note": "Projected highest as of Tuesday: Ainsworth 112.3, Conlin 111.7, Goetz 109.4, Stover 108.4."
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "Zogg"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Goetz"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Ainsworth"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Goetz"
+        }
+      ]
     },
     {
       "id": 154,
@@ -8086,8 +8116,38 @@
       "reference": {
         "note": "Projected lowest as of Tuesday: Larson 95.8, Prodahl 96.4, Palaia 96.5, Muenchow 98.5."
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "Stover"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "Conlin"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "Hagan"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "Larson"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Stover",
+          "choice": "Pfaffinger"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "Muenchow"
+        }
+      ]
     },
     {
       "id": 155,
@@ -8106,8 +8166,38 @@
       "reference": {
         "note": "Line as of Tuesday. Stover leads the all-time series 10-9."
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 156,
@@ -8126,8 +8216,38 @@
       "reference": {
         "note": "Line as of Tuesday. Larson won their Week 9 game 105.8-78.9."
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "a"
+        }
+      ]
     },
     {
       "id": 157,
@@ -8163,8 +8283,38 @@
           6
         ]
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "b"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 158,
@@ -8201,8 +8351,38 @@
           6
         ]
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "b"
+        },
+        {
+          "manager": "Stover",
+          "choice": "b"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 159,
@@ -8221,8 +8401,38 @@
       "reference": {
         "note": "ESPN projects Collins for 10.7 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "a"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "a"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 160,
@@ -8241,8 +8451,38 @@
       "reference": {
         "note": "ESPN projects Williams for 19.7 and Love for 17.9 as of Tuesday. Bench or start doesn't matter, and 0 counts if he doesn't play."
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "a"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "b"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "b"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "b"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "a"
+        },
+        {
+          "manager": "Stover",
+          "choice": "a"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "b"
+        }
+      ]
     },
     {
       "id": 161,
@@ -8278,8 +8518,38 @@
           144.2
         ]
       },
-      "pick_count": 0,
-      "locked": false
+      "pick_count": 7,
+      "locked": true,
+      "picks": [
+        {
+          "manager": "Conlin",
+          "choice": "-12"
+        },
+        {
+          "manager": "Goetz",
+          "choice": "128"
+        },
+        {
+          "manager": "Hagan",
+          "choice": "129.4"
+        },
+        {
+          "manager": "Muenchow",
+          "choice": "133"
+        },
+        {
+          "manager": "Prodahl",
+          "choice": "142"
+        },
+        {
+          "manager": "Stover",
+          "choice": "138"
+        },
+        {
+          "manager": "Zogg",
+          "choice": "134"
+        }
+      ]
     }
   ]
 }
