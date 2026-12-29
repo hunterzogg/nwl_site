@@ -5,7 +5,7 @@ const NWL_LIVE_PAGE = {
   href: 'pages/season-2026.html', label: '2026 Hub',
   // Shortcuts to Hub tabs, shown under the Hub in the phone menu (the page reads the hash)
   subs: [
-    { hash: 'odds', label: 'Playoff Race' },
+    // Playoff Race is hidden for the rest of 2026 (seeds are set): re-add { hash: 'odds', label: 'Playoff Race' } next season
     { hash: 'power', label: 'Power Rankings' },
     { hash: 'commentary', label: 'Commentary' },
     { hash: 'funfacts', label: "Brian's Fun Facts" },
@@ -22,7 +22,9 @@ const NWL_TRADE_FINDER_PAGE = { href: 'pages/trade-finder.html', label: 'Trade F
 // mock draft tool is archived (unlinked from nav/homepage) but the page/const itself is left
 // intact and fully functional if visited directly, ready to resurface next preseason.
 // The 2026 draft analysis moved into League History -> Draft as its "2026 Draft" tab group.
-const NWL_IN_SEASON_PAGES = [NWL_LIVE_PAGE, NWL_PICKEM_PAGE, NWL_TRADE_TOOLS_PAGE, NWL_TRADE_FINDER_PAGE];
+// The Trade Calculator and Trade Finder are unlinked for the rest of the 2026 season (the deadline has passed). Their pages still
+// work by direct URL; add NWL_TRADE_TOOLS_PAGE and NWL_TRADE_FINDER_PAGE back here next season.
+const NWL_IN_SEASON_PAGES = [NWL_LIVE_PAGE, NWL_PICKEM_PAGE];
 
 const NWL_PAGES = [
   { href: 'pages/hall-of-fame.html', label: 'Hall of Fame', desc: 'Records, rivalries and champions' },

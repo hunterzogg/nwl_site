@@ -6422,8 +6422,657 @@
   },
   {
     "week": 17,
-    "published": false,
-    "title": "",
-    "body": ""
+    "published": true,
+    "title": "Worst to First? Goetz Gets Ainsworth for the Title",
+    "body": "The final is Ainsworth against Goetz. Goetz ended Larson's season 114-70 behind George Pickens (26) and Jahmyr Gibbs (22). Ainsworth survived Stover 95.0-90.2, and the difference was a Head Coach: Stover started the 49ers Coach, who lost and scored -5. With that slot empty, Stover wins 95.24-95.00.\n\n{{visual:week16-scores}}\n\nLarson went 11-3, then scored 72 and 70 in the two playoff weeks. Glaser had the week's best score (118) and leads Prodahl by 26 at halftime of the 5th-place game. Zogg leads Palaia by 27 for 7th.\n\n## The championship\n\n{{visual:title-card}}\n\nGoetz finished last in 2025. No one has ever won the title the year after finishing 12th, and the best anyone has done is 3rd (Muenchow, 2022). Ainsworth has never won in 13 tries, and a win would make him the league's 9th different champion.\n\n{{visual:finalist-finishes}}\n\n## Ainsworth: the long way around\n\nFor most of his career, Ainsworth was the opponent you hoped to draw. He finished 9th or worse in nine of his first 13 seasons, including 2-11 in 2018. Then came 2023: a 10-4 record, his first win in the playoff bracket, and a 136-105 loss to Muenchow in the final.\n\nThis is his best team yet. He opened with 166 points and a 97-point win over Zogg, the biggest Week 1 blowout in league history, and never lost two in a row. Kenneth Walker III (250 points as a starter) was his 2nd-round pick, and D'Andre Swift (217) came in the 6th. The schedule helped too: only 17 teams in league history have faced fewer points per game.\n\n## Goetz: worst to first?\n\nGoetz is the best manager in this game by r\u00e9sum\u00e9. His 111-82 record is second only to Palaia, this is his 4th final, and he won it all in 2021. He also lost back-to-back finals in 2016 and 2017, and his 2018 team, still #1 all-time, finished 4th.\n\nLast year he went 4-10. Last place turned into the #1 pick, and the #1 pick turned into Gibbs (377 points as a starter). Chuba Hubbard (324) was a 7th-rounder. Lamar Jackson is on IR and Goetz has started eight different quarterbacks, the latest being Justin Herbert, who started for Ainsworth earlier this year.\n\n## Why Goetz should like this matchup\n\nGoetz leads the series 13-6. The three highest scores of his career all came against Ainsworth: 186 in 2019, 168 in 2018 and 164 in Week 10 this year. Ainsworth can answer with his own career high, 175 in 2021, which came against Goetz.\n\nThe final could swing on Lions at Bears, which decides the NFC North. Goetz has Gibbs, who bruised his hip Monday and says he'll play. Ainsworth has Amon-Ra St. Brown on one side and Swift on the other. Jordan Love gets the last word for Ainsworth on Monday night.\n\n## The 12th-place game\n\n{{visual:grim-card}}\n\nA year ago these two finished 2nd and 3rd. No runner-up or 3rd-place team has ever finished last the next season, so one of them is about to be the first.\n\n{{visual:loser-finishes}}\n\n## Pfaffinger: beaten by an empty chair\n\nPfaffinger started 0-5, and some of that was rotten luck. He faced the 3rd-most points per game of any team ever. The rest he did himself. His best possible lineup every week would have gone 10-6 instead of 5-11, the biggest gap in the league.\n\nThe worst of it was the Head Coach slot. He left it empty in Week 13 and again in Week 16, with the Chiefs Coach on his bench both times. The Chiefs won both times, worth 5 points. He lost those games by 1.4 and 2.7. Fill the slot last week and Conlin is playing for last place instead.\n\n{{visual:empty-chair}}\n\n## Hagan: an A- on draft day\n\nHagan's draft graded out at A-. Goetz got a D+. Christian McCaffrey did his part (289 points), but 2nd-rounder Saquon Barkley averaged 9 a start, and Brock Purdy piled up 117 points on the bench over the first five weeks while Jalen Hurts started.\n\nHe lost five straight from Week 4 to Week 8, then lost to Prodahl by 2.3 in Week 12 with a shotgun from Ryan Flournoy. Last week he scored 69, the lowest in the league. He has never finished last in 12 seasons, and he has never beaten Pfaffinger in the postseason (0-3).\n\n## Bracket Challenge\n\nZogg, Stover and Goetz share the lead with 9 points, each going 3-for-4 in Round 2. Eight champion picks are still alive: six on Ainsworth and two on Goetz. Three managers have Pfaffinger finishing last. Nobody picked Hagan.\n\n{{visual:pool}}\n\n## Week 17\n\n{{visual:week17-lines}}",
+    "visuals": [
+      {
+        "id": "week16-scores",
+        "type": "bar",
+        "title": "Week 16 Scores",
+        "legend": [
+          {
+            "label": "Won",
+            "tone": ""
+          },
+          {
+            "label": "Lost",
+            "tone": "muted"
+          },
+          {
+            "label": "Halfway through a two-week game",
+            "tone": "hot"
+          }
+        ],
+        "bars": [
+          {
+            "manager": "Glaser",
+            "value": 118.44,
+            "display": "118",
+            "tone": "hot"
+          },
+          {
+            "manager": "Goetz",
+            "value": 114.32,
+            "display": "114",
+            "tone": ""
+          },
+          {
+            "manager": "Zogg",
+            "value": 105.7,
+            "display": "106",
+            "tone": "hot"
+          },
+          {
+            "manager": "Ainsworth",
+            "value": 95.0,
+            "display": "95",
+            "tone": ""
+          },
+          {
+            "manager": "Prodahl",
+            "value": 92.48,
+            "display": "92",
+            "tone": "hot"
+          },
+          {
+            "manager": "Stover",
+            "value": 90.24,
+            "display": "90",
+            "tone": "muted"
+          },
+          {
+            "manager": "Conlin",
+            "value": 82.64,
+            "display": "83",
+            "tone": ""
+          },
+          {
+            "manager": "Muenchow",
+            "value": 82.2,
+            "display": "82",
+            "tone": ""
+          },
+          {
+            "manager": "Pfaffinger",
+            "value": 79.96,
+            "display": "80",
+            "tone": "muted"
+          },
+          {
+            "manager": "Palaia",
+            "value": 78.66,
+            "display": "79",
+            "tone": "hot"
+          },
+          {
+            "manager": "Larson",
+            "value": 69.74,
+            "display": "69.7",
+            "tone": "muted"
+          },
+          {
+            "manager": "Hagan",
+            "value": 69.34,
+            "display": "69.3",
+            "tone": "muted"
+          }
+        ]
+      },
+      {
+        "id": "title-card",
+        "type": "versus",
+        "kicker": "The 2026 NWL Championship",
+        "sub": "Week 17 \u00b7 winner takes the title",
+        "a": {
+          "manager": "Ainsworth",
+          "nick": "13 years, no rings",
+          "line": "#1 seed \u00b7 11-3"
+        },
+        "b": {
+          "manager": "Goetz",
+          "nick": "Last place to last game",
+          "line": "#3 seed \u00b7 8-6"
+        },
+        "groups": [
+          {
+            "label": "Career",
+            "rows": [
+              [
+                "0",
+                "Titles",
+                "1 ('21)",
+                "b"
+              ],
+              [
+                "2nd",
+                "Finals",
+                "4th",
+                "b"
+              ],
+              [
+                "88-105",
+                "Regular season",
+                "111-82",
+                "b"
+              ],
+              [
+                "2-3",
+                "Playoff bracket",
+                "10-7",
+                "b"
+              ],
+              [
+                "6",
+                "Head to head",
+                "13",
+                "b"
+              ]
+            ]
+          },
+          {
+            "label": "2026",
+            "rows": [
+              [
+                "107.9",
+                "Points per game",
+                "110.6",
+                "b"
+              ],
+              [
+                "91.3",
+                "Points against",
+                "106.6"
+              ],
+              [
+                "7",
+                "100-point games",
+                "11",
+                "b"
+              ],
+              [
+                "Walker III<br>250",
+                "Top scorer",
+                "Gibbs<br>377",
+                "b"
+              ],
+              [
+                "3",
+                "QBs started",
+                "8"
+              ],
+              [
+                "93.0",
+                "Week 10 meeting",
+                "163.7",
+                "b"
+              ]
+            ]
+          },
+          {
+            "label": "Week 17",
+            "rows": [
+              [
+                "119.5",
+                "ESPN projection",
+                "113.9",
+                "a"
+              ],
+              [
+                "50%",
+                "Win odds",
+                "50%"
+              ]
+            ]
+          }
+        ],
+        "note": "Gold marks the edge. Playoff bracket leaves out consolation and placement games. Win odds use the site's model, which counts season scoring more than this week's projection."
+      },
+      {
+        "id": "finalist-finishes",
+        "type": "finishes",
+        "title": "Where They've Finished",
+        "start": 2013,
+        "rows": [
+          {
+            "manager": "Ainsworth",
+            "values": [
+              6,
+              12,
+              10,
+              6,
+              11,
+              11,
+              10,
+              11,
+              5,
+              9,
+              2,
+              10,
+              9
+            ]
+          },
+          {
+            "manager": "Goetz",
+            "values": [
+              7,
+              5,
+              3,
+              2,
+              2,
+              4,
+              7,
+              3,
+              1,
+              6,
+              8,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grim-card",
+        "type": "versus",
+        "tone": "grim",
+        "kicker": "The 12th-Place Game",
+        "sub": "Week 17 \u00b7 loser finishes last",
+        "a": {
+          "manager": "Pfaffinger",
+          "nick": "The empty headset",
+          "line": "#11 seed \u00b7 4-10"
+        },
+        "b": {
+          "manager": "Hagan",
+          "nick": "Won the draft, lost the year",
+          "line": "#8 seed \u00b7 6-8"
+        },
+        "groups": [
+          {
+            "label": "Career",
+            "rows": [
+              [
+                "0",
+                "Titles",
+                "0"
+              ],
+              [
+                "1 ('19)",
+                "Last-place finishes",
+                "0",
+                "a"
+              ],
+              [
+                "2-12 ('22)",
+                "Worst season",
+                "3-11 ('21)",
+                "a"
+              ],
+              [
+                "2nd",
+                "2025 finish",
+                "3rd",
+                "a"
+              ]
+            ]
+          },
+          {
+            "label": "2026",
+            "rows": [
+              [
+                "91.2",
+                "Points per game",
+                "95.4",
+                "a"
+              ],
+              [
+                "110.4",
+                "Points against",
+                "96.5",
+                "a"
+              ],
+              [
+                "5",
+                "Longest losing streak",
+                "5"
+              ],
+              [
+                "5",
+                "Games under 80",
+                "5"
+              ],
+              [
+                "1.4",
+                "Closest loss",
+                "2.3",
+                "a"
+              ],
+              [
+                "218",
+                "Best-ball points left on bench",
+                "172",
+                "a"
+              ],
+              [
+                "C",
+                "Draft grade",
+                "A-",
+                "b"
+              ],
+              [
+                "71",
+                "Week 2 meeting",
+                "105",
+                "a"
+              ]
+            ]
+          },
+          {
+            "label": "Week 17",
+            "rows": [
+              [
+                "94.3",
+                "ESPN projection",
+                "102.6",
+                "a"
+              ],
+              [
+                "57%",
+                "Odds of finishing last",
+                "43%",
+                "a"
+              ]
+            ]
+          }
+        ],
+        "note": "Red marks the sadder number."
+      },
+      {
+        "id": "loser-finishes",
+        "type": "finishes",
+        "title": "Where They've Finished",
+        "start": 2013,
+        "rows": [
+          {
+            "manager": "Pfaffinger",
+            "values": [
+              null,
+              3,
+              11,
+              3,
+              5,
+              5,
+              12,
+              5,
+              7,
+              7,
+              9,
+              4,
+              2
+            ]
+          },
+          {
+            "manager": "Hagan",
+            "values": [
+              null,
+              9,
+              5,
+              11,
+              9,
+              6,
+              4,
+              10,
+              9,
+              10,
+              3,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "empty-chair",
+        "type": "table",
+        "title": "The Empty Head Coach Slot",
+        "columns": [
+          {
+            "key": "w",
+            "label": "Week"
+          },
+          {
+            "key": "o",
+            "label": "Lost to",
+            "manager": true
+          },
+          {
+            "key": "s",
+            "label": "Score"
+          },
+          {
+            "key": "c",
+            "label": "With coach",
+            "num": true
+          }
+        ],
+        "rows": [
+          {
+            "w": "13",
+            "o": "Ainsworth",
+            "s": "82.3-80.8",
+            "c": "85.8",
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "w": "16",
+            "o": "Conlin",
+            "s": "82.6-80.0",
+            "c": "85.0",
+            "_em": [
+              "c"
+            ]
+          }
+        ],
+        "note": "A Head Coach is worth +5 for a win and -5 for a loss, so an empty slot can also save points. It did in Weeks 7 and 12, when the Chiefs lost."
+      },
+      {
+        "id": "pool",
+        "type": "table",
+        "title": "Bracket Challenge After Round 2",
+        "columns": [
+          {
+            "key": "m",
+            "label": "Manager",
+            "manager": true
+          },
+          {
+            "key": "p",
+            "label": "Pts",
+            "num": true
+          },
+          {
+            "key": "c",
+            "label": "Title pick"
+          },
+          {
+            "key": "x",
+            "label": "Max",
+            "num": true
+          }
+        ],
+        "rows": [
+          {
+            "m": "Zogg",
+            "p": 9,
+            "c": "Ainsworth",
+            "x": 17,
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "m": "Stover",
+            "p": 9,
+            "c": "Stover",
+            "x": 16,
+            "_em": []
+          },
+          {
+            "m": "Goetz",
+            "p": 9,
+            "c": "Goetz",
+            "x": 15,
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "m": "Palaia",
+            "p": 7,
+            "c": "Ainsworth",
+            "x": 17,
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "m": "Hagan",
+            "p": 7,
+            "c": "Goetz",
+            "x": 15,
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "m": "Ainsworth",
+            "p": 6,
+            "c": "Ainsworth",
+            "x": 11,
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "m": "Glaser",
+            "p": 5,
+            "c": "Glaser",
+            "x": 8,
+            "_em": []
+          },
+          {
+            "m": "Conlin",
+            "p": 4,
+            "c": "Ainsworth",
+            "x": 8,
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "m": "Larson",
+            "p": 4,
+            "c": "Ainsworth",
+            "x": 8,
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "m": "Muenchow",
+            "p": 3,
+            "c": "Ainsworth",
+            "x": 10,
+            "_em": [
+              "c"
+            ]
+          },
+          {
+            "m": "Pfaffinger",
+            "p": 3,
+            "c": "Larson",
+            "x": 5,
+            "_em": []
+          },
+          {
+            "m": "Prodahl",
+            "p": 2,
+            "c": "Prodahl",
+            "x": 2,
+            "_em": []
+          }
+        ],
+        "note": "12 of 25 points are settled. Gold picks are still alive. Max = points now plus every pick still alive."
+      },
+      {
+        "id": "week17-lines",
+        "type": "table",
+        "title": "Week 17 Lines (as of Tuesday)",
+        "columns": [
+          {
+            "key": "g",
+            "label": "Game"
+          },
+          {
+            "key": "f",
+            "label": "Favorite",
+            "manager": true
+          },
+          {
+            "key": "l",
+            "label": "Line",
+            "num": true
+          },
+          {
+            "key": "s",
+            "label": "For"
+          }
+        ],
+        "rows": [
+          {
+            "g": "Ainsworth vs.<br>Goetz",
+            "f": "Ainsworth",
+            "l": "5.5",
+            "s": "Title",
+            "_hl": true
+          },
+          {
+            "g": "Stover vs.<br>Larson",
+            "f": "Stover",
+            "l": "3.0",
+            "s": "3rd"
+          },
+          {
+            "g": "Glaser vs.<br>Prodahl",
+            "f": "Glaser",
+            "l": "12.0",
+            "s": "5th*"
+          },
+          {
+            "g": "Zogg vs.<br>Palaia",
+            "f": "Zogg",
+            "l": "6.5",
+            "s": "7th*"
+          },
+          {
+            "g": "Conlin vs.<br>Muenchow",
+            "f": "Conlin",
+            "l": "12.5",
+            "s": "9th"
+          },
+          {
+            "g": "Hagan vs.<br>Pfaffinger",
+            "f": "Hagan",
+            "l": "8.5",
+            "s": "11th",
+            "_hl": true
+          }
+        ],
+        "note": "*Two-week totals. Glaser starts up 26.0 and Zogg starts up 27.0."
+      }
+    ]
   }
 ]

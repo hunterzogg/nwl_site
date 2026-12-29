@@ -153,6 +153,39 @@
 .cv-scatter .ln-dot { stroke: var(--surface); stroke-width: 1.5; }
 .cv-scatter .ln-label { fill: var(--text); font-size: 11px; font-weight: 600; }
 .cv-scatter .ln-dim-label { fill: var(--text-muted); font-weight: 400; }
+.vs { padding: 0; overflow: hidden; border-color: var(--live); }
+.vs-kicker { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; color: var(--live-bright); padding: 16px 12px 0; line-height: 1.3; }
+.vs-sub { text-align: center; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); padding: 2px 12px 12px; }
+.vs-head { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.vs-side { padding: 26px 34px 24px 18px; min-width: 0; line-height: 1.25; border-top: 4px solid var(--mc); background: linear-gradient(to bottom, color-mix(in srgb, var(--mc) 34%, transparent), transparent 90%); }
+.vs-b { text-align: right; padding: 26px 18px 24px 34px; }
+.vs-name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 6.2vw, 2.7rem); text-transform: uppercase; letter-spacing: 0.01em; color: var(--text); }
+.vs-line { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text); }
+.vs-nick { font-size: 0.84rem; font-style: italic; color: var(--text); }
+.vs-mid { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--live); color: #0B0F17; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+.cv.vs table { table-layout: fixed; }
+.cv.vs td, .cv.vs tbody th { text-align: center; padding: 7px 6px; white-space: normal; border-bottom: 1px solid var(--line); }
+.cv.vs td { font-family: var(--font-mono); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.cv.vs tbody th { font-size: 0.68rem; line-height: 1.35; }
+.cv.vs td.edge { color: var(--live-bright); font-weight: 600; }
+.cv.vs .vs-group th { background: var(--surface-raised); color: var(--text); padding: 5px 6px; }
+.vs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.vs .cv-note { padding: 0 16px 14px; }
+.cv.vs { padding: 0; }
+@media (max-width: 640px) { .vs-side { padding: 20px 20px 18px 12px; } .vs-b { padding: 20px 12px 18px 20px; } .vs-line { font-size: 0.66rem; white-space: nowrap; } .vs-name { font-size: clamp(1.05rem, 5.1vw, 1.6rem); } .vs-nick { font-size: 0.78rem; } .vs-mid { width: 32px; height: 32px; font-size: 0.8rem; top: 0; } }
+.vs-grim { border-color: var(--red); }
+.vs-grim .vs-kicker { color: #FF8A96; }
+.vs-grim .vs-side { filter: saturate(0.55); }
+.vs-grim .vs-mid { background: var(--red); color: #fff; }
+.cv.vs-grim td.edge { color: #FF8A96; }
+.fs-row + .fs-row { margin-top: 12px; }
+.fs-name { font-size: 0.84rem; margin-bottom: 4px; }
+.fs-cells { display: grid; gap: 3px; }
+.fs-cell { text-align: center; border-radius: 4px; background: var(--surface-raised); padding: 5px 0 3px; line-height: 1.2; color: var(--text); }
+.fs-cell b { display: block; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; }
+.fs-cell small { font-family: var(--font-mono); font-size: 0.6rem; opacity: 0.85; }
+.fs-cell.gold { background: var(--live); color: #0B0F17; } .fs-cell.top { background: var(--blue-bright); color: #fff; } .fs-cell.mid { background: #26386B; }
+.fs-cell.last { background: var(--red); color: #fff; } .fs-cell.none { background: none; color: var(--text-muted); }
 .cv-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 10px; }
 @media (max-width: 640px) { .commentary-body { padding: 16px; } .cv { padding: 12px 10px; } .cv th, .cv td { padding: 6px 5px; } .cv-bar-row { grid-template-columns: 96px 1fr auto; gap: 6px; } }
 .cv-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
@@ -275,7 +308,7 @@
   <div class="tab-row live">
     <button class="tab-btn active" data-tab="matchups">Matchups</button>
     <button class="tab-btn" data-tab="standings">Standings</button>
-    <button class="tab-btn" data-tab="odds">Playoff Race</button>
+    <!-- Hidden for the rest of 2026 (seeds are set); restore next season: <button class="tab-btn" data-tab="odds">Playoff Race</button> -->
     <button class="tab-btn" data-tab="power">Power Rankings</button>
     <button class="tab-btn" data-tab="commentary">Commentary</button>
     <button class="tab-btn" data-tab="funfacts">Brian's Fun Facts</button>
@@ -350,11 +383,11 @@
 
 <footer>National Wayzata League &middot; est. 2013</footer>
 
-<script src="../assets/js/shared.js?v=25"></script>
+<script src="../assets/js/shared.js?v=26"></script>
 <script src="../assets/js/bracket_viz.js?v=1"></script>
 <script src="../assets/js/trade_engine.js?v=3"></script>
 <script src="../assets/js/nwl_sim.js?v=2"></script>
-<script src="../assets/js/nwl_records.js?v=8"></script>
+<script src="../assets/js/nwl_records.js?v=9"></script>
 <script>
 let managers = [];
 let matchups = [], standings = null, powerRankings = [], commentary = [], funFacts = [];
@@ -439,7 +472,7 @@ function renderMatchups() {
 // Playoff and consolation brackets. Seeds follow the league rules (division winners 1-3, wild cards 4-6, then W/PF for 7-12);
 // results come from matchups.json weeks 15-17. Playoffs: single elimination, seeds 1-2 get byes, the #1 seed plays the lowest remaining
 // seed. Consolation is the reverse: seeds 11-12 get byes, the loser advances each week, and the loser of the final finishes last.
-// Placement games (Dec 15): 3rd (SF losers) and 10th (consolation Round 2 winners) are Week 17; 5th (Round 1 losers) and 7th (consolation Round 1 winners)
+// Placement games (Dec 15): 3rd (SF losers) and 9th (consolation Round 2 winners) are Week 17; 5th (Round 1 losers) and 7th (consolation Round 1 winners)
 // are two-week showdowns, Weeks 16-17 combined score. Scores come from each team's own game that week, so pairings need not be ESPN matchups.
 function bracketHTML() {
   const st = standings && standings.standings; if (!st || !st.length) return '';
@@ -543,12 +576,12 @@ function bracketHTML() {
     <div class="bk-grid">
       <div class="bk-round"><div class="bk-round-h">7th place · Weeks 16-17</div>
         ${game([16, 17], w1c[0], w1c[1], true, 'Round 1 winner', 'Round 1 winner')}</div>
-      <div class="bk-round"><div class="bk-round-h">10th place · Week 17</div>
+      <div class="bk-round"><div class="bk-round-h">9th place · Week 17</div>
         ${game(17, w2c[0], w2c[1], true, 'Round 2 winner', 'Round 2 winner')}</div>
     </div>`;
   return `<section class="bk-wrap">
     <h2>Brackets</h2>
-    <p class="bk-sub">${final ? 'Seeds are final.' : 'Projected seeds, if the regular season ended today.'} Division winners take seeds 1-3, wild cards 4-6, and points scored breaks ties. Consolation seeds 7-12 go by record, then points; each consolation round the loser advances, and the loser of the final finishes last. The 5th and 7th place games are two-week showdowns (Weeks 16-17, combined score); the 3rd and 10th place games are Week 17. Ties go to the better seed.</p>
+    <p class="bk-sub">${final ? 'Seeds are final.' : 'Projected seeds, if the regular season ended today.'} Division winners take seeds 1-3, wild cards 4-6, and points scored breaks ties. Consolation seeds 7-12 go by record, then points; each consolation round the loser advances, and the loser of the final finishes last. The 5th and 7th place games are two-week showdowns (Weeks 16-17, combined score); the 3rd and 9th place games are Week 17. Ties go to the better seed.</p>
     ${playoffs}${consolation}
   </section>`;
 }
@@ -808,9 +841,32 @@ function commentaryVisualHTML(v) {
       </div>`).join('');
     return `<div class="cv">${title}${legend}<div class="cv-bars">${bars}</div>${note}</div>`;
   }
+  if (v.type === 'versus') return versusHTML(v);
+  if (v.type === 'finishes') return `<div class="cv">${title}${finishesHTML(v)}${note}</div>`;
   if (v.type === 'scatter') return `<div class="cv">${title}${scatterSVG(v)}${note}</div>`;
   if (v.type === 'line') return `<div class="cv">${title}${lineSVG(v)}${note}</div>`;
   return '';
+}
+
+// Title card: two managers face off, with a tale of the tape underneath.
+// Shape: {type:'versus', tone?:'grim', kicker, sub?, a:{manager, nick, line}, b:{...}, groups:[{label, rows:[[aValue, label, bValue, edge?: 'a'|'b']]}], note?}
+function versusHTML(v) {
+  const side = (x, k) => `<div class="vs-side vs-${k}" style="--mc:${managerColor(managers, x.manager)}">
+      <div class="vs-line">${x.line || ''}</div><div class="vs-name">${x.manager}</div><div class="vs-nick">${x.nick || ''}</div></div>`;
+  const rows = v.groups.map(g => `<tr class="vs-group"><th colspan="3" scope="colgroup">${g.label}</th></tr>${g.rows.map(([a, label, b, edge]) =>
+    `<tr><td class="${edge === 'a' ? 'edge' : ''}">${a}</td><th scope="row">${label}</th><td class="${edge === 'b' ? 'edge' : ''}">${b}</td></tr>`).join('')}`).join('');
+  return `<div class="cv vs${v.tone === 'grim' ? ' vs-grim' : ''}">
+    <div class="vs-kicker">${v.kicker}</div>${v.sub ? `<div class="vs-sub">${v.sub}</div>` : ''}
+    <div class="vs-head">${side(v.a, 'a')}<div class="vs-mid">VS</div>${side(v.b, 'b')}</div>
+    <table class="vs-tape"><thead class="vs-sr"><tr><th>${v.a.manager}</th><th>Stat</th><th>${v.b.manager}</th></tr></thead><tbody>${rows}</tbody></table>
+    ${v.note ? `<div class="cv-note">${v.note}</div>` : ''}</div>`;
+}
+
+// Finish-by-season strip. Shape: {type:'finishes', start: 2013, rows:[{manager, values:[6, 12, null, ...]}]} (null = not in the league)
+function finishesHTML(v) {
+  const tone = n => n === 1 ? 'gold' : n <= 3 ? 'top' : n <= 6 ? 'mid' : n === 12 ? 'last' : '';
+  return v.rows.map(r => `<div class="fs-row"><div class="fs-name">${managerTag(managers, r.manager)}</div><div class="fs-cells" style="grid-template-columns:repeat(${r.values.length}, minmax(0, 1fr))">${r.values.map((n, i) =>
+    `<div class="fs-cell ${n ? tone(n) : 'none'}" title="${v.start + i}: ${n ? 'finished #' + n : 'not in the league'}"><b>${n || '–'}</b><small>'${String(v.start + i).slice(2)}</small></div>`).join('')}</div></div>`).join('');
 }
 
 // Multi-line chart (e.g. playoff odds by week): one line per manager in his color, a name label at each line's end,
@@ -1162,9 +1218,9 @@ async function init() {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
   };
-  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { showTab(btn.dataset.tab); history.replaceState(null, '', '#' + btn.dataset.tab); }));
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { showTab(btn.dataset.tab); window.history.replaceState(null, '', '#' + btn.dataset.tab); }));
   // #power, #commentary etc. open that tab (the nav menu's Hub shortcuts link here)
-  const fromHash = () => { const h = location.hash.slice(1); if (document.getElementById('panel-' + h)) showTab(h); };
+  const fromHash = () => { const h = location.hash.slice(1); if (document.getElementById('panel-' + h) && document.querySelector(`.tab-btn[data-tab="${h}"]`)) showTab(h); };
   window.addEventListener('hashchange', fromHash);
   fromHash();
 }

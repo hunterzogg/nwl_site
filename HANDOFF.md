@@ -336,6 +336,12 @@ publishing (see "How updates work" above), so there are no workflows to start by
 - Added to the Standings brackets: 3rd place (semifinal losers, Week 17), 5th place (Round 1 losers, Weeks 16-17 combined), consolation 7th place (consolation Round 1 winners, Weeks 16-17 combined) and 10th place (consolation Round 2 winners, Week 17). Higher score takes the better spot; ties go to the better seed.
 - `bracketHTML()` now reads each team's own score per week (`teamWeek`), so bracket games resolve even when the pairing isn't an ESPN matchup (the consolation no longer depends on editing ESPN). Combined games show a running total until both weeks are final.
 
+### Title cards and finish strips (Dec 29, 2026)
+- Two commentary visual types in `pages/season-2026.html`: `versus` (`versusHTML`, a title card with a tale of the tape; `tone: 'grim'` is the red last-place version) and `finishes` (`finishesHTML`, a strip of each manager's final finish by season). Week 17 has both.
+- Record Watch (`allGames` in `nwl_records.js`) now counts 2026 postseason games, so a playoff loss ends a winning streak.
+- Off for the rest of 2026 (per Hunter): the Hub's Playoff Race tab and every link to the Trade Calculator and Trade Finder. The pages and code are intact; to restore them, undo the commented spots in `shared.js` (`NWL_IN_SEASON_PAGES`, Hub `subs`) and the tab button in `season-2026.html`.
+- The consolation Round 2 winners' game is labeled 9th place on the Hub, matching the Pick'em bracket.
+
 ### Visual bracket tree (Dec 15, 2026)
 - `assets/js/bracket_viz.js` (`bvRender`) and `assets/css/bracket_viz.css` lay out a March Madness-style tree: rounds are columns, each game is centered between the two that feed it, with connector lines, and the tree scrolls sideways on phones. Used by the Standings brackets (`bracketHTML`) and the Pick'em Bracket Challenge (`renderBracketPanel`); each page styles its own game boxes. Only these two pages load the new files, so no `?v=` bumps elsewhere.
 - Placement games stay as cards under the tree on Standings. The tree draws #1/#2 byes feeding the semifinals even though the semifinal opponent is reseeded (the line is decorative).
